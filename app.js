@@ -2401,26 +2401,54 @@ LIVE['ping-test']=t=>{
    pada respons download. Riwayat hanya di localStorage browser pengunjung. */
 LIVE['speed-test']=t=>{
   panel(t,`
-  <div class="stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-    <div class="stat"><b id="spPing">–</b><span>Ping (ms)</span>
-      <div class="speedBar"><i id="spPingBar"></i></div></div>
-    <div class="stat"><b id="spDown">–</b><span>Download (Mbps)</span>
-      <div class="speedBar"><i id="spDownBar"></i></div></div>
-    <div class="stat"><b id="spUp">–</b><span>Upload (Mbps)</span>
-      <div class="speedBar"><i id="spUpBar"></i></div></div>
+  <div class="spWrap">
+    <div class="spGaugeBox">
+      <svg class="spGauge" viewBox="0 0 200 200" role="img" aria-label="Indikator kecepatan">
+        <defs>
+          <linearGradient id="spGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="55%" stop-color="#06b6d4"/>
+            <stop offset="100%" stop-color="#22c55e"/>
+          </linearGradient>
+        </defs>
+        <circle class="spTrack" cx="100" cy="100" r="84"/>
+        <circle class="spArc" id="spArc" cx="100" cy="100" r="84"/>
+      </svg>
+      <div class="spCenter">
+        <div class="spPhase" id="spPhase">Siap tes</div>
+        <div class="spValue" id="spValue">0</div>
+        <div class="spUnit" id="spUnit">Mbps</div>
+      </div>
+    </div>
+    <div class="spMetrics">
+      <div class="spMetric" id="spCardPing">
+        <div class="spMetricHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Ping</div>
+        <div class="spMetricValue"><span id="spPing">–</span><small>ms</small></div>
+        <div class="speedBar"><i id="spPingBar"></i></div>
+      </div>
+      <div class="spMetric" id="spCardDown">
+        <div class="spMetricHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</div>
+        <div class="spMetricValue"><span id="spDown">–</span><small>Mbps</small></div>
+        <div class="speedBar"><i id="spDownBar"></i></div>
+      </div>
+      <div class="spMetric" id="spCardUp">
+        <div class="spMetricHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload</div>
+        <div class="spMetricValue"><span id="spUp">–</span><small>Mbps</small></div>
+        <div class="speedBar"><i id="spUpBar"></i></div>
+      </div>
+    </div>
   </div>
-  <label>Ukuran tes (makin besar makin akurat, makin banyak kuota terpakai)</label>
-  <select id="spSize">
-    <option value="hemat">Hemat — download 10 MB, upload 5 MB</option>
-    <option value="standar" selected>Standar — download 25 MB, upload 10 MB</option>
-    <option value="akurat">Akurat — download 50 MB, upload 20 MB</option>
-  </select>
-  <div class="checks" style="margin-top:12px">
-    <label><input type="checkbox" id="spPrivacy"> Mode privasi (sembunyikan IP &amp; kota)</label>
+  <div class="spControls">
+    <div class="spSeg" id="spSeg" role="group" aria-label="Ukuran tes">
+      <button type="button" data-size="hemat">Hemat<small>10 / 5 MB</small></button>
+      <button type="button" data-size="standar" class="active">Standar<small>25 / 10 MB</small></button>
+      <button type="button" data-size="akurat">Akurat<small>50 / 20 MB</small></button>
+    </div>
+    <label class="spSwitch"><input type="checkbox" id="spPrivacy"><span class="spSwitchTrack"></span>Mode privasi</label>
   </div>
-  <div class="out" id="out">Tekan <b>Mulai Tes</b> untuk mengukur ping, download, dan upload koneksimu
-ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang dipilih.</div>
-  <div class="btns"><button class="btn primary" id="go">Mulai Tes</button>
+  <p class="muted spHint">Ukuran tes menentukan kuota terpakai (download / upload). Mode privasi menyembunyikan IP &amp; kota.</p>
+  <div class="out spOut" id="out"><span class="spDot"></span>Tekan <b>Mulai Tes</b> untuk mengukur ping, download, dan upload koneksimu ke server Cloudflare terdekat.</div>
+  <div class="btns spBtns"><button class="btn primary spStart" id="go">Mulai Tes</button>
   <button class="btn" id="spStop" disabled>Berhenti</button>
   <button class="btn" id="cp">Salin hasil</button></div>
   <div id="spHist"></div>
@@ -2436,6 +2464,25 @@ ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang 
     $(id).textContent=text;
     if(barId)$(barId).style.width=Math.max(0,Math.min(100,pct||0))+'%';
   };
+  let sizeKey='standar';
+  const ARC_LEN=2*Math.PI*84*0.75;
+  const setGauge=(value,unit,phase,pct)=>{
+    $('spValue').textContent=value;
+    $('spUnit').textContent=unit;
+    if(phase)$('spPhase').textContent=phase;
+    const p=Math.max(0,Math.min(100,pct||0));
+    $('spArc').style.strokeDasharray=(p/100*ARC_LEN)+' '+ARC_LEN;
+    $('spArc').style.opacity=p>0?'1':'0';
+  };
+  const setActiveCard=id=>{
+    ['spCardPing','spCardDown','spCardUp'].forEach(c=>$(c).classList.toggle('active',c===id));
+  };
+  $('spSeg').addEventListener('click',e=>{
+    const btn=e.target.closest('button[data-size]');
+    if(!btn||btn.disabled)return;
+    sizeKey=btn.dataset.size;
+    $('spSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn));
+  });
   const loadHist=()=>{try{return JSON.parse(localStorage.getItem('jakowi-speed-history')||'[]');}catch(e){return[];}};
   const renderHist=()=>{
     const hist=loadHist();
@@ -2459,6 +2506,8 @@ ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang 
       ['Waktu tes',new Date(r.at).toLocaleString('id-ID')]];
   };
   const showResult=r=>{
+    setGauge(fmtMbps(r.down),'Mbps','Download',barPct(r.down));
+    setActiveCard('spCardDown');
     const verdict=r.down>=50?'Kencang — streaming 4K dan download besar nyaman.'
       :r.down>=20?'Bagus — streaming HD dan meeting online lancar.'
       :r.down>=5?'Cukup — browsing dan streaming SD/HD masih oke.'
@@ -2510,6 +2559,7 @@ ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang 
       if(elapsed<0.3)return;
       const mbps=received*8/elapsed/1e6;
       setStat('spDown','spDownBar',fmtMbps(mbps),barPct(mbps));
+      setGauge(fmtMbps(mbps),'Mbps','Download',barPct(mbps));
       setOut('Mengukur download… '+(received/1e6).toFixed(1)+' / '+totalMB+' MB');
     },200);
     try{
@@ -2549,6 +2599,7 @@ ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang 
         if(elapsed<0.3||!sent)return;
         const mbps=sent*8/elapsed/1e6;
         setStat('spUp','spUpBar',fmtMbps(mbps),barPct(mbps));
+        setGauge(fmtMbps(mbps),'Mbps','Upload',barPct(mbps));
         setOut('Mengukur upload… '+(sent/1e6).toFixed(1)+' / '+totalMB+' MB');
       },200);
       const done=(fn,val)=>{if(settled)return;settled=true;clearInterval(tick);fn(val);};
@@ -2580,9 +2631,9 @@ ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang 
   }
 
   $('go').onclick=async()=>{
-    const sizeKey=$('spSize').value,[downMB,upMB]=PRESETS[sizeKey];
+    const [downMB,upMB]=PRESETS[sizeKey];
     ctrl=new AbortController();xhrs=[];
-    $('go').disabled=true;$('spStop').disabled=false;$('spSize').disabled=true;
+    $('go').disabled=true;$('spStop').disabled=false;$('spSeg').querySelectorAll('button').forEach(b=>b.disabled=true);setGauge('…','ms','Ping',0);setActiveCard('spCardPing');
     setStat('spPing','spPingBar','…',0);
     setStat('spDown','spDownBar','–',0);
     setStat('spUp','spUpBar','–',0);
@@ -2590,14 +2641,18 @@ ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang 
       const meta={};
       const {ping,jitter}=await measurePing(ctrl.signal,meta);
       setStat('spPing','spPingBar',String(ping),Math.max(4,100-ping/2));
+      setGauge(String(ping),'ms','Ping',Math.max(4,100-ping/2));
+      setActiveCard('spCardDown');
       const down=await measureDownload(downMB,ctrl.signal);
       setStat('spDown','spDownBar',fmtMbps(down),barPct(down));
+      setActiveCard('spCardUp');
       setOut('Mengukur upload…');
       const up=await measureUpload(upMB);
       setStat('spUp','spUpBar',fmtMbps(up),barPct(up));
       lastResult={at:Date.now(),ping,jitter,down,up,meta,
         sizeLabel:'Download '+downMB+' MB · Upload '+upMB+' MB'};
       showResult(lastResult);
+      $('spPhase').textContent='Selesai · Download';
       try{
         const hist=loadHist();
         hist.unshift({at:lastResult.at,ping,down,up});
@@ -2605,10 +2660,11 @@ ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang 
       }catch(e){}
       renderHist();
     }catch(e){
-      if(e.name==='AbortError')setOut('Tes dihentikan.');
+      setActiveCard(null);
+      if(e.name==='AbortError'){$('spPhase').textContent='Dihentikan';setOut('Tes dihentikan.');}
       else setOut('Error: '+e.message+' Cek koneksi internet lalu coba lagi.');
     }finally{
-      $('go').disabled=false;$('spStop').disabled=true;$('spSize').disabled=false;
+      $('go').disabled=false;$('spStop').disabled=true;$('spSeg').querySelectorAll('button').forEach(b=>b.disabled=false);
       ctrl=null;xhrs=[];
     }
   };

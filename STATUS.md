@@ -61,6 +61,8 @@ Langkah klik persisnya ada di README.md bagian Deploy.
   pengguna). `npm test` 12/13 — 1 gagal lama di tes SSL checker
   (daysLeft 44 vs 45, sensitif zona waktu, bukan dari perubahan ini).
 - Paket deploy ulang siap: `../jakowitools-direct-upload.zip`
-  SHA256 af0d0311eaa83ce937fe8acf7c30e0f91a3e2f0840f9c8ebfbd20f77a20adf8d.
-  Menunggu persetujuan pemilik untuk upload ulang ke Cloudflare +
-  push source ke repo GitHub Doujin.
+  SHA256 102b066112e52eb90d8707cedd4257c132fdd9a3cace41891b83c9c82b9853d8 (UI profesional: gauge melingkar, kartu metrik, segmented control, switch privasi).
+  Source versi awal sudah ter-push ke GitHub Doujin (commit 213de465);
+  deploy Cloudflare dihentikan sebelum upload atas permintaan pemilik
+  untuk melihat preview UI profesional dulu. Menunggu persetujuan
+  preview sebelum deploy + push UI baru.
