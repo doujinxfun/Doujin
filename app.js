@@ -2406,7 +2406,7 @@ LIVE['speed-test']=t=>{
       <div class="spLogo" aria-hidden="true">SPEED<span>_TEST</span></div>
       <div class="spHeadMeta">
         <span class="spBadge" id="spPrivBadge">PRIVACY OFF</span>
-        <span>bandwidth &amp; latency monitor</span>
+        <span>bandwidth &amp; latency monitor · v1.1</span>
         <span>Payload&nbsp;: <b id="spPayload">25 MB ↓ / 10 MB ↑</b></span>
         <span>Server&nbsp;&nbsp;: <b>speed.cloudflare.com</b></span>
       </div>
@@ -2414,6 +2414,7 @@ LIVE['speed-test']=t=>{
         <div class="spTrendsTitle">SPEED TRENDS</div>
         <div>↓ <span id="spTrendDown">░░░░░░░░░░</span> <b id="spPeakDown">max —</b></div>
         <div>↑ <span id="spTrendUp">░░░░░░░░░░</span> <b id="spPeakUp">max —</b></div>
+        <div>◷ <span id="spTrendPing">░░░░░░░░░░</span> <b id="spPeakPing">ping —</b></div>
       </div>
     </div>
     <div class="spPanels">
@@ -2435,6 +2436,7 @@ LIVE['speed-test']=t=>{
       <div class="spProgress"><i id="spProgressBar"></i></div>
       <span id="spProgressPct">0%</span>
     </div>
+    <div class="spWave" id="spWave" aria-hidden="true"></div>
     <div class="spStatus" id="spStatus">● Ready — press [R] or hit RUN_TEST</div>
     <div class="out spOut2" id="out">Tekan <b>RUN_TEST</b> untuk mengukur ping, download, dan upload koneksimu ke server Cloudflare terdekat.</div>
     <div class="spControls2">
@@ -2442,6 +2444,7 @@ LIVE['speed-test']=t=>{
         <button type="button" data-size="hemat">HEMAT<small>10/5 MB</small></button>
         <button type="button" data-size="standar" class="active">STANDAR<small>25/10 MB</small></button>
         <button type="button" data-size="akurat">AKURAT<small>50/20 MB</small></button>
+        <button type="button" data-size="turbo">TURBO<small>100/25 MB</small></button>
       </div>
       <label class="spSwitch2"><input type="checkbox" id="spPrivacy"><span class="spSwitchTrack"></span>PRIVACY</label>
     </div>
@@ -2449,17 +2452,21 @@ LIVE['speed-test']=t=>{
       <button class="btn spRun" id="go">[R] RUN_TEST</button>
       <button class="btn spGhost" id="spStop" disabled>[Esc] STOP</button>
       <button class="btn spGhost" id="cp">COPY_RESULT</button>
+      <button class="btn spGhost" id="spCopyJson">COPY_JSON</button>
+      <button class="btn spGhost" id="spCopyCsv">COPY_CSV</button>
       <button class="btn spGhost" id="spTheme">[C] THEME: CYBER</button>
     </div>
     <div id="spHist"></div>
     <div class="spKeys" aria-hidden="true">
-      <span><b>R</b> Run</span><span><b>S</b> Size</span><span><b>P</b> Privacy</span><span><b>C</b> Theme</span><span><b>Esc</b> Stop</span>
+      <span><b>R</b> Run</span><span><b>S</b> Size</span><span><b>P</b> Privacy</span><span><b>C</b> Theme</span><span><b>Esc</b> Stop</span><span><b>Q</b> Semua tools</span>
     </div>
   </div>
   <p class="muted">Diukur langsung dari browser kamu — yang terukur kecepatan perangkat ini,
   termasuk pengaruh WiFi, VPN, dan jaringanmu saat ini. Riwayat tes hanya tersimpan
   di browser ini, tidak dikirim ke server JakowiTools.</p>`);
-  const PRESETS={hemat:[10,5],standar:[25,10],akurat:[50,20]};
+  const PRESETS={hemat:[10,5],standar:[25,10],akurat:[50,20],turbo:[100,25]};
+  const spCfg=(()=>{try{return JSON.parse(localStorage.getItem('jakowi-speed-config')||'{}');}catch(e){return{};}})();
+  const saveCfg=()=>{try{localStorage.setItem('jakowi-speed-config',JSON.stringify({size:sizeKey,theme:THEMES[themeIdx][0],privacy:$('spPrivacy').checked}));}catch(e){}};
   const BASE='https://speed.cloudflare.com';
   let ctrl=null,xhrs=[],lastResult=null,lastText='';
   const fmtMbps=v=>v>=100?String(Math.round(v)):v>=10?v.toFixed(1):v.toFixed(2);
@@ -2475,22 +2482,32 @@ LIVE['speed-test']=t=>{
     $('spProgressPct').textContent=p+'%';
     if(status)$('spStatus').textContent=status;
   };
+  let waveSamples=[];
+  const pushWave=mbps=>{
+    waveSamples.push(mbps);if(waveSamples.length>48)waveSamples.shift();
+    const max=Math.max(...waveSamples,1),blocks='▁▂▃▄▅▆▇█';
+    $('spWave').textContent=waveSamples.map(v=>blocks[Math.min(7,Math.floor(v/max*8))]).join('');
+  };
   const setActiveCard=id=>{
     ['spCardPing','spCardDown','spCardUp'].forEach(c=>$(c).classList.toggle('active',c===id));
   };
   const REDACT='░'.repeat(14);
+  const COLO_CITY={CGK:'Jakarta',SIN:'Singapore',KUL:'Kuala Lumpur',HKG:'Hong Kong',NRT:'Tokyo',ICN:'Seoul',SYD:'Sydney',BOM:'Mumbai',DEL:'New Delhi',FRA:'Frankfurt',LHR:'London',AMS:'Amsterdam',CDG:'Paris',LAX:'Los Angeles',SFO:'San Francisco',ORD:'Chicago',IAD:'Washington',GRU:'São Paulo'};
   const profRow=(k,v)=>`<div class="spRow"><span>${k}</span><b>${netEsc(v||'—')}</b></div>`;
   const renderProfile=(meta)=>{
     const priv=$('spPrivacy').checked,m=meta||{};
     $('spPrivBadge').textContent=priv?'PRIVACY ON':'PRIVACY OFF';
     $('spPrivBadge').classList.toggle('on',priv);
+    const conn=navigator.connection||{};
+    const iface=[conn.type,conn.effectiveType].filter(Boolean).join(' · ')||'Browser';
     $('spProfile').innerHTML=
-      profRow('ASN',m.asn?'AS'+m.asn:null)
+      profRow('ISP',priv?REDACT:(m.isp||null))
+      +profRow('ASN',m.asn?'AS'+m.asn:null)
       +profRow('Location',priv?REDACT:([m.city,m.country].filter(Boolean).join(', ')||null))
-      +profRow('Interface','Browser')
+      +profRow('Interface',iface)
       +profRow('Jitter',lastResult&&lastResult.jitter!=null?'±'+lastResult.jitter+' ms':null);
     $('spEdge').innerHTML=
-      profRow('Node',m.colo||null)
+      profRow('Node',m.colo?(m.colo+(COLO_CITY[m.colo]?' ('+COLO_CITY[m.colo]+')':'')):null)
       +profRow('Server','speed.cloudflare.com (Anycast)')
       +profRow('Protocol','HTTPS / TLS')
       +profRow('Public IP',priv?REDACT:(m.ip||null));
@@ -2500,19 +2517,21 @@ LIVE['speed-test']=t=>{
     $('spSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.size===key));
     const [d,u]=PRESETS[key];
     $('spPayload').textContent=d+' MB ↓ / '+u+' MB ↑';
+    saveCfg();
   };
   $('spSeg').addEventListener('click',e=>{
     const btn=e.target.closest('button[data-size]');
     if(!btn||btn.disabled)return;
     applySize(btn.dataset.size);
   });
-  const THEMES=[['cyber','CYBER'],['catppuccin','CATPPUCCIN'],['dracula','DRACULA'],['tokyo','TOKYO NIGHT']];
-  let themeIdx=0;
-  const cycleTheme=()=>{
-    themeIdx=(themeIdx+1)%THEMES.length;
+  const THEMES=[['cyber','CYBER'],['catppuccin','CATPPUCCIN'],['dracula','DRACULA'],['tokyo','TOKYO NIGHT'],['nord','NORD'],['gruvbox','GRUVBOX'],['solarized-dark','SOLARIZED DARK'],['solarized-light','SOLARIZED LIGHT']];
+  let themeIdx=Math.max(0,THEMES.findIndex(x=>x[0]===spCfg.theme));
+  const applyTheme=()=>{
     $('spTerm').dataset.theme=THEMES[themeIdx][0];
     $('spTheme').textContent='[C] THEME: '+THEMES[themeIdx][1];
+    saveCfg();
   };
+  const cycleTheme=()=>{themeIdx=(themeIdx+1)%THEMES.length;applyTheme();};
   $('spTheme').onclick=cycleTheme;
   const loadHist=()=>{try{return JSON.parse(localStorage.getItem('jakowi-speed-history')||'[]');}catch(e){return[];}};
   const trendBar=(vals)=>{
@@ -2528,22 +2547,45 @@ LIVE['speed-test']=t=>{
     $('spTrendUp').textContent=trendBar(chron.map(h=>h.up));
     $('spPeakDown').textContent=hist.length?'max '+fmtMbps(Math.max(...hist.map(h=>h.down))):'max —';
     $('spPeakUp').textContent=hist.length?'max '+fmtMbps(Math.max(...hist.map(h=>h.up))):'max —';
+    $('spTrendPing').textContent=trendBar(chron.map(h=>h.ping));
+    $('spPeakPing').textContent=hist.length?'ping '+Math.min(...hist.map(h=>h.ping))+'–'+Math.max(...hist.map(h=>h.ping))+' ms':'ping —';
     if(!hist.length){$('spHist').innerHTML='';return;}
     const avg=k=>hist.reduce((a,h)=>a+h[k],0)/hist.length;
     $('spHist').innerHTML='<div class="spHistHead"><span>TEST HISTORY</span><span>'
       +hist.length+' runs · avg ↓'+fmtMbps(avg('down'))+' ↑'+fmtMbps(avg('up'))
       +' · peak ↓'+fmtMbps(Math.max(...hist.map(h=>h.down)))+' Mbps</span></div>'
       +'<div class="spHistWrap"><table class="spHistTable"><thead><tr><th>#</th><th>Date &amp; Time</th><th>Ping</th><th>Down</th><th>Up</th></tr></thead><tbody>'
-      +hist.map((h,i)=>`<tr><td>${hist.length-i}</td><td>${netEsc(new Date(h.at).toLocaleString('id-ID'))}</td>`
-        +`<td class="cPing">${h.ping} ms</td><td class="cDown">${fmtMbps(h.down)} Mbps</td><td class="cUp">${fmtMbps(h.up)} Mbps</td></tr>`).join('')
+      +hist.map((h,i)=>`<tr class="spHistRow" data-i="${i}" title="Klik untuk detail"><td>${hist.length-i}</td><td>${netEsc(new Date(h.at).toLocaleString('id-ID'))}</td>`
+        +`<td class="cPing">${h.ping} ms</td><td class="cDown">${fmtMbps(h.down)} Mbps</td><td class="cUp">${fmtMbps(h.up)} Mbps</td>`
+        +`<td><button class="spDel" data-del="${i}" title="Hapus baris ini">✕</button></td></tr>`).join('')
       +'</tbody></table></div>'
-      +'<div class="btns"><button class="btn spGhost" id="spClearHist">CLEAR_HISTORY</button></div>';
+      +'<div class="btns"><button class="btn spGhost" id="spExportHist">EXPORT_JSON</button>'
+      +'<button class="btn spGhost" id="spClearHist">CLEAR_HISTORY</button></div>';
+    $('spHist').querySelectorAll('.spHistRow').forEach(row=>{
+      row.onclick=e=>{
+        if(e.target.dataset.del!=null)return;
+        const h=hist[+row.dataset.i];
+        setOut('Detail tes '+new Date(h.at).toLocaleString('id-ID')
+          +'\nPing: '+h.ping+' ms'+(h.jitter!=null?' (jitter ±'+h.jitter+' ms)':'')
+          +'\nDownload: '+fmtMbps(h.down)+' Mbps\nUpload: '+fmtMbps(h.up)+' Mbps'
+          +(h.sizeLabel?'\nUkuran: '+h.sizeLabel:''));
+      };
+    });
+    $('spHist').querySelectorAll('[data-del]').forEach(btn=>{
+      btn.onclick=()=>{
+        const arr=loadHist();arr.splice(+btn.dataset.del,1);
+        try{localStorage.setItem('jakowi-speed-history',JSON.stringify(arr));}catch(e){}
+        renderHist();
+      };
+    });
+    $('spExportHist').onclick=e=>copyText(JSON.stringify(loadHist(),null,2),e.target);
     $('spClearHist').onclick=()=>{try{localStorage.removeItem('jakowi-speed-history');}catch(e){}renderHist();};
   };
   const metaRows=r=>{
     if(!r)return[];
     const priv=$('spPrivacy').checked,m=r.meta||{};
     return [
+      ['ISP',priv?null:(m.isp||null)],
       ['Server Cloudflare',m.colo||null],
       ['Lokasi',priv?null:([m.city,m.country].filter(Boolean).join(', ')||null)],
       ['ASN',m.asn?'AS'+m.asn:null],
@@ -2568,8 +2610,24 @@ LIVE['speed-test']=t=>{
       +(!priv&&m.city?`\nLokasi: ${[m.city,m.country].filter(Boolean).join(', ')}`:'')
       +(!priv&&m.ip?`\nIP: ${m.ip}`:'');
   };
-  $('spPrivacy').addEventListener('change',()=>{renderProfile(lastResult?lastResult.meta:null);if(lastResult)showResult(lastResult);});
+  $('spPrivacy').addEventListener('change',()=>{saveCfg();renderProfile(lastResult?lastResult.meta:null);if(lastResult)showResult(lastResult);});
   $('cp').onclick=e=>copyText(lastText||'Belum ada hasil tes.',e.target);
+  $('spCopyJson').onclick=e=>{
+    if(!lastResult){copyText('Belum ada hasil tes.',e.target);return;}
+    const priv=$('spPrivacy').checked,m=lastResult.meta||{};
+    copyText(JSON.stringify({ping_ms:lastResult.ping,jitter_ms:lastResult.jitter,
+      download_mbps:+lastResult.down.toFixed(2),upload_mbps:+lastResult.up.toFixed(2),
+      size:lastResult.sizeLabel,tested_at:new Date(lastResult.at).toISOString(),
+      server:'speed.cloudflare.com',colo:m.colo||null,
+      isp:priv?null:(m.isp||null),asn:m.asn?'AS'+m.asn:null,
+      location:priv?null:([m.city,m.country].filter(Boolean).join(', ')||null),
+      ip:priv?null:(m.ip||null)},null,2),e.target);
+  };
+  $('spCopyCsv').onclick=e=>{
+    if(!lastResult){copyText('Belum ada hasil tes.',e.target);return;}
+    copyText('ping_ms,download_mbps,upload_mbps\n'+lastResult.ping+','
+      +lastResult.down.toFixed(2)+','+lastResult.up.toFixed(2),e.target);
+  };
   $('spStop').onclick=()=>{if(ctrl)ctrl.abort();xhrs.forEach(x=>{try{x.abort();}catch(e){}});};
 
   async function measurePing(signal,meta){
@@ -2581,6 +2639,15 @@ LIVE['speed-test']=t=>{
     meta.asn=warm.headers.get('cf-meta-asn');
     meta.city=warm.headers.get('cf-meta-city');
     meta.country=warm.headers.get('cf-meta-country');
+    try{
+      const who=await (await fetch('https://ipwho.is/',{cache:'no-store',signal})).json();
+      if(who&&who.success!==false){
+        meta.isp=(who.connection&&(who.connection.isp||who.connection.org))||meta.isp;
+        meta.asn=meta.asn||(who.connection&&who.connection.asn);
+        meta.city=meta.city||who.city;meta.country=meta.country||who.country;
+        meta.ip=meta.ip||who.ip;
+      }
+    }catch(e){if(e.name==='AbortError')throw e;}
     const times=[];
     for(let i=0;i<5;i++){
       setProgress(i*4,'● Measuring latency… ('+(i+1)+'/5)');setOut('Mengukur ping… ('+(i+1)+'/5)');
@@ -2608,6 +2675,7 @@ LIVE['speed-test']=t=>{
       const mbps=received*8/elapsed/1e6;
       setStat('spDown','spDownBar',fmtMbps(mbps),barPct(mbps));
       setProgress(20+received/(totalMB*1e6)*45,'● Testing download throughput… '+fmtMbps(mbps)+' Mbps');
+      pushWave(mbps);
       setOut('Mengukur download… '+(received/1e6).toFixed(1)+' / '+totalMB+' MB');
     },200);
     try{
@@ -2648,6 +2716,7 @@ LIVE['speed-test']=t=>{
         const mbps=sent*8/elapsed/1e6;
         setStat('spUp','spUpBar',fmtMbps(mbps),barPct(mbps));
         setProgress(65+sent/(totalMB*1e6)*35,'● Testing upload throughput… '+fmtMbps(mbps)+' Mbps');
+        pushWave(mbps);
         setOut('Mengukur upload… '+(sent/1e6).toFixed(1)+' / '+totalMB+' MB');
       },200);
       const done=(fn,val)=>{if(settled)return;settled=true;clearInterval(tick);fn(val);};
@@ -2681,7 +2750,7 @@ LIVE['speed-test']=t=>{
   $('go').onclick=async()=>{
     const [downMB,upMB]=PRESETS[sizeKey];
     ctrl=new AbortController();xhrs=[];
-    $('go').disabled=true;$('spStop').disabled=false;$('spSeg').querySelectorAll('button').forEach(b=>b.disabled=true);setProgress(0,'● Detecting connection profile…');setActiveCard('spCardPing');
+    $('go').disabled=true;$('spStop').disabled=false;$('spSeg').querySelectorAll('button').forEach(b=>b.disabled=true);waveSamples=[];$('spWave').textContent='';setProgress(0,'● Detecting connection profile…');setActiveCard('spCardPing');
     setStat('spPing','spPingBar','…',0);
     setStat('spDown','spDownBar','–',0);
     setStat('spUp','spUpBar','–',0);
@@ -2730,7 +2799,11 @@ LIVE['speed-test']=t=>{
       $('spPrivacy').dispatchEvent(new Event('change'));}
     else if(k==='c')cycleTheme();
     else if(k==='escape'&&!$('spStop').disabled)$('spStop').click();
+    else if(k==='q')location.href='/';
   });}
+  if(spCfg.privacy)$('spPrivacy').checked=true;
+  applyTheme();
+  applySize(PRESETS[spCfg.size]?spCfg.size:'standar');
   renderProfile(null);
   renderHist();
 };

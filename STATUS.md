@@ -73,3 +73,17 @@ Langkah klik persisnya ada di README.md bagian Deploy.
   Verifikasi live: /speed-test/ terbuka, gauge ada di app.js live,
   /api/health ok, MAC Lookup menjawab SanDisk, sitemap memuat
   speed-test.
+- UI cyberpunk live 2026-12-18 04:50 WIB sesudah preview disetujui:
+  commit GitHub 302713fa, deploy 126/126 file, deployment
+  d83e081b.jakowi-tools.pages.dev, binding WEBHOOK_KV utuh.
+  Verifikasi live: /speed-test/ 200, app.js live memuat RUN_TEST/spTerm
+  (ukuran sama dengan dist), /api/health ok, MAC Lookup SanDisk.
+- Paritas blip + tema cyberpunk seluruh situs (permintaan pemilik
+  2026-12-18, preview disetujui): Speed Test v1.1 — nama ISP (ipwho.is),
+  jenis koneksi browser, 8 tema seperti blip, preset TURBO 100/25,
+  waveform live, tren ping, riwayat klik-detail/hapus per baris/export
+  JSON, copy JSON/CSV, konfigurasi tersimpan, tombol Q. Batas browser:
+  nama WiFi, IP LAN, deteksi VPN tidak bisa. Seluruh JakowiTools kini
+  tema terminal cyberpunk (gelap neon selalu, grid+scanline, mono untuk
+  chrome UI). Paket SHA256
+  f03df8150ef9e43fb13ddbf08a65396c979e6b9ab9857c7038454d019feca398.
