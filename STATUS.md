@@ -51,7 +51,7 @@ Terakhir diperbarui: 2026-12-18 (Speed Test ditambah lokal; situs live sejak 202
 
 Langkah klik persisnya ada di README.md bagian Deploy.
 
-## Speed Test (2026-12-18, lokal, belum deploy ulang)
+## Speed Test (2026-12-18, LIVE)
 - Tool `speed-test` (kategori Network) terinspirasi blip: ping/jitter,
   download, upload dari browser pengunjung ke speed.cloudflare.com
   (4 stream paralel, preset Hemat/Standar/Akurat, mode privasi,
@@ -61,8 +61,15 @@ Langkah klik persisnya ada di README.md bagian Deploy.
   pengguna). `npm test` 12/13 — 1 gagal lama di tes SSL checker
   (daysLeft 44 vs 45, sensitif zona waktu, bukan dari perubahan ini).
 - Paket deploy ulang siap: `../jakowitools-direct-upload.zip`
-  SHA256 102b066112e52eb90d8707cedd4257c132fdd9a3cace41891b83c9c82b9853d8 (UI profesional: gauge melingkar, kartu metrik, segmented control, switch privasi).
-  Source versi awal sudah ter-push ke GitHub Doujin (commit 213de465);
-  deploy Cloudflare dihentikan sebelum upload atas permintaan pemilik
-  untuk melihat preview UI profesional dulu. Menunggu persetujuan
-  preview sebelum deploy + push UI baru.
+  SHA256 6ec5210696e0b2932e17ccf2e0c9691ae7d3364d2ad6d0aa4c35ae9b7ca993b4
+  (UI terminal cyberpunk ala blip atas permintaan pemilik sesudah melihat
+  visual blip: panel gelap neon, CONNECTION PROFILE, SPEED TRENDS, tabel
+  TEST HISTORY, shortcut keyboard R/S/P/C/Esc, 4 tema Cyber/Catppuccin/
+  Dracula/Tokyo Night; menggantikan UI gauge).
+  Source ter-push ke GitHub Doujin (213de465 versi awal, c62cb891 UI
+  gauge, lalu UI cyberpunk). Deploy Cloudflare disetujui pemilik sesudah preview:
+  live 2026-12-18 04:34 WIB, 126/126 file, deployment
+  9b6ea764.jakowi-tools.pages.dev, binding WEBHOOK_KV utuh.
+  Verifikasi live: /speed-test/ terbuka, gauge ada di app.js live,
+  /api/health ok, MAC Lookup menjawab SanDisk, sitemap memuat
+  speed-test.

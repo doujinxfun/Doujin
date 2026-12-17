@@ -2401,57 +2401,61 @@ LIVE['ping-test']=t=>{
    pada respons download. Riwayat hanya di localStorage browser pengunjung. */
 LIVE['speed-test']=t=>{
   panel(t,`
-  <div class="spWrap">
-    <div class="spGaugeBox">
-      <svg class="spGauge" viewBox="0 0 200 200" role="img" aria-label="Indikator kecepatan">
-        <defs>
-          <linearGradient id="spGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#2563eb"/>
-            <stop offset="55%" stop-color="#06b6d4"/>
-            <stop offset="100%" stop-color="#22c55e"/>
-          </linearGradient>
-        </defs>
-        <circle class="spTrack" cx="100" cy="100" r="84"/>
-        <circle class="spArc" id="spArc" cx="100" cy="100" r="84"/>
-      </svg>
-      <div class="spCenter">
-        <div class="spPhase" id="spPhase">Siap tes</div>
-        <div class="spValue" id="spValue">0</div>
-        <div class="spUnit" id="spUnit">Mbps</div>
+  <div class="spTerm" id="spTerm" data-theme="cyber">
+    <div class="spHead">
+      <div class="spLogo" aria-hidden="true">SPEED<span>_TEST</span></div>
+      <div class="spHeadMeta">
+        <span class="spBadge" id="spPrivBadge">PRIVACY OFF</span>
+        <span>bandwidth &amp; latency monitor</span>
+        <span>Payload&nbsp;: <b id="spPayload">25 MB ↓ / 10 MB ↑</b></span>
+        <span>Server&nbsp;&nbsp;: <b>speed.cloudflare.com</b></span>
+      </div>
+      <div class="spTrends" aria-hidden="true">
+        <div class="spTrendsTitle">SPEED TRENDS</div>
+        <div>↓ <span id="spTrendDown">░░░░░░░░░░</span> <b id="spPeakDown">max —</b></div>
+        <div>↑ <span id="spTrendUp">░░░░░░░░░░</span> <b id="spPeakUp">max —</b></div>
       </div>
     </div>
-    <div class="spMetrics">
-      <div class="spMetric" id="spCardPing">
-        <div class="spMetricHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Ping</div>
-        <div class="spMetricValue"><span id="spPing">–</span><small>ms</small></div>
-        <div class="speedBar"><i id="spPingBar"></i></div>
+    <div class="spPanels">
+      <fieldset class="spBox"><legend>CONNECTION PROFILE</legend><div id="spProfile"></div></fieldset>
+      <fieldset class="spBox"><legend>EDGE &amp; ROUTE</legend><div id="spEdge"></div></fieldset>
+    </div>
+    <div class="spMetrics2">
+      <fieldset class="spBox spMetric2 ping" id="spCardPing"><legend>LATENCY</legend>
+        <div class="spMetricVal"><span id="spPing">–</span><small>ms</small></div>
+        <div class="spBlocks"><i id="spPingBar"></i></div></fieldset>
+      <fieldset class="spBox spMetric2 down" id="spCardDown"><legend>DOWNLOAD</legend>
+        <div class="spMetricVal"><span id="spDown">–</span><small>Mbps</small></div>
+        <div class="spBlocks"><i id="spDownBar"></i></div></fieldset>
+      <fieldset class="spBox spMetric2 up" id="spCardUp"><legend>UPLOAD</legend>
+        <div class="spMetricVal"><span id="spUp">–</span><small>Mbps</small></div>
+        <div class="spBlocks"><i id="spUpBar"></i></div></fieldset>
+    </div>
+    <div class="spProgressRow">
+      <div class="spProgress"><i id="spProgressBar"></i></div>
+      <span id="spProgressPct">0%</span>
+    </div>
+    <div class="spStatus" id="spStatus">● Ready — press [R] or hit RUN_TEST</div>
+    <div class="out spOut2" id="out">Tekan <b>RUN_TEST</b> untuk mengukur ping, download, dan upload koneksimu ke server Cloudflare terdekat.</div>
+    <div class="spControls2">
+      <div class="spSeg2" id="spSeg" role="group" aria-label="Ukuran tes">
+        <button type="button" data-size="hemat">HEMAT<small>10/5 MB</small></button>
+        <button type="button" data-size="standar" class="active">STANDAR<small>25/10 MB</small></button>
+        <button type="button" data-size="akurat">AKURAT<small>50/20 MB</small></button>
       </div>
-      <div class="spMetric" id="spCardDown">
-        <div class="spMetricHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</div>
-        <div class="spMetricValue"><span id="spDown">–</span><small>Mbps</small></div>
-        <div class="speedBar"><i id="spDownBar"></i></div>
-      </div>
-      <div class="spMetric" id="spCardUp">
-        <div class="spMetricHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload</div>
-        <div class="spMetricValue"><span id="spUp">–</span><small>Mbps</small></div>
-        <div class="speedBar"><i id="spUpBar"></i></div>
-      </div>
+      <label class="spSwitch2"><input type="checkbox" id="spPrivacy"><span class="spSwitchTrack"></span>PRIVACY</label>
+    </div>
+    <div class="btns spBtns2">
+      <button class="btn spRun" id="go">[R] RUN_TEST</button>
+      <button class="btn spGhost" id="spStop" disabled>[Esc] STOP</button>
+      <button class="btn spGhost" id="cp">COPY_RESULT</button>
+      <button class="btn spGhost" id="spTheme">[C] THEME: CYBER</button>
+    </div>
+    <div id="spHist"></div>
+    <div class="spKeys" aria-hidden="true">
+      <span><b>R</b> Run</span><span><b>S</b> Size</span><span><b>P</b> Privacy</span><span><b>C</b> Theme</span><span><b>Esc</b> Stop</span>
     </div>
   </div>
-  <div class="spControls">
-    <div class="spSeg" id="spSeg" role="group" aria-label="Ukuran tes">
-      <button type="button" data-size="hemat">Hemat<small>10 / 5 MB</small></button>
-      <button type="button" data-size="standar" class="active">Standar<small>25 / 10 MB</small></button>
-      <button type="button" data-size="akurat">Akurat<small>50 / 20 MB</small></button>
-    </div>
-    <label class="spSwitch"><input type="checkbox" id="spPrivacy"><span class="spSwitchTrack"></span>Mode privasi</label>
-  </div>
-  <p class="muted spHint">Ukuran tes menentukan kuota terpakai (download / upload). Mode privasi menyembunyikan IP &amp; kota.</p>
-  <div class="out spOut" id="out"><span class="spDot"></span>Tekan <b>Mulai Tes</b> untuk mengukur ping, download, dan upload koneksimu ke server Cloudflare terdekat.</div>
-  <div class="btns spBtns"><button class="btn primary spStart" id="go">Mulai Tes</button>
-  <button class="btn" id="spStop" disabled>Berhenti</button>
-  <button class="btn" id="cp">Salin hasil</button></div>
-  <div id="spHist"></div>
   <p class="muted">Diukur langsung dari browser kamu — yang terukur kecepatan perangkat ini,
   termasuk pengaruh WiFi, VPN, dan jaringanmu saat ini. Riwayat tes hanya tersimpan
   di browser ini, tidak dikirim ke server JakowiTools.</p>`);
@@ -2465,32 +2469,75 @@ LIVE['speed-test']=t=>{
     if(barId)$(barId).style.width=Math.max(0,Math.min(100,pct||0))+'%';
   };
   let sizeKey='standar';
-  const ARC_LEN=2*Math.PI*84*0.75;
-  const setGauge=(value,unit,phase,pct)=>{
-    $('spValue').textContent=value;
-    $('spUnit').textContent=unit;
-    if(phase)$('spPhase').textContent=phase;
-    const p=Math.max(0,Math.min(100,pct||0));
-    $('spArc').style.strokeDasharray=(p/100*ARC_LEN)+' '+ARC_LEN;
-    $('spArc').style.opacity=p>0?'1':'0';
+  const setProgress=(pct,status)=>{
+    const p=Math.max(0,Math.min(100,Math.round(pct||0)));
+    $('spProgressBar').style.width=p+'%';
+    $('spProgressPct').textContent=p+'%';
+    if(status)$('spStatus').textContent=status;
   };
   const setActiveCard=id=>{
     ['spCardPing','spCardDown','spCardUp'].forEach(c=>$(c).classList.toggle('active',c===id));
   };
+  const REDACT='░'.repeat(14);
+  const profRow=(k,v)=>`<div class="spRow"><span>${k}</span><b>${netEsc(v||'—')}</b></div>`;
+  const renderProfile=(meta)=>{
+    const priv=$('spPrivacy').checked,m=meta||{};
+    $('spPrivBadge').textContent=priv?'PRIVACY ON':'PRIVACY OFF';
+    $('spPrivBadge').classList.toggle('on',priv);
+    $('spProfile').innerHTML=
+      profRow('ASN',m.asn?'AS'+m.asn:null)
+      +profRow('Location',priv?REDACT:([m.city,m.country].filter(Boolean).join(', ')||null))
+      +profRow('Interface','Browser')
+      +profRow('Jitter',lastResult&&lastResult.jitter!=null?'±'+lastResult.jitter+' ms':null);
+    $('spEdge').innerHTML=
+      profRow('Node',m.colo||null)
+      +profRow('Server','speed.cloudflare.com (Anycast)')
+      +profRow('Protocol','HTTPS / TLS')
+      +profRow('Public IP',priv?REDACT:(m.ip||null));
+  };
+  const applySize=key=>{
+    sizeKey=key;
+    $('spSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.size===key));
+    const [d,u]=PRESETS[key];
+    $('spPayload').textContent=d+' MB ↓ / '+u+' MB ↑';
+  };
   $('spSeg').addEventListener('click',e=>{
     const btn=e.target.closest('button[data-size]');
     if(!btn||btn.disabled)return;
-    sizeKey=btn.dataset.size;
-    $('spSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn));
+    applySize(btn.dataset.size);
   });
+  const THEMES=[['cyber','CYBER'],['catppuccin','CATPPUCCIN'],['dracula','DRACULA'],['tokyo','TOKYO NIGHT']];
+  let themeIdx=0;
+  const cycleTheme=()=>{
+    themeIdx=(themeIdx+1)%THEMES.length;
+    $('spTerm').dataset.theme=THEMES[themeIdx][0];
+    $('spTheme').textContent='[C] THEME: '+THEMES[themeIdx][1];
+  };
+  $('spTheme').onclick=cycleTheme;
   const loadHist=()=>{try{return JSON.parse(localStorage.getItem('jakowi-speed-history')||'[]');}catch(e){return[];}};
+  const trendBar=(vals)=>{
+    if(!vals.length)return '░'.repeat(10);
+    const max=Math.max(...vals,1);
+    const blocks=' ▁▂▃▄▅▆▇█';
+    return vals.slice(-10).map(v=>blocks[Math.max(1,Math.round(v/max*8))]).join('').padEnd(10,'░');
+  };
   const renderHist=()=>{
     const hist=loadHist();
+    const chron=[...hist].reverse();
+    $('spTrendDown').textContent=trendBar(chron.map(h=>h.down));
+    $('spTrendUp').textContent=trendBar(chron.map(h=>h.up));
+    $('spPeakDown').textContent=hist.length?'max '+fmtMbps(Math.max(...hist.map(h=>h.down))):'max —';
+    $('spPeakUp').textContent=hist.length?'max '+fmtMbps(Math.max(...hist.map(h=>h.up))):'max —';
     if(!hist.length){$('spHist').innerHTML='';return;}
-    $('spHist').innerHTML='<label>Riwayat tes di browser ini</label><div class="out" style="margin-top:6px">'
-      +hist.map(h=>`<div class="kv"><span>${netEsc(new Date(h.at).toLocaleString('id-ID'))}</span>`
-        +`<b>Ping ${h.ping} ms · ↓ ${fmtMbps(h.down)} · ↑ ${fmtMbps(h.up)} Mbps</b></div>`).join('')
-      +'</div><div class="btns"><button class="btn" id="spClearHist">Hapus riwayat</button></div>';
+    const avg=k=>hist.reduce((a,h)=>a+h[k],0)/hist.length;
+    $('spHist').innerHTML='<div class="spHistHead"><span>TEST HISTORY</span><span>'
+      +hist.length+' runs · avg ↓'+fmtMbps(avg('down'))+' ↑'+fmtMbps(avg('up'))
+      +' · peak ↓'+fmtMbps(Math.max(...hist.map(h=>h.down)))+' Mbps</span></div>'
+      +'<div class="spHistWrap"><table class="spHistTable"><thead><tr><th>#</th><th>Date &amp; Time</th><th>Ping</th><th>Down</th><th>Up</th></tr></thead><tbody>'
+      +hist.map((h,i)=>`<tr><td>${hist.length-i}</td><td>${netEsc(new Date(h.at).toLocaleString('id-ID'))}</td>`
+        +`<td class="cPing">${h.ping} ms</td><td class="cDown">${fmtMbps(h.down)} Mbps</td><td class="cUp">${fmtMbps(h.up)} Mbps</td></tr>`).join('')
+      +'</tbody></table></div>'
+      +'<div class="btns"><button class="btn spGhost" id="spClearHist">CLEAR_HISTORY</button></div>';
     $('spClearHist').onclick=()=>{try{localStorage.removeItem('jakowi-speed-history');}catch(e){}renderHist();};
   };
   const metaRows=r=>{
@@ -2506,8 +2553,9 @@ LIVE['speed-test']=t=>{
       ['Waktu tes',new Date(r.at).toLocaleString('id-ID')]];
   };
   const showResult=r=>{
-    setGauge(fmtMbps(r.down),'Mbps','Download',barPct(r.down));
-    setActiveCard('spCardDown');
+    setProgress(100,'● Test complete — press [R] to run again');
+    setActiveCard(null);
+    renderProfile(r.meta);
     const verdict=r.down>=50?'Kencang — streaming 4K dan download besar nyaman.'
       :r.down>=20?'Bagus — streaming HD dan meeting online lancar.'
       :r.down>=5?'Cukup — browsing dan streaming SD/HD masih oke.'
@@ -2520,7 +2568,7 @@ LIVE['speed-test']=t=>{
       +(!priv&&m.city?`\nLokasi: ${[m.city,m.country].filter(Boolean).join(', ')}`:'')
       +(!priv&&m.ip?`\nIP: ${m.ip}`:'');
   };
-  $('spPrivacy').addEventListener('change',()=>{if(lastResult)showResult(lastResult);});
+  $('spPrivacy').addEventListener('change',()=>{renderProfile(lastResult?lastResult.meta:null);if(lastResult)showResult(lastResult);});
   $('cp').onclick=e=>copyText(lastText||'Belum ada hasil tes.',e.target);
   $('spStop').onclick=()=>{if(ctrl)ctrl.abort();xhrs.forEach(x=>{try{x.abort();}catch(e){}});};
 
@@ -2535,7 +2583,7 @@ LIVE['speed-test']=t=>{
     meta.country=warm.headers.get('cf-meta-country');
     const times=[];
     for(let i=0;i<5;i++){
-      setOut('Mengukur ping… ('+(i+1)+'/5)');
+      setProgress(i*4,'● Measuring latency… ('+(i+1)+'/5)');setOut('Mengukur ping… ('+(i+1)+'/5)');
       const start=performance.now();
       const r=await fetch(BASE+'/__down?bytes=0&jakowi='+Date.now()+'-'+i,
         {cache:'no-store',signal});
@@ -2559,7 +2607,7 @@ LIVE['speed-test']=t=>{
       if(elapsed<0.3)return;
       const mbps=received*8/elapsed/1e6;
       setStat('spDown','spDownBar',fmtMbps(mbps),barPct(mbps));
-      setGauge(fmtMbps(mbps),'Mbps','Download',barPct(mbps));
+      setProgress(20+received/(totalMB*1e6)*45,'● Testing download throughput… '+fmtMbps(mbps)+' Mbps');
       setOut('Mengukur download… '+(received/1e6).toFixed(1)+' / '+totalMB+' MB');
     },200);
     try{
@@ -2599,7 +2647,7 @@ LIVE['speed-test']=t=>{
         if(elapsed<0.3||!sent)return;
         const mbps=sent*8/elapsed/1e6;
         setStat('spUp','spUpBar',fmtMbps(mbps),barPct(mbps));
-        setGauge(fmtMbps(mbps),'Mbps','Upload',barPct(mbps));
+        setProgress(65+sent/(totalMB*1e6)*35,'● Testing upload throughput… '+fmtMbps(mbps)+' Mbps');
         setOut('Mengukur upload… '+(sent/1e6).toFixed(1)+' / '+totalMB+' MB');
       },200);
       const done=(fn,val)=>{if(settled)return;settled=true;clearInterval(tick);fn(val);};
@@ -2633,7 +2681,7 @@ LIVE['speed-test']=t=>{
   $('go').onclick=async()=>{
     const [downMB,upMB]=PRESETS[sizeKey];
     ctrl=new AbortController();xhrs=[];
-    $('go').disabled=true;$('spStop').disabled=false;$('spSeg').querySelectorAll('button').forEach(b=>b.disabled=true);setGauge('…','ms','Ping',0);setActiveCard('spCardPing');
+    $('go').disabled=true;$('spStop').disabled=false;$('spSeg').querySelectorAll('button').forEach(b=>b.disabled=true);setProgress(0,'● Detecting connection profile…');setActiveCard('spCardPing');
     setStat('spPing','spPingBar','…',0);
     setStat('spDown','spDownBar','–',0);
     setStat('spUp','spUpBar','–',0);
@@ -2641,7 +2689,8 @@ LIVE['speed-test']=t=>{
       const meta={};
       const {ping,jitter}=await measurePing(ctrl.signal,meta);
       setStat('spPing','spPingBar',String(ping),Math.max(4,100-ping/2));
-      setGauge(String(ping),'ms','Ping',Math.max(4,100-ping/2));
+      setProgress(20,'● Latency '+ping+' ms — testing download…');
+      renderProfile(meta);
       setActiveCard('spCardDown');
       const down=await measureDownload(downMB,ctrl.signal);
       setStat('spDown','spDownBar',fmtMbps(down),barPct(down));
@@ -2652,7 +2701,6 @@ LIVE['speed-test']=t=>{
       lastResult={at:Date.now(),ping,jitter,down,up,meta,
         sizeLabel:'Download '+downMB+' MB · Upload '+upMB+' MB'};
       showResult(lastResult);
-      $('spPhase').textContent='Selesai · Download';
       try{
         const hist=loadHist();
         hist.unshift({at:lastResult.at,ping,down,up});
@@ -2661,13 +2709,29 @@ LIVE['speed-test']=t=>{
       renderHist();
     }catch(e){
       setActiveCard(null);
-      if(e.name==='AbortError'){$('spPhase').textContent='Dihentikan';setOut('Tes dihentikan.');}
+      if(e.name==='AbortError'){setProgress(0,'● Test stopped');setOut('Tes dihentikan.');}
       else setOut('Error: '+e.message+' Cek koneksi internet lalu coba lagi.');
     }finally{
       $('go').disabled=false;$('spStop').disabled=true;$('spSeg').querySelectorAll('button').forEach(b=>b.disabled=false);
       ctrl=null;xhrs=[];
     }
   };
+  if(!document._spKeys){document._spKeys=true;document.addEventListener('keydown',e=>{
+    if(!$('spTerm')||e.metaKey||e.ctrlKey||e.altKey)return;
+    const tag=(e.target&&e.target.tagName)||'';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+    const k=e.key.toLowerCase();
+    if(k==='r'&&!$('go').disabled)$('go').click();
+    else if(k==='s'&&!$('go').disabled){
+      const keys=Object.keys(PRESETS);
+      applySize(keys[(keys.indexOf(sizeKey)+1)%keys.length]);
+    }
+    else if(k==='p'){$('spPrivacy').checked=!$('spPrivacy').checked;
+      $('spPrivacy').dispatchEvent(new Event('change'));}
+    else if(k==='c')cycleTheme();
+    else if(k==='escape'&&!$('spStop').disabled)$('spStop').click();
+  });}
+  renderProfile(null);
   renderHist();
 };
 
