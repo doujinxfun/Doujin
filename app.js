@@ -84,6 +84,7 @@ const CATEGORIES = [
   ["whois-lookup","WHOIS Lookup","Info pemilik domain",1],
   ["http-headers","HTTP Headers","Lihat header respons website",1],
   ["ping-test","Ping Test","Ping server dari browser",1],
+  ["speed-test","Speed Test","Tes kecepatan internet: ping, download, upload",1],
   ["port-checker","Port Checker","Cek port TCP terbuka",1],
   ["ssl-checker","SSL Checker","Cek sertifikat SSL",1],
   ["website-status","Website Status","Website up atau down?",1],
@@ -2392,6 +2393,226 @@ LIVE['ping-test']=t=>{
       +'\n\nRata-rata ±'+avg+' ms · tercepat ±'+Math.min(...ok)+' ms · terlambat ±'+Math.max(...ok)
       +' ms · gagal '+(4-ok.length)+'/4');
   });
+};
+
+/* Speed Test versi web (terinspirasi blip): ping, download, upload diukur
+   langsung dari browser pengunjung ke speed.cloudflare.com (endpoint publik
+   Cloudflare, CORS terbuka). Metadata koneksi dibaca dari header cf-meta-*
+   pada respons download. Riwayat hanya di localStorage browser pengunjung. */
+LIVE['speed-test']=t=>{
+  panel(t,`
+  <div class="stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div class="stat"><b id="spPing">–</b><span>Ping (ms)</span>
+      <div class="speedBar"><i id="spPingBar"></i></div></div>
+    <div class="stat"><b id="spDown">–</b><span>Download (Mbps)</span>
+      <div class="speedBar"><i id="spDownBar"></i></div></div>
+    <div class="stat"><b id="spUp">–</b><span>Upload (Mbps)</span>
+      <div class="speedBar"><i id="spUpBar"></i></div></div>
+  </div>
+  <label>Ukuran tes (makin besar makin akurat, makin banyak kuota terpakai)</label>
+  <select id="spSize">
+    <option value="hemat">Hemat — download 10 MB, upload 5 MB</option>
+    <option value="standar" selected>Standar — download 25 MB, upload 10 MB</option>
+    <option value="akurat">Akurat — download 50 MB, upload 20 MB</option>
+  </select>
+  <div class="checks" style="margin-top:12px">
+    <label><input type="checkbox" id="spPrivacy"> Mode privasi (sembunyikan IP &amp; kota)</label>
+  </div>
+  <div class="out" id="out">Tekan <b>Mulai Tes</b> untuk mengukur ping, download, dan upload koneksimu
+ke server Cloudflare terdekat. Kuota terpakai kira-kira sebesar ukuran tes yang dipilih.</div>
+  <div class="btns"><button class="btn primary" id="go">Mulai Tes</button>
+  <button class="btn" id="spStop" disabled>Berhenti</button>
+  <button class="btn" id="cp">Salin hasil</button></div>
+  <div id="spHist"></div>
+  <p class="muted">Diukur langsung dari browser kamu — yang terukur kecepatan perangkat ini,
+  termasuk pengaruh WiFi, VPN, dan jaringanmu saat ini. Riwayat tes hanya tersimpan
+  di browser ini, tidak dikirim ke server JakowiTools.</p>`);
+  const PRESETS={hemat:[10,5],standar:[25,10],akurat:[50,20]};
+  const BASE='https://speed.cloudflare.com';
+  let ctrl=null,xhrs=[],lastResult=null,lastText='';
+  const fmtMbps=v=>v>=100?String(Math.round(v)):v>=10?v.toFixed(1):v.toFixed(2);
+  const barPct=mbps=>Math.min(100,Math.log10(mbps+1)/Math.log10(1001)*100);
+  const setStat=(id,barId,text,pct)=>{
+    $(id).textContent=text;
+    if(barId)$(barId).style.width=Math.max(0,Math.min(100,pct||0))+'%';
+  };
+  const loadHist=()=>{try{return JSON.parse(localStorage.getItem('jakowi-speed-history')||'[]');}catch(e){return[];}};
+  const renderHist=()=>{
+    const hist=loadHist();
+    if(!hist.length){$('spHist').innerHTML='';return;}
+    $('spHist').innerHTML='<label>Riwayat tes di browser ini</label><div class="out" style="margin-top:6px">'
+      +hist.map(h=>`<div class="kv"><span>${netEsc(new Date(h.at).toLocaleString('id-ID'))}</span>`
+        +`<b>Ping ${h.ping} ms · ↓ ${fmtMbps(h.down)} · ↑ ${fmtMbps(h.up)} Mbps</b></div>`).join('')
+      +'</div><div class="btns"><button class="btn" id="spClearHist">Hapus riwayat</button></div>';
+    $('spClearHist').onclick=()=>{try{localStorage.removeItem('jakowi-speed-history');}catch(e){}renderHist();};
+  };
+  const metaRows=r=>{
+    if(!r)return[];
+    const priv=$('spPrivacy').checked,m=r.meta||{};
+    return [
+      ['Server Cloudflare',m.colo||null],
+      ['Lokasi',priv?null:([m.city,m.country].filter(Boolean).join(', ')||null)],
+      ['ASN',m.asn?'AS'+m.asn:null],
+      ['IP publik',priv?null:(m.ip||null)],
+      ['Jitter ping',r.jitter!=null?'±'+r.jitter+' ms':null],
+      ['Ukuran tes',r.sizeLabel],
+      ['Waktu tes',new Date(r.at).toLocaleString('id-ID')]];
+  };
+  const showResult=r=>{
+    const verdict=r.down>=50?'Kencang — streaming 4K dan download besar nyaman.'
+      :r.down>=20?'Bagus — streaming HD dan meeting online lancar.'
+      :r.down>=5?'Cukup — browsing dan streaming SD/HD masih oke.'
+      :'Lambat — streaming dan meeting online mungkin tersendat.';
+    $('out').innerHTML=`<div class="big" style="font-size:24px">↓ ${fmtMbps(r.down)} Mbps · ↑ ${fmtMbps(r.up)} Mbps · Ping ${r.ping} ms</div>`
+      +`<p>${verdict}</p>`+kvRows(metaRows(r));
+    const priv=$('spPrivacy').checked,m=r.meta||{};
+    lastText=`Speed Test JakowiTools\nPing: ${r.ping} ms\nDownload: ${fmtMbps(r.down)} Mbps\nUpload: ${fmtMbps(r.up)} Mbps`
+      +(m.colo?`\nServer: Cloudflare ${m.colo}`:'')
+      +(!priv&&m.city?`\nLokasi: ${[m.city,m.country].filter(Boolean).join(', ')}`:'')
+      +(!priv&&m.ip?`\nIP: ${m.ip}`:'');
+  };
+  $('spPrivacy').addEventListener('change',()=>{if(lastResult)showResult(lastResult);});
+  $('cp').onclick=e=>copyText(lastText||'Belum ada hasil tes.',e.target);
+  $('spStop').onclick=()=>{if(ctrl)ctrl.abort();xhrs.forEach(x=>{try{x.abort();}catch(e){}});};
+
+  async function measurePing(signal,meta){
+    const warm=await fetch(BASE+'/__down?bytes=1000&jakowi='+Date.now(),
+      {cache:'no-store',signal});
+    await warm.arrayBuffer();
+    meta.ip=warm.headers.get('cf-meta-ip');
+    meta.colo=warm.headers.get('cf-meta-colo');
+    meta.asn=warm.headers.get('cf-meta-asn');
+    meta.city=warm.headers.get('cf-meta-city');
+    meta.country=warm.headers.get('cf-meta-country');
+    const times=[];
+    for(let i=0;i<5;i++){
+      setOut('Mengukur ping… ('+(i+1)+'/5)');
+      const start=performance.now();
+      const r=await fetch(BASE+'/__down?bytes=0&jakowi='+Date.now()+'-'+i,
+        {cache:'no-store',signal});
+      await r.arrayBuffer();
+      times.push(performance.now()-start);
+    }
+    const sorted=[...times].sort((a,b)=>a-b);
+    const ping=Math.round(sorted[Math.floor(sorted.length/2)]);
+    let jitter=0;
+    for(let i=1;i<times.length;i++)jitter+=Math.abs(times[i]-times[i-1]);
+    jitter=Math.round(jitter/(times.length-1));
+    return {ping,jitter};
+  }
+
+  async function measureDownload(totalMB,signal){
+    const streams=4,perStream=Math.floor(totalMB*1e6/streams);
+    let received=0,firstByte=0;
+    const tick=setInterval(()=>{
+      if(!firstByte)return;
+      const elapsed=(performance.now()-firstByte)/1000;
+      if(elapsed<0.3)return;
+      const mbps=received*8/elapsed/1e6;
+      setStat('spDown','spDownBar',fmtMbps(mbps),barPct(mbps));
+      setOut('Mengukur download… '+(received/1e6).toFixed(1)+' / '+totalMB+' MB');
+    },200);
+    try{
+      await Promise.all(Array.from({length:streams},async(_,i)=>{
+        const r=await fetch(BASE+'/__down?bytes='+perStream+'&jakowi='+Date.now()+'-'+i,
+          {cache:'no-store',signal});
+        if(!r.ok||!r.body)throw new Error('Server tes menjawab status '+r.status+'.');
+        const reader=r.body.getReader();
+        for(;;){
+          const {done,value}=await reader.read();
+          if(done)break;
+          if(!firstByte)firstByte=performance.now();
+          received+=value.length;
+          if(performance.now()-firstByte>15000){await reader.cancel();break;}
+        }
+      }));
+    }finally{clearInterval(tick);}
+    const elapsed=Math.max((performance.now()-firstByte)/1000,0.01);
+    return received*8/elapsed/1e6;
+  }
+
+  function measureUpload(totalMB){
+    return new Promise((resolve,reject)=>{
+      const streams=4,perStream=Math.floor(totalMB*1e6/streams);
+      const block=new Uint8Array(65536);
+      crypto.getRandomValues(block);
+      const parts=[];
+      let remaining=perStream;
+      while(remaining>0){parts.push(block.subarray(0,Math.min(block.length,remaining)));remaining-=block.length;}
+      const payload=new Blob(parts,{type:'application/octet-stream'});
+      const loaded=new Array(streams).fill(0);
+      let finished=0,firstProgress=0,settled=false;
+      const start=performance.now();
+      const tick=setInterval(()=>{
+        const sent=loaded.reduce((a,b)=>a+b,0);
+        const elapsed=(performance.now()-(firstProgress||start))/1000;
+        if(elapsed<0.3||!sent)return;
+        const mbps=sent*8/elapsed/1e6;
+        setStat('spUp','spUpBar',fmtMbps(mbps),barPct(mbps));
+        setOut('Mengukur upload… '+(sent/1e6).toFixed(1)+' / '+totalMB+' MB');
+      },200);
+      const done=(fn,val)=>{if(settled)return;settled=true;clearInterval(tick);fn(val);};
+      xhrs=Array.from({length:streams},(_,i)=>{
+        const xhr=new XMLHttpRequest();
+        xhr.open('POST',BASE+'/__up?jakowi='+Date.now()+'-'+i);
+        xhr.timeout=20000;
+        xhr.upload.onprogress=e=>{
+          if(!firstProgress)firstProgress=performance.now();
+          loaded[i]=e.loaded;
+        };
+        xhr.onload=()=>{loaded[i]=perStream;
+          if(++finished===streams){
+            const elapsed=Math.max((performance.now()-(firstProgress||start))/1000,0.01);
+            done(resolve,totalMB*1e6*8/elapsed/1e6);
+          }};
+        xhr.onerror=()=>done(reject,new Error('Upload gagal — koneksi ke server tes terputus.'));
+        xhr.ontimeout=()=>{
+          const sent=loaded.reduce((a,b)=>a+b,0);
+          const elapsed=Math.max((performance.now()-(firstProgress||start))/1000,0.01);
+          if(sent>0)done(resolve,sent*8/elapsed/1e6);
+          else done(reject,new Error('Upload timeout. Coba ukuran Hemat.'));
+        };
+        xhr.onabort=()=>done(reject,new DOMException('Dihentikan','AbortError'));
+        xhr.send(payload);
+        return xhr;
+      });
+    });
+  }
+
+  $('go').onclick=async()=>{
+    const sizeKey=$('spSize').value,[downMB,upMB]=PRESETS[sizeKey];
+    ctrl=new AbortController();xhrs=[];
+    $('go').disabled=true;$('spStop').disabled=false;$('spSize').disabled=true;
+    setStat('spPing','spPingBar','…',0);
+    setStat('spDown','spDownBar','–',0);
+    setStat('spUp','spUpBar','–',0);
+    try{
+      const meta={};
+      const {ping,jitter}=await measurePing(ctrl.signal,meta);
+      setStat('spPing','spPingBar',String(ping),Math.max(4,100-ping/2));
+      const down=await measureDownload(downMB,ctrl.signal);
+      setStat('spDown','spDownBar',fmtMbps(down),barPct(down));
+      setOut('Mengukur upload…');
+      const up=await measureUpload(upMB);
+      setStat('spUp','spUpBar',fmtMbps(up),barPct(up));
+      lastResult={at:Date.now(),ping,jitter,down,up,meta,
+        sizeLabel:'Download '+downMB+' MB · Upload '+upMB+' MB'};
+      showResult(lastResult);
+      try{
+        const hist=loadHist();
+        hist.unshift({at:lastResult.at,ping,down,up});
+        localStorage.setItem('jakowi-speed-history',JSON.stringify(hist.slice(0,10)));
+      }catch(e){}
+      renderHist();
+    }catch(e){
+      if(e.name==='AbortError')setOut('Tes dihentikan.');
+      else setOut('Error: '+e.message+' Cek koneksi internet lalu coba lagi.');
+    }finally{
+      $('go').disabled=false;$('spStop').disabled=true;$('spSize').disabled=false;
+      ctrl=null;xhrs=[];
+    }
+  };
+  renderHist();
 };
 
 LIVE['bcrypt-generator']=t=>{

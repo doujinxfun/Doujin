@@ -49,3 +49,5 @@ footer{margin-top:44px;color:var(--muted);font-size:13px}
 }
 /* Konten SEO di bawah tool */
 .seo{max-width:720px;margin-top:36px;line-height:1.65}.seo h2{font-size:20px;margin:28px 0 8px}.seo details{margin:10px 0}.seo summary{cursor:pointer;font-weight:600}.related{list-style:none;padding:0}.related li{margin:6px 0}
+.speedBar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:10px}
+.speedBar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}

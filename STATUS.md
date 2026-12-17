@@ -1,14 +1,14 @@
 # STATUS — JakowiTools hybrid
 
-Terakhir diperbarui: 2026-12-16 (implementasi lokal, belum deploy publik)
+Terakhir diperbarui: 2026-12-18 (Speed Test ditambah lokal; situs live sejak 2026-12-17 di jakowi-tools.pages.dev, deploy ulang manual)
 
 ## Kondisi
 
 - Jalur dipilih pemilik 2026-12-16: source GitHub + Cloudflare Pages +
   Pages Functions same-domain `/api/*`.
-- Registry: **117 total / 115 live / 2 Segera** (mail-catcher, tunnel).
+- Registry: **118 total / 116 live / 2 Segera** (mail-catcher, tunnel).
 - Repo ini siap push. Folder handoff asli tidak diubah (arsip/rollback).
-- **Belum deploy publik.** Tidak ada akun dibuat, tidak ada secret disimpan.
+- Live 2026-12-17 via direct upload Cloudflare Pages (GitHub belum terhubung ke Cloudflare; update = upload ulang manual). Tidak ada secret disimpan.
 
 ## Sudah dikerjakan lokal
 
@@ -50,3 +50,17 @@ Terakhir diperbarui: 2026-12-16 (implementasi lokal, belum deploy publik)
 5. Verifikasi live + submit sitemap ke Search Console.
 
 Langkah klik persisnya ada di README.md bagian Deploy.
+
+## Speed Test (2026-12-18, lokal, belum deploy ulang)
+- Tool `speed-test` (kategori Network) terinspirasi blip: ping/jitter,
+  download, upload dari browser pengunjung ke speed.cloudflare.com
+  (4 stream paralel, preset Hemat/Standar/Akurat, mode privasi,
+  riwayat localStorage, salin hasil). Konten SEO lengkap.
+- Tes: build 118/116 lulus; Chromium asli (ukuran Hemat) menghasilkan
+  ping/download/upload nyata lewat proxy sandbox (angka bukan koneksi
+  pengguna). `npm test` 12/13 — 1 gagal lama di tes SSL checker
+  (daysLeft 44 vs 45, sensitif zona waktu, bukan dari perubahan ini).
+- Paket deploy ulang siap: `../jakowitools-direct-upload.zip`
+  SHA256 af0d0311eaa83ce937fe8acf7c30e0f91a3e2f0840f9c8ebfbd20f77a20adf8d.
+  Menunggu persetujuan pemilik untuk upload ulang ke Cloudflare +
+  push source ke repo GitHub Doujin.

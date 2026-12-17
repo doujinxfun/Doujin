@@ -235,8 +235,8 @@ await test('1', 'Beranda + pencarian menyaring sidebar dan kartu', async () => {
   liveSlugs = navAll.filter(x => x.live).map(x => x.slug);
   notes.registry = { total: navAll.length, live: liveSlugs.length,
     segera: navAll.filter(x => !x.live).map(x => x.slug) };
-  assert(stats[0] === '117' && stats[1] === '115', 'statistik: ' + stats.join('/'));
-  assert(navAll.length === 117 && liveSlugs.length === 115, `nav ${navAll.length}/${liveSlugs.length}`);
+  assert(stats[0] === '118' && stats[1] === '116', 'statistik: ' + stats.join('/'));
+  assert(navAll.length === 118 && liveSlugs.length === 116, `nav ${navAll.length}/${liveSlugs.length}`);
   assert(navAll.every(x => x.href === '/' + x.slug + '/'), 'link nav harus URL bersih');
   await page.fill('#search', 'paypal');
   await sleep(300);
@@ -247,8 +247,8 @@ await test('1', 'Beranda + pencarian menyaring sidebar dan kartu', async () => {
   await page.fill('#search', '');
   await sleep(300);
   const cardsBack = await page.$$eval('#app .card', els => els.length);
-  assert(cardsBack === 117, 'kartu setelah kosong: ' + cardsBack);
-  return `statistik ${stats.join('/')}; nav 117 (115 Live, Segera: ${notes.registry.segera.join(', ')}); `
+  assert(cardsBack === 118, 'kartu setelah kosong: ' + cardsBack);
+  return `statistik ${stats.join('/')}; nav 118 (116 Live, Segera: ${notes.registry.segera.join(', ')}); `
     + `cari "paypal" -> nav [${navHits}], kartu [${cardHits}]; kosongkan -> ${cardsBack} kartu lagi.`;
 });
 
@@ -432,7 +432,7 @@ await test('14', 'UUID + halaman Segera jujur (mail/tunnel)', async () => {
 
 const smoke = { total: 0, ok: [], pageError: [], consoleError: [], networkOnly: [], noH1: [] };
 await test('15', 'Smoke semua rute live URL bersih', async () => {
-  assert(liveSlugs.length === 115, 'slug live: ' + liveSlugs.length);
+  assert(liveSlugs.length === 116, 'slug live: ' + liveSlugs.length);
   smoke.total = liveSlugs.length;
   for (const slug of liveSlugs) {
     const p = await ctx.newPage();
