@@ -189,7 +189,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px}
 .spHistTable th,.spHistTable td{padding:7px 12px;text-align:right}
 .spHistTable th{color:var(--sp-muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--sp-line)}
 .spHistTable td:first-child,.spHistTable th:first-child,.spHistTable td:nth-child(2),.spHistTable th:nth-child(2){text-align:left}
-.spHistTable tbody tr:hover{background:rgba(34,211,238,.07)}
+.spHistTable tbody tr:hover{background:rgba(34,211,238,.04)}
 .spHistTable .cPing{color:var(--sp-orange)}.spHistTable .cDown{color:var(--sp-green)}.spHistTable .cUp{color:var(--sp-purple)}
 .spKeys{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--sp-muted);margin-top:16px;
   border-top:1px solid var(--sp-line);padding-top:12px}
