@@ -1,0 +1,27 @@
+# Konfigurasi Cloudflare Pages untuk JakowiTools.
+# Nama project di sini hanya contoh/default lokal — nama project sungguhan
+# ditentukan saat menghubungkan repo di dashboard Cloudflare (menjadi
+# <nama>.pages.dev). Jangan mengarang domain di file ini.
+name = "jakowi-tools"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# SITE_URL TIDAK ditulis di sini karena URL final belum diketahui.
+# Isi di dashboard Cloudflare Pages:
+#   Settings -> Environment variables -> SITE_URL = https://<nama>.pages.dev
+# (atau domain sendiri nanti), untuk Production dan Preview bila perlu.
+# Build command: npm run build    Output directory: dist
+
+# Webhook Catcher butuh KV. Cara mengaktifkan (sekali, di dashboard):
+#   1. Workers & Pages -> KV -> Create namespace, nama bebas (mis. jakowitools-webhook)
+#   2. Project Pages -> Settings -> Bindings -> Add -> KV namespace
+#      Variable name: WEBHOOK_KV   Namespace: yang baru dibuat
+#   3. Deploy ulang.
+# Binding sengaja TIDAK ditulis di file ini dengan ID karangan: ID namespace
+# baru ada setelah dibuat di akun pemilik. Tanpa binding, endpoint webhook
+# menjawab 503 dengan pesan jujur dan tool lain tetap jalan.
+#
+# Contoh bentuknya bila nanti mau dicatat di repo setelah namespace dibuat:
+# [[kv_namespaces]]
+# binding = "WEBHOOK_KV"
+# id = "<id-dari-dashboard>"

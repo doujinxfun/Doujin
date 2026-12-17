@@ -1,0 +1,9 @@
+dist/
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+tests/e2e-results.json
+tests/downloads/
+tests/fixtures/
+tests/.browser-home/

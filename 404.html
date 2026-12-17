@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman tidak ditemukan — JakowiTools</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/app.css">
+<script>
+// Link lama berbentuk /#/slug dialihkan ke URL bersih /slug/.
+(function () {
+  if (location.hash.startsWith('#/')) {
+    var slug = location.hash.slice(2).split('?')[0];
+    if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) location.replace('/' + slug + '/');
+  }
+})();
+</script>
+</head>
+<body>
+<main style="max-width:720px;margin:0 auto;padding:48px 20px">
+  <h1>Halaman tidak ditemukan</h1>
+  <p class="sub">Alamat ini tidak ada di JakowiTools. Mungkin tool-nya sudah pindah nama, atau URL-nya salah ketik.</p>
+  <p><a href="/">← Kembali ke semua tools</a></p>
+</main>
+</body>
+</html>

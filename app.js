@@ -1,0 +1,3020 @@
+/* ============ REGISTRY: tambah tool baru cukup tambah 1 baris di sini ============ */
+/* live:true = sudah berfungsi. Tanpa live = masuk daftar rencana (tampil "Segera"). */
+const CATEGORIES = [
+["Keuangan",[
+  ["paypal-converter","PayPal Converter","Hasil bersih USD ke Rupiah setelah fee",1],
+  ["coordinate-converter","Coordinate Converter","Konversi format koordinat GPS",1],
+]],
+["Developer",[
+  ["html-viewer","HTML Viewer","Preview kode HTML langsung",1],
+  ["json-formatter","JSON Formatter","Rapikan & validasi JSON",1],
+  ["json-minifier","JSON Minifier","Perkecil ukuran JSON",1],
+  ["javascript-formatter","JavaScript Formatter","Rapikan kode JavaScript",1],
+  ["javascript-minifier","JavaScript Minifier","Perkecil kode JavaScript",1],
+  ["css-formatter","CSS Formatter","Rapikan kode CSS",1],
+  ["css-minifier","CSS Minifier","Perkecil kode CSS",1],
+  ["uuid-generator","UUID Generator","Buat UUID v4 acak",1],
+  ["base64-encode","Base64 Encode / Decode","Encode & decode Base64",1],
+  ["url-encode","URL Encode / Decode","Encode & decode URL",1],
+  ["timestamp","Timestamp Converter","Unix timestamp ↔ tanggal",1],
+  ["json-to-csv","JSON to CSV","Konversi JSON menjadi CSV",1],
+  ["csv-to-json","CSV to JSON","Konversi CSV menjadi JSON",1],
+  ["json-to-yaml","JSON to YAML","Konversi JSON menjadi YAML",1],
+  ["yaml-to-json","YAML to JSON","Konversi YAML menjadi JSON",1],
+  ["json-to-xml","JSON to XML","Konversi JSON menjadi XML",1],
+  ["xml-to-json","XML to JSON","Konversi XML menjadi JSON",1],
+  ["html-to-markdown","HTML to Markdown","Konversi HTML menjadi Markdown",1],
+  ["markdown-to-html","Markdown to HTML","Konversi Markdown menjadi HTML",1],
+  ["webhook-catcher","Webhook Catcher","Tangkap & inspect webhook masuk",1],
+  ["mail-catcher","Mail Catcher","Email tes sekali pakai (butuh server)"],
+]],
+["PDF & Dokumen",[
+  ["markdown-to-pdf","Markdown to PDF","Markdown menjadi PDF",1],
+  ["pdf-to-markdown","PDF to Markdown","PDF menjadi Markdown",1],
+  ["pdf-to-text","PDF to Text","Ambil teks dari PDF",1],
+  ["pdf-to-html","PDF to HTML","PDF menjadi HTML",1],
+  ["pdf-to-docx","PDF to DOCX","PDF menjadi Word",1],
+  ["pdf-to-image","PDF to Image","Halaman PDF menjadi gambar",1],
+  ["image-to-pdf","Image to PDF","Gambar menjadi PDF",1],
+  ["split-pdf","Split PDF","Pisah halaman PDF",1],
+  ["merge-pdf","Merge PDF","Gabung beberapa PDF",1],
+  ["compress-pdf","Compress PDF","Perkecil ukuran PDF",1],
+  ["docx-to-pdf","DOCX to PDF","Word menjadi PDF",1],
+  ["docx-to-html","DOCX to HTML","Word menjadi HTML",1],
+  ["docx-to-markdown","DOCX to Markdown","Word menjadi Markdown",1],
+  ["docx-to-text","DOCX to Text","Ambil teks dari Word",1],
+  ["excel-to-csv","Excel to CSV","Excel menjadi CSV",1],
+  ["csv-to-excel","CSV to Excel","CSV menjadi Excel",1],
+  ["excel-to-json","Excel to JSON","Excel menjadi JSON",1],
+  ["json-to-excel","JSON to Excel","JSON menjadi Excel",1],
+  ["excel-to-html","Excel to HTML","Excel menjadi tabel HTML",1],
+  ["csv-to-markdown-table","CSV to Markdown Table","CSV menjadi tabel Markdown",1],
+  ["markdown-table-to-csv","Markdown Table to CSV","Tabel Markdown menjadi CSV",1],
+  ["sample-files","Sample Files","File contoh untuk testing",1],
+]],
+["Gambar",[
+  ["image-converter","Image Converter","PNG/JPG/WebP dan lainnya",1],
+  ["qr-generator","QR Generator","Buat QR code",1],
+  ["image-to-base64","Image to Base64","Gambar menjadi teks Base64",1],
+  ["base64-to-image","Base64 to Image","Base64 menjadi gambar",1],
+  ["color-picker","Color Picker","Pilih warna: HEX, RGB, HSL",1],
+  ["image-resizer","Image Resizer","Ubah ukuran gambar",1],
+  ["image-compressor","Image Compressor","Perkecil ukuran file gambar",1],
+  ["image-cropper","Image Cropper","Potong gambar",1],
+  ["svg-to-png","SVG to PNG","SVG menjadi PNG",1],
+  ["favicon-generator","Favicon Generator","Buat favicon dari gambar/teks",1],
+  ["placeholder-image","Placeholder Image","Gambar placeholder ukuran custom",1],
+  ["image-filters","Image Filters","Filter & efek gambar",1],
+  ["screenshot-to-code","Screenshot to Code","Screenshot menjadi kode HTML/CSS (API key sendiri)",1],
+  ["background-remover","Background Remover","Hapus background gambar",1],
+]],
+["Video & Audio",[
+  ["video-to-gif","Video to GIF","Video menjadi GIF",1],
+  ["video-converter","Video Converter","Konversi format video",1],
+  ["video-compressor","Video Compressor","Perkecil ukuran video",1],
+  ["audio-extractor","Audio Extractor","Ambil audio dari video",1],
+  ["audio-converter","Audio Converter","Konversi format audio",1],
+]],
+["Network",[
+  ["tunnel","Tunnel","Buka localhost ke internet (butuh server)"],
+  ["domain-checker","Domain Checker","Cek ketersediaan domain",1],
+  ["my-ip","What Is My IP","Lihat IP publik kamu",1],
+  ["ip-lookup","IP Geolocation","Lokasi dari alamat IP",1],
+  ["dns-lookup","DNS Lookup","Cek record DNS domain",1],
+  ["whois-lookup","WHOIS Lookup","Info pemilik domain",1],
+  ["http-headers","HTTP Headers","Lihat header respons website",1],
+  ["ping-test","Ping Test","Ping server dari browser",1],
+  ["port-checker","Port Checker","Cek port TCP terbuka",1],
+  ["ssl-checker","SSL Checker","Cek sertifikat SSL",1],
+  ["website-status","Website Status","Website up atau down?",1],
+  ["redirect-checker","Redirect Checker","Lacak rantai redirect",1],
+  ["subnet-calculator","Subnet Calculator","Hitung subnet IPv4",1],
+  ["mac-lookup","MAC Lookup","Vendor dari MAC address",1],
+  ["user-agent-parser","User Agent Parser","Bedah string user agent",1],
+]],
+["Schema & SEO",[
+  ["schema-generator","Schema Generator","JSON-LD schema umum",1],
+  ["product-schema","Product Schema","Schema produk",1],
+  ["faq-schema","FAQ Schema","Schema tanya-jawab",1],
+  ["article-schema","Article Schema","Schema artikel",1],
+  ["local-business-schema","Local Business Schema","Schema bisnis lokal",1],
+  ["breadcrumb-schema","Breadcrumb Schema","Schema breadcrumb",1],
+  ["review-schema","Review Schema","Schema ulasan",1],
+  ["video-schema","Video Schema","Schema video",1],
+  ["event-schema","Event Schema","Schema acara",1],
+  ["recipe-schema","Recipe Schema","Schema resep",1],
+  ["course-schema","Course Schema","Schema kursus",1],
+  ["howto-schema","HowTo Schema","Schema panduan",1],
+  ["job-posting-schema","Job Posting Schema","Schema lowongan kerja",1],
+  ["meta-tag-generator","Meta Tag Generator","Buat meta tags",1],
+  ["robots-txt-generator","Robots.txt Generator","Buat robots.txt",1],
+  ["sitemap-generator","Sitemap Generator","Buat sitemap.xml",1],
+  ["keyword-density","Keyword Density","Kepadatan kata kunci",1],
+  ["title-checker","Title Checker","Cek panjang title SEO",1],
+  ["meta-description-checker","Meta Description Checker","Cek meta description",1],
+  ["og-tag-generator","OG Tag Generator","Open Graph tags",1],
+  ["twitter-card-generator","Twitter Card Generator","Twitter/X card tags",1],
+  ["htaccess-generator",".htaccess Generator","Buat file .htaccess",1],
+  ["google-serp-preview","Google SERP Preview","Preview hasil Google",1],
+  ["page-speed-tips","Page Speed Tips","Tips kecepatan halaman",1],
+]],
+["Keamanan",[
+  ["hash-generator","Hash Generator","SHA-1/256/384/512",1],
+  ["password-generator","Password Generator","Password kuat acak",1],
+  ["jwt-decoder","JWT Decoder","Bedah token JWT",1],
+  ["csp-generator","CSP Generator","Content Security Policy",1],
+  ["encryption","Encryption","Enkripsi/dekripsi teks",1],
+  ["hmac-generator","HMAC Generator","Buat HMAC",1],
+  ["bcrypt-generator","Bcrypt Generator","Hash bcrypt",1],
+  ["cert-decoder","Cert Decoder","Bedah sertifikat SSL",1],
+  ["security-headers","Security Headers","Cek header keamanan",1],
+]],
+["Teks",[
+  ["word-counter","Word Counter","Hitung kata & karakter",1],
+  ["case-converter","Case Converter","UPPER, lower, Title, dll",1],
+  ["lorem-ipsum","Lorem Ipsum Generator","Teks dummy",1],
+  ["slug-generator","Slug Generator","Judul menjadi slug URL",1],
+  ["ascii-art","ASCII Art","Teks menjadi ASCII art",1],
+]],
+];
+const TOOLS = [];
+CATEGORIES.forEach(([cat,tools])=>tools.forEach(([slug,name,desc,live])=>TOOLS.push({slug,name,desc,cat,live:!!live})));
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============ NAV & HOME ============ */
+function renderNav(filter=''){
+  const q=filter.toLowerCase(); let html='';
+  CATEGORIES.forEach(([cat,tools])=>{
+    const items=tools.filter(([s,n])=>!q||n.toLowerCase().includes(q)||s.includes(q));
+    if(!items.length)return;
+    html+=`<div class="cat">${cat} (${tools.length})</div>`;
+    items.forEach(([slug,name,,live])=>{
+      html+=`<a href="/${slug}/" data-slug="${slug}">${name}<span class="badge ${live?'live':''}">${live?'Live':'Segera'}</span></a>`;
+    });
+  });
+  $('nav').innerHTML=html||'<p class="muted" style="padding:8px">Tidak ketemu.</p>';
+}
+function home(filter=''){
+  const q=filter.trim().toLowerCase();
+  const live=TOOLS.filter(t=>t.live).length;
+  let html=`<h1>Semua tools, satu web.</h1>
+  <p class="sub">Gratis, tanpa daftar, semua proses jalan di browser kamu.</p>
+  <div class="stats">
+    <div class="stat"><b>${TOOLS.length}</b><span>tools terdaftar</span></div>
+    <div class="stat"><b>${live}</b><span>sudah live</span></div>
+    <div class="stat"><b>${CATEGORIES.length}</b><span>kategori</span></div>
+  </div>`;
+  CATEGORIES.forEach(([cat,tools])=>{
+    const items=tools.filter(([slug,name,desc])=>!q||name.toLowerCase().includes(q)||slug.includes(q)||desc.toLowerCase().includes(q));
+    if(!items.length)return;
+    html+=`<h2 class="sectionTitle">${cat}</h2><div class="grid">`;
+    items.forEach(([slug,name,desc,l])=>{
+      html+=`<button class="card" onclick="location.href='/${slug}/'"><span class="badge ${l?'live':''}">${l?'Live':'Segera'}</span><h3>${name}</h3><p>${desc}</p></button>`;
+    });
+    html+='</div>';
+  });
+  if(q&&!html.includes('class="card"'))html+='<p class="muted">Tidak ketemu tool yang cocok.</p>';
+  $('app').innerHTML=html;
+}
+function soon(t){
+  $('app').innerHTML=`<a class="back" href="/">← Semua tools</a>
+  <h1 style="margin-top:10px">${t.name}</h1><p class="sub">${t.desc}</p>
+  <div class="panel"><b>Tool ini belum bisa dibuka — dan ini alasannya.</b>
+  <p class="muted">${t.slug==='mail-catcher'
+    ?'Mail Catcher butuh domain sendiri yang diarahkan ke Cloudflare Email Routing, supaya alamat email tes bisa benar-benar menerima surat. Tanpa domain itu, tool ini hanya akan jadi pura-pura.'
+    :'Tunnel butuh program kecil yang berjalan di komputer kamu untuk menyambung localhost keluar ke internet (model cloudflared/ngrok). Website saja tidak bisa membuka port di komputermu.'}</p></div>`;
+}
+
+/* ============ HELPERS TOOL ============ */
+const fmtIDR=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const fmtUSD=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function copyText(text,btn){
+  const done=ok=>{const o=btn.textContent;btn.textContent=ok?'Tersalin ✓':'Gagal menyalin — salin manual ya';setTimeout(()=>btn.textContent=o,1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>done(true)).catch(()=>done(false));
+  }else{
+    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    ta.remove();done(ok);
+  }
+}
+const bytesToB64=bytes=>{let bin='';for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(bin);};
+function panel(t,inner){
+  $('app').innerHTML=`<a class="back" href="/">← Semua tools</a>
+  <h1 style="margin-top:10px">${t.name}</h1><p class="sub">${t.desc}</p>
+  <div class="panel">${inner}</div>`;
+}
+
+/* ============ TOOL LIVE ============ */
+const LIVE={};
+LIVE['paypal-converter']=t=>{
+  panel(t,`
+  <div class="btns" style="margin:0 0 6px">
+    <button class="btn primary" id="tabNet" type="button">USD → Rupiah bersih</button>
+    <button class="btn" id="tabTarget" type="button">Target Rupiah</button>
+  </div>
+  <div id="fieldAmt"><label>Jumlah USD diterima</label><input type="number" id="amt" value="100" step="0.01" min="0"></div>
+  <div id="fieldTarget" hidden><label>Target bersih (Rp)</label><input type="number" id="target" value="1000000" step="1000" min="0"></div>
+  <div class="row2">
+    <div><label>Fee (%)</label><input type="number" id="pct" value="4.49" step="0.01" min="0" max="99"></div>
+    <div><label>Fee tetap (USD)</label><input type="number" id="fixed" value="0.30" step="0.01" min="0"></div>
+  </div>
+  <label>Kurs USD/IDR (bisa diubah manual)</label><input type="number" id="rate" value="18399.40" step="0.01" min="0">
+  <div class="out"><div class="muted" id="outLabel">Hasil bersih</div><div class="big" id="big">—</div>
+  <div class="kv"><span>Fee total</span><b id="fee">—</b></div>
+  <div class="kv"><span>Bersih USD</span><b id="net">—</b></div>
+  <div class="kv"><span>Kurs efektif setelah fee</span><b id="eff">—</b></div></div>
+  <div class="btns"><button class="btn" id="cp" type="button">Salin hasil</button></div>
+  <p class="muted" id="status">Mengambil kurs terbaru…</p>`);
+  let mode='net',last=null;
+  const calc=()=>{
+    const pct=Math.min(parseFloat($('pct').value)||0,99)/100,
+          fixed=parseFloat($('fixed').value)||0,rate=parseFloat($('rate').value)||0;
+    let gross,fee,net,idr;
+    if(mode==='net'){
+      gross=parseFloat($('amt').value)||0;fee=gross*pct+fixed;
+      net=Math.max(0,gross-fee);idr=net*rate;
+      $('outLabel').textContent='Hasil bersih';$('big').textContent=fmtIDR(idr);
+      $('net').textContent=fmtUSD(net);
+    }else{
+      idr=parseFloat($('target').value)||0;net=rate>0?idr/rate:0;
+      gross=(1-pct)>0?(net+fixed)/(1-pct):0;fee=Math.max(0,gross-net);
+      $('outLabel').textContent='USD yang harus diterima';$('big').textContent=fmtUSD(gross);
+      $('net').textContent=fmtUSD(net)+' ('+fmtIDR(idr)+')';
+    }
+    $('fee').textContent=fmtUSD(fee)+' ('+fmtIDR(fee*rate)+')';
+    $('eff').textContent=gross>0?fmtIDR(idr/gross)+' / USD':'—';
+    last={gross,fee,net,idr,rate};
+  };
+  const setMode=m=>{
+    mode=m;
+    $('tabNet').className='btn'+(m==='net'?' primary':'');
+    $('tabTarget').className='btn'+(m==='target'?' primary':'');
+    $('fieldAmt').hidden=m!=='net';$('fieldTarget').hidden=m!=='target';
+    calc();
+  };
+  $('tabNet').onclick=()=>setMode('net');
+  $('tabTarget').onclick=()=>setMode('target');
+  let rateEdited=false;
+  ['amt','target','pct','fixed','rate'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='rate'){rateEdited=true;if($('status'))$('status').textContent='Memakai kurs manual dari kolom kurs.';}calc();}));calc();
+  $('cp').onclick=e=>{
+    if(!last)return;
+    copyText(mode==='net'
+      ?`PayPal ${fmtUSD(last.gross)} − fee ${fmtUSD(last.fee)} = ${fmtUSD(last.net)} bersih ≈ ${fmtIDR(last.idr)} (kurs ${fmtIDR(last.rate)}/USD)`
+      :`Target bersih ${fmtIDR(last.idr)} → terima ${fmtUSD(last.gross)} (fee ${fmtUSD(last.fee)}, bersih ${fmtUSD(last.net)}, kurs ${fmtIDR(last.rate)}/USD)`,e.target);
+  };
+  fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{
+    if(!$('rate')||!$('status'))return;
+    if(d.rates&&d.rates.IDR&&!rateEdited){$('rate').value=d.rates.IDR;calc();
+      $('status').textContent='Kurs diperbarui: '+(d.time_last_update_utc||'hari ini')+'. Estimasi, bukan kurs final bank/PayPal.';}
+    else if(rateEdited){$('status').textContent='Memakai kurs manual dari kolom kurs.';}
+  }).catch(()=>{if($('status'))$('status').textContent='Kurs live gagal dimuat, memakai angka di kolom kurs.';});
+};
+LIVE['word-counter']=t=>{
+  panel(t,`<label>Teks</label><textarea id="txt" placeholder="Tempel teks di sini…"></textarea>
+  <div class="out" id="out">0 kata · 0 karakter</div>`);
+  $('txt').addEventListener('input',e=>{
+    const v=e.target.value,words=(v.trim().match(/\S+/g)||[]).length,
+          sentences=(v.match(/[.!?]+/g)||[]).length,lines=v?v.split('\n').length:0;
+    $('out').textContent=`${words} kata · ${v.length} karakter · ${v.replace(/\s/g,'').length} tanpa spasi · ${sentences} kalimat · ${lines} baris · ±${Math.max(1,Math.round(words/200))} menit baca`;
+  });
+};
+LIVE['case-converter']=t=>{
+  panel(t,`<label>Teks</label><textarea id="txt" placeholder="Ketik atau tempel teks…"></textarea>
+  <div class="btns" id="btns"></div><div class="out" id="out">Hasil muncul di sini.</div>
+  <div class="btns"><button class="btn" id="cp">Salin hasil</button></div>`);
+  const modes={'UPPERCASE':s=>s.toUpperCase(),'lowercase':s=>s.toLowerCase(),
+    'Title Case':s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),
+    'Sentence case':s=>s.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase()),
+    'camelCase':s=>s.toLowerCase().replace(/[^a-z0-9]+(.)/g,(m,c)=>c.toUpperCase()),
+    'snake_case':s=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'_'),
+    'kebab-case':s=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-')};
+  Object.entries(modes).forEach(([name,fn])=>{
+    const b=document.createElement('button');b.className='btn';b.textContent=name;
+    b.onclick=()=>$('out').textContent=fn($('txt').value);$('btns').appendChild(b);
+  });
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['slug-generator']=t=>{
+  panel(t,`<label>Judul</label><input type="text" id="txt" placeholder="Contoh: Cara Membuat Emote Twitch!">
+  <div class="out" id="out">slug-kamu-muncul-di-sini</div>
+  <div class="btns"><button class="btn" id="cp">Salin slug</button></div>`);
+  $('txt').addEventListener('input',e=>{
+    $('out').textContent=e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'slug-kamu-muncul-di-sini';
+  });
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['password-generator']=t=>{
+  panel(t,`<label>Panjang: <b id="lenLabel">16</b></label>
+  <input type="range" id="len" min="6" max="64" value="16" style="width:100%">
+  <div class="checks">
+    <label><input type="checkbox" id="cLower" checked> abc</label>
+    <label><input type="checkbox" id="cUpper" checked> ABC</label>
+    <label><input type="checkbox" id="cNum" checked> 123</label>
+    <label><input type="checkbox" id="cSym" checked> !@#</label>
+  </div>
+  <div class="out big" id="out" style="font-size:22px">—</div>
+  <div class="btns"><button class="btn primary" id="gen">Buat password</button>
+  <button class="btn" id="cp">Salin</button></div>`);
+  const gen=()=>{
+    let pool='';
+    if($('cLower').checked)pool+='abcdefghjkmnpqrstuvwxyz';
+    if($('cUpper').checked)pool+='ABCDEFGHJKMNPQRSTUVWXYZ';
+    if($('cNum').checked)pool+='23456789';
+    if($('cSym').checked)pool+='!@#$%^&*()-_=+';
+    if(!pool){$('out').textContent='Pilih minimal satu jenis karakter.';return;}
+    const len=+$('len').value,buf=new Uint32Array(len);crypto.getRandomValues(buf);
+    $('out').textContent=[...buf].map(n=>pool[n%pool.length]).join('');
+  };
+  $('len').addEventListener('input',e=>{$('lenLabel').textContent=e.target.value;gen();});
+  document.querySelectorAll('.checks input').forEach(c=>c.addEventListener('change',gen));
+  $('gen').onclick=gen;$('cp').onclick=e=>copyText($('out').textContent,e.target);gen();
+};
+LIVE['uuid-generator']=t=>{
+  panel(t,`<label>Jumlah</label><input type="number" id="n" value="5" min="1" max="100">
+  <div class="out" id="out"></div>
+  <div class="btns"><button class="btn primary" id="gen">Buat UUID</button>
+  <button class="btn" id="cp">Salin semua</button></div>`);
+  const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();
+    const b=new Uint8Array(16);
+    if(crypto.getRandomValues)crypto.getRandomValues(b);
+    else for(let i=0;i<16;i++)b[i]=Math.floor(Math.random()*256);
+    b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
+    const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);};
+  const gen=()=>{$('out').textContent=Array.from({length:Math.min(100,Math.max(1,+$('n').value||1))},uuid).join('\n');};
+  $('gen').onclick=gen;$('cp').onclick=e=>copyText($('out').textContent,e.target);gen();
+};
+LIVE['base64-encode']=t=>{
+  panel(t,`<label>Teks</label><textarea id="txt"></textarea>
+  <div class="btns"><button class="btn primary" id="enc">Encode</button>
+  <button class="btn" id="dec">Decode</button><button class="btn" id="cp">Salin hasil</button></div>
+  <div class="out" id="out">Hasil muncul di sini.</div>`);
+  $('enc').onclick=()=>{try{$('out').textContent=bytesToB64(new TextEncoder().encode($('txt').value));}catch(e){$('out').textContent='Gagal encode.';}};
+  $('dec').onclick=()=>{try{$('out').textContent=new TextDecoder().decode(Uint8Array.from(atob($('txt').value.trim()),c=>c.charCodeAt(0)));}catch(e){$('out').textContent='Base64 tidak valid.';}};
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['url-encode']=t=>{
+  panel(t,`<label>Teks / URL</label><textarea id="txt"></textarea>
+  <div class="btns"><button class="btn primary" id="enc">Encode</button>
+  <button class="btn" id="dec">Decode</button><button class="btn" id="cp">Salin hasil</button></div>
+  <div class="out" id="out">Hasil muncul di sini.</div>`);
+  $('enc').onclick=()=>$('out').textContent=encodeURIComponent($('txt').value);
+  $('dec').onclick=()=>{try{$('out').textContent=decodeURIComponent($('txt').value);}catch(e){$('out').textContent='Format tidak valid.';}};
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['json-formatter']=t=>{
+  panel(t,`<label>JSON</label><textarea id="txt" placeholder='{"nama":"Airi","level":10}'></textarea>
+  <div class="btns"><button class="btn primary" id="fmt">Format</button>
+  <button class="btn" id="min">Minify</button><button class="btn" id="cp">Salin hasil</button></div>
+  <div class="out" id="out">Hasil muncul di sini.</div>`);
+  const run=pretty=>{try{$('out').textContent=JSON.stringify(JSON.parse($('txt').value),null,pretty?2:0);}
+    catch(e){$('out').textContent='JSON tidak valid: '+e.message;}};
+  $('fmt').onclick=()=>run(true);$('min').onclick=()=>run(false);
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['hash-generator']=t=>{
+  panel(t,`<label>Teks</label><textarea id="txt"></textarea>
+  <label>Algoritma</label><select id="algo"><option>SHA-256</option><option>SHA-1</option><option>SHA-384</option><option>SHA-512</option></select>
+  <div class="btns"><button class="btn primary" id="gen">Buat hash</button>
+  <button class="btn" id="cp">Salin</button></div>
+  <div class="out" id="out">Hasil muncul di sini.</div>`);
+  $('gen').onclick=async()=>{
+    if(!crypto.subtle){$('out').textContent='Browser ini tidak mendukung WebCrypto di konteks ini — buka lewat HTTPS atau localhost.';return;}
+    const buf=await crypto.subtle.digest($('algo').value,new TextEncoder().encode($('txt').value));
+    $('out').textContent=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  };
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['timestamp']=t=>{
+  panel(t,`<label>Unix timestamp (detik)</label><input type="number" id="ts">
+  <div class="out" id="out1">—</div>
+  <label>Tanggal & waktu</label><input type="datetime-local" id="dt">
+  <div class="out" id="out2">—</div>
+  <div class="btns"><button class="btn" id="now">Pakai waktu sekarang</button></div>`);
+  const fromTs=()=>{const v=parseFloat($('ts').value);if(!isNaN(v))$('out1').textContent=new Date(v*1000).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'medium'});};
+  const fromDt=()=>{const v=$('dt').value;if(v)$('out2').textContent='Timestamp: '+Math.floor(new Date(v).getTime()/1000);};
+  $('ts').addEventListener('input',fromTs);$('dt').addEventListener('input',fromDt);
+  $('now').onclick=()=>{$('ts').value=Math.floor(Date.now()/1000);fromTs();};
+  $('now').click();
+};
+LIVE['lorem-ipsum']=t=>{
+  panel(t,`<div class="row2"><div><label>Jumlah paragraf</label><input type="number" id="n" value="3" min="1" max="20"></div>
+  <div><label>Kalimat per paragraf</label><input type="number" id="s" value="4" min="1" max="12"></div></div>
+  <div class="out" id="out"></div>
+  <div class="btns"><button class="btn primary" id="gen">Buat teks</button>
+  <button class="btn" id="cp">Salin</button></div>`);
+  const words='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat'.split(' ');
+  const gen=()=>{
+    const paras=[];
+    for(let i=0;i<+$('n').value;i++){
+      const sents=[];
+      for(let j=0;j<+$('s').value;j++){
+        const len=6+Math.floor(Math.random()*10),w=[];
+        for(let k=0;k<len;k++)w.push(words[Math.floor(Math.random()*words.length)]);
+        sents.push(w.join(' ').replace(/^./,c=>c.toUpperCase())+'.');
+      }
+      paras.push(sents.join(' '));
+    }
+    $('out').textContent=paras.join('\n\n');
+  };
+  $('gen').onclick=gen;$('cp').onclick=e=>copyText($('out').textContent,e.target);gen();
+};
+LIVE['color-picker']=t=>{
+  panel(t,`<label>Warna</label><input type="color" id="c" value="#3b82f6" style="width:100%;height:56px;border:1px solid var(--border);border-radius:10px;background:var(--card2)">
+  <div class="out" id="out"></div>
+  <div class="btns"><button class="btn" id="cp">Salin HEX</button></div>`);
+  const upd=()=>{
+    const hex=$('c').value,r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+    const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2;
+    let h=0,s=0;const d=mx-mn;
+    if(d){s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+      const R=r/255,G=g/255,B=b/255;
+      h=mx===R?(G-B)/d+(G<B?6:0):mx===G?(B-R)/d+2:(R-G)/d+4;h*=60;}
+    $('out').innerHTML=`<div class="kv"><span>HEX</span><b>${hex.toUpperCase()}</b></div>
+    <div class="kv"><span>RGB</span><b>rgb(${r}, ${g}, ${b})</b></div>
+    <div class="kv"><span>HSL</span><b>hsl(${Math.round(h)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)</b></div>`;
+  };
+  $('c').addEventListener('input',upd);upd();
+  $('cp').onclick=e=>copyText($('c').value.toUpperCase(),e.target);
+};
+LIVE['subnet-calculator']=t=>{
+  panel(t,`<div class="row2"><div><label>IP address</label><input type="text" id="ip" value="192.168.1.10"></div>
+  <div><label>Prefix / CIDR</label><input type="number" id="cidr" value="24" min="0" max="32"></div></div>
+  <div class="out" id="out">—</div>`);
+  const ipToInt=s=>s.trim().split('.').reduce((a,p)=>((a<<8)+(parseInt(p)||0))>>>0,0);
+  const intToIp=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
+  const calc=()=>{
+    const parts=$('ip').value.trim().split('.');
+    if(parts.length!==4||parts.some(p=>isNaN(p)||p<0||p>255)){$('out').textContent='IP tidak valid.';return;}
+    const cidr=Math.min(32,Math.max(0,+$('cidr').value||0));
+    const mask=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0;
+    const ip=ipToInt($('ip').value),net=(ip&mask)>>>0,bcast=(net|(~mask>>>0))>>>0;
+    const hosts=cidr>=31?0:Math.pow(2,32-cidr)-2;
+    $('out').innerHTML=`<div class="kv"><span>Subnet mask</span><b>${intToIp(mask)}</b></div>
+    <div class="kv"><span>Network</span><b>${intToIp(net)}/${cidr}</b></div>
+    <div class="kv"><span>Broadcast</span><b>${intToIp(bcast)}</b></div>
+    <div class="kv"><span>Host pertama–terakhir</span><b>${hosts?intToIp(net+1)+' – '+intToIp(bcast-1):'—'}</b></div>
+    <div class="kv"><span>Total host</span><b>${hosts.toLocaleString('id-ID')}</b></div>`;
+  };
+  $('ip').addEventListener('input',calc);$('cidr').addEventListener('input',calc);calc();
+};
+
+/* ============ BATCH 1: TEKS, DEVELOPER, SCHEMA/SEO, KEAMANAN DASAR ============ */
+function ioTool(t,placeholder,actions){
+  panel(t,`<label>Input</label><textarea id="txt" placeholder="${esc(placeholder||'')}"></textarea>
+  <div class="btns" id="btns"></div><div class="out" id="out">Hasil muncul di sini.</div>
+  <div class="btns"><button class="btn" id="cp">Salin hasil</button></div>`);
+  actions.forEach(([name,fn],i)=>{
+    const b=document.createElement('button');b.className='btn'+(i===0?' primary':'');b.textContent=name;
+    b.onclick=async()=>{try{$('out').textContent=await fn($('txt').value);}catch(e){$('out').textContent='Error: '+e.message;}};
+    $('btns').appendChild(b);
+  });
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+}
+function formTool(t,fields,build){
+  const html=fields.map(([id,label,type,ph])=>{
+    if(type==='textarea')return `<label>${label}</label><textarea id="f_${id}" placeholder="${esc(ph||'')}"></textarea>`;
+    if(type&&type.startsWith('select:')){
+      const opts=type.slice(7).split('|').map(o=>`<option>${esc(o)}</option>`).join('');
+      return `<label>${label}</label><select id="f_${id}">${opts}</select>`;
+    }
+    return `<label>${label}</label><input type="${type||'text'}" id="f_${id}" placeholder="${esc(ph||'')}">`;
+  }).join('');
+  panel(t,html+`<div class="out" id="out">Isi form di atas, hasil otomatis muncul.</div>
+  <div class="btns"><button class="btn" id="cp">Salin hasil</button></div>`);
+  const run=()=>{
+    const v={};fields.forEach(([id])=>v[id]=$('f_'+id).value.trim());
+    try{$('out').textContent=build(v);}catch(e){$('out').textContent='Error: '+e.message;}
+  };
+  fields.forEach(([id])=>$('f_'+id).addEventListener('input',run));run();
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+}
+const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+const ldScript=obj=>'<script type="application/ld+json">\n'+JSON.stringify(obj,null,2)+'\n<'+'/script>';
+const cleanObj=o=>{Object.keys(o).forEach(k=>{if(o[k]===''||o[k]==null||(Array.isArray(o[k])&&!o[k].length))delete o[k];});return o;};
+
+/* ---- Developer: viewer & minifier/formatter ---- */
+LIVE['html-viewer']=t=>{
+  panel(t,`<label>Kode HTML</label><textarea id="txt"><h1 style="font-family:sans-serif">Halo dunia!</h1>
+<p>Ubah kode ini, preview-nya langsung berubah.</p></textarea>
+  <label>Preview</label>
+  <iframe id="frame" sandbox="" style="width:100%;height:320px;border:1px solid var(--border);border-radius:12px;background:#fff"></iframe>`);
+  const upd=()=>{$('frame').srcdoc=$('txt').value;};
+  $('txt').addEventListener('input',upd);upd();
+};
+LIVE['json-minifier']=t=>ioTool(t,'{"nama": "Airi", "level": 10}',[
+  ['Minify',s=>JSON.stringify(JSON.parse(s))],
+  ['Format',s=>JSON.stringify(JSON.parse(s),null,2)],
+]);
+function stripJsComments(s){
+  let out='',i=0,state=null;
+  while(i<s.length){
+    const c=s[i],n=s[i+1];
+    if(state){out+=c;if(c==='\\'){out+=n||'';i+=2;continue;}if(c===state)state=null;i++;continue;}
+    if(c==='"'||c==="'"||c==='`'){state=c;out+=c;i++;continue;}
+    if(c==='/'&&n==='/'){while(i<s.length&&s[i]!=='\n')i++;continue;}
+    if(c==='/'&&n==='*'){i+=2;while(i<s.length&&!(s[i]==='*'&&s[i+1]==='/'))i++;i+=2;continue;}
+    out+=c;i++;
+  }
+  return out;
+}
+LIVE['javascript-minifier']=t=>ioTool(t,'// komentar\nfunction halo(nama) {\n  return "Halo " + nama;\n}',[
+  ['Minify',s=>stripJsComments(s).replace(/\s+/g,' ')
+    .replace(/\s*([{}();,:=+\-*\/%<>!&|?\[\]])\s*/g,'$1')
+    .replace(/;}/g,'}').trim()],
+]);
+LIVE['javascript-formatter']=t=>ioTool(t,'function halo(nama){if(nama){return "Halo "+nama;}return "Halo";}',[
+  ['Format',s=>{
+    const src=stripJsComments(s);let out='',indent=0,state=null,lineStart=true;
+    const pad=()=> '  '.repeat(Math.max(0,indent));
+    for(let i=0;i<src.length;i++){
+      const c=src[i];
+      if(state){out+=c;if(c==='\\'){out+=src[++i]||'';}else if(c===state)state=null;continue;}
+      if(c==='"'||c==="'"||c==='`'){if(lineStart){out+=pad();lineStart=false;}state=c;out+=c;continue;}
+      if(c==='{' ){out+=' {\n';indent++;lineStart=true;continue;}
+      if(c==='}'){indent--;out+=(lineStart?'':'\n')+pad()+'}\n';lineStart=true;continue;}
+      if(c===';'){out+=';\n';lineStart=true;continue;}
+      if(c==='\n'){if(!lineStart){out+='\n';lineStart=true;}continue;}
+      if(lineStart&&/\s/.test(c))continue;
+      if(lineStart){out+=pad();lineStart=false;}
+      out+=c;
+    }
+    return out.replace(/\n{3,}/g,'\n\n').trim();
+  }],
+]);
+LIVE['css-minifier']=t=>ioTool(t,'body {\n  color: #333;\n  margin: 0;\n}',[
+  ['Minify',s=>s.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ')
+    .replace(/\s*([{}:;,>])\s*/g,'$1').replace(/;}/g,'}').trim()],
+]);
+LIVE['css-formatter']=t=>ioTool(t,'body{color:#333;margin:0}h1{font-size:24px}',[
+  ['Format',s=>s.replace(/\/\*[\s\S]*?\*\//g,'')
+    .replace(/\s*{\s*/g,' {\n  ').replace(/;\s*/g,';\n  ')
+    .replace(/\s*}\s*/g,'\n}\n\n').replace(/  \n/g,'').trim()],
+]);
+
+/* ---- Developer: converter data ---- */
+function parseCSV(s){
+  const rows=[];let row=[],cell='',inQ=false;
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(inQ){if(c==='"'){if(s[i+1]==='"'){cell+='"';i++;}else inQ=false;}else cell+=c;}
+    else if(c==='"')inQ=true;
+    else if(c===','){row.push(cell);cell='';}
+    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';}
+    else if(c!=='\r')cell+=c;
+  }
+  if(cell!==''||row.length){row.push(cell);rows.push(row);}
+  return rows.filter(r=>r.some(c=>c.trim()!==''));
+}
+const csvCell=v=>{const s=v==null?'':(typeof v==='object'?JSON.stringify(v):String(v));
+  return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+LIVE['json-to-csv']=t=>ioTool(t,'[{"nama":"Airi","level":10},{"nama":"Bima","level":7}]',[
+  ['Konversi ke CSV',s=>{
+    let data=JSON.parse(s);if(!Array.isArray(data))data=[data];
+    const keys=[...new Set(data.flatMap(o=>Object.keys(o)))];
+    return [keys.join(','),...data.map(o=>keys.map(k=>csvCell(o[k])).join(','))].join('\n');
+  }],
+]);
+LIVE['csv-to-json']=t=>ioTool(t,'nama,level\nAiri,10\nBima,7',[
+  ['Konversi ke JSON',s=>{
+    const rows=parseCSV(s);if(rows.length<2)throw new Error('Butuh baris header + minimal 1 baris data.');
+    const head=rows[0].map(h=>h.trim());
+    const infer=v=>{v=v.trim();if(v==='')return null;if(v==='true')return true;if(v==='false')return false;
+      const n=Number(v);return isNaN(n)?v:n;};
+    return JSON.stringify(rows.slice(1).map(r=>Object.fromEntries(head.map((h,i)=>[h,infer(r[i]??'')]))),null,2);
+  }],
+]);
+function toYAML(v,indent=0){
+  const pad='  '.repeat(indent);
+  if(v===null)return 'null';
+  if(Array.isArray(v)){
+    if(!v.length)return '[]';
+    return v.map(item=>{
+      if(item&&typeof item==='object')return pad+'-\n'+toYAML(item,indent+1);
+      return pad+'- '+toYAML(item,0);
+    }).join('\n');
+  }
+  if(typeof v==='object'){
+    const ks=Object.keys(v);if(!ks.length)return '{}';
+    return ks.map(k=>{
+      const val=v[k];
+      if(val&&typeof val==='object')return pad+k+':\n'+toYAML(val,indent+1);
+      return pad+k+': '+toYAML(val,0);
+    }).join('\n');
+  }
+  if(typeof v==='string')return /[:#\n]|^\s|\s$/.test(v)||v===''?JSON.stringify(v):v;
+  return String(v);
+}
+LIVE['json-to-yaml']=t=>ioTool(t,'{"nama":"Airi","skill":["gambar","animasi"]}',[
+  ['Konversi ke YAML',s=>toYAML(JSON.parse(s))],
+]);
+function parseYAML(s){
+  const rows=s.split('\n').filter(r=>r.trim()&&!r.trim().startsWith('#'))
+    .map(r=>({indent:r.match(/^ */)[0].length,text:r.trim()}));
+  let i=0;
+  const scalar=v=>{
+    v=v.trim();
+    if(v==='null'||v==='~')return null;if(v==='true')return true;if(v==='false')return false;
+    if(/^".*"$/.test(v)||/^'.*'$/.test(v))return v.slice(1,-1);
+    if(v.startsWith('[')&&v.endsWith(']'))return v.slice(1,-1).split(',').map(x=>scalar(x)).filter(x=>x!=='');
+    const n=Number(v);return v!==''&&!isNaN(n)?n:v;
+  };
+  function block(indent){
+    if(i>=rows.length)return null;
+    if(rows[i].text.startsWith('- ')){
+      const arr=[];
+      while(i<rows.length&&rows[i].indent===indent&&rows[i].text.startsWith('- ')){
+        const rest=rows[i].text.slice(2);i++;
+        if(rest.includes(': ')||rest.endsWith(':')){
+          const obj={};const [k,...restV]=rest.split(':');obj[k.trim()]=scalar(restV.join(':'));
+          if(i<rows.length&&rows[i].indent>indent)Object.assign(obj,block(rows[i].indent));
+          arr.push(obj);
+        }else if(rest===''){arr.push(block(rows[i]?rows[i].indent:indent+2));}
+        else arr.push(scalar(rest));
+      }
+      return arr;
+    }
+    const obj={};
+    while(i<rows.length&&rows[i].indent===indent&&!rows[i].text.startsWith('- ')){
+      const idx=rows[i].text.indexOf(':');
+      if(idx<0)throw new Error('Baris YAML tidak valid: '+rows[i].text);
+      const key=rows[i].text.slice(0,idx).trim(),val=rows[i].text.slice(idx+1).trim();i++;
+      obj[key]=val===''
+        ?(i<rows.length&&rows[i].indent>indent?block(rows[i].indent):null)
+        :scalar(val);
+    }
+    return obj;
+  }
+  return block(rows.length?rows[0].indent:0);
+}
+LIVE['yaml-to-json']=t=>ioTool(t,'nama: Airi\nlevel: 10\nskill:\n  - gambar\n  - animasi',[
+  ['Konversi ke JSON',s=>JSON.stringify(parseYAML(s),null,2)],
+]);
+const xmlEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function jsonToXML(v,name='root',indent=0){
+  const pad='  '.repeat(indent),tag=name.replace(/[^A-Za-z0-9_-]/g,'_');
+  if(Array.isArray(v))return v.map(item=>jsonToXML(item,tag,indent)).join('\n');
+  if(v&&typeof v==='object'){
+    const inner=Object.entries(v).map(([k,val])=>jsonToXML(val,k,indent+1)).join('\n');
+    return `${pad}<${tag}>\n${inner}\n${pad}</${tag}>`;
+  }
+  return `${pad}<${tag}>${xmlEsc(v??'')}</${tag}>`;
+}
+LIVE['json-to-xml']=t=>ioTool(t,'{"produk":{"nama":"Emote Pack","harga":10}}',[
+  ['Konversi ke XML',s=>'<?xml version="1.0" encoding="UTF-8"?>\n'+jsonToXML(JSON.parse(s))],
+]);
+LIVE['xml-to-json']=t=>ioTool(t,'<produk><nama>Emote Pack</nama><harga>10</harga></produk>',[
+  ['Konversi ke JSON',s=>{
+    const doc=new DOMParser().parseFromString(s,'text/xml');
+    if(doc.querySelector('parsererror'))throw new Error('XML tidak valid.');
+    const conv=node=>{
+      const obj={};
+      [...node.attributes].forEach(a=>obj['@'+a.name]=a.value);
+      [...node.children].forEach(ch=>{
+        const val=conv(ch);
+        if(obj[ch.tagName]!==undefined)obj[ch.tagName]=[].concat(obj[ch.tagName],val);
+        else obj[ch.tagName]=val;
+      });
+      const text=[...node.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join('');
+      if(!Object.keys(obj).length)return text;
+      if(text)obj['#text']=text;
+      return obj;
+    };
+    return JSON.stringify({[doc.documentElement.tagName]:conv(doc.documentElement)},null,2);
+  }],
+]);
+LIVE['html-to-markdown']=t=>ioTool(t,'<h1>Judul</h1><p>Teks <b>tebal</b> dan <a href="https://example.com">link</a></p>',[
+  ['Konversi ke Markdown',s=>{
+    const doc=new DOMParser().parseFromString(s,'text/html');
+    const walk=node=>{
+      if(node.nodeType===3)return node.textContent;
+      if(node.nodeType!==1)return '';
+      const inner=[...node.childNodes].map(walk).join('');
+      const tag=node.tagName.toLowerCase();
+      if(/^h[1-6]$/.test(tag))return '\n\n'+'#'.repeat(+tag[1])+' '+inner.trim()+'\n\n';
+      if(tag==='p'||tag==='div')return '\n\n'+inner.trim()+'\n\n';
+      if(tag==='br')return '\n';
+      if(tag==='strong'||tag==='b')return '**'+inner+'**';
+      if(tag==='em'||tag==='i')return '*'+inner+'*';
+      if(tag==='code')return '`'+inner+'`';
+      if(tag==='pre')return '\n\n```\n'+node.textContent+'\n```\n\n';
+      if(tag==='a')return '['+inner+']('+(node.getAttribute('href')||'')+')';
+      if(tag==='img')return '!['+(node.getAttribute('alt')||'')+']('+(node.getAttribute('src')||'')+')';
+      if(tag==='li')return '- '+inner.trim()+'\n';
+      if(tag==='ul'||tag==='ol')return '\n'+inner+'\n';
+      if(tag==='blockquote')return '\n\n> '+inner.trim()+'\n\n';
+      if(tag==='hr')return '\n\n---\n\n';
+      return inner;
+    };
+    return walk(doc.body).replace(/\n{3,}/g,'\n\n').trim();
+  }],
+]);
+LIVE['markdown-to-html']=t=>ioTool(t,'# Judul\n\nTeks **tebal** dan [link](https://example.com)\n\n- item satu\n- item dua',[
+  ['Konversi ke HTML',s=>{
+    const inline=x=>esc(x)
+      .replace(/`([^`]+)`/g,'<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+      .replace(/!\[([^\]]*)\]\(([^)]+)\)/g,'<img src="$2" alt="$1">')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+    const out=[];let inList=false,inCode=false,codeBuf=[];
+    for(const raw of s.split('\n')){
+      const line=raw.trimEnd();
+      if(line.trim().startsWith('```')){
+        if(inCode){out.push('<pre><code>'+esc(codeBuf.join('\n'))+'</code></pre>');codeBuf=[];}
+        inCode=!inCode;continue;
+      }
+      if(inCode){codeBuf.push(raw);continue;}
+      const h=line.match(/^(#{1,6})\s+(.*)/);
+      const li=line.match(/^\s*[-*]\s+(.*)/);
+      if(li){if(!inList){out.push('<ul>');inList=true;}out.push('  <li>'+inline(li[1])+'</li>');continue;}
+      if(inList){out.push('</ul>');inList=false;}
+      if(h)out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`);
+      else if(line.trim()==='---')out.push('<hr>');
+      else if(line.trim().startsWith('> '))out.push('<blockquote>'+inline(line.trim().slice(2))+'</blockquote>');
+      else if(line.trim())out.push('<p>'+inline(line.trim())+'</p>');
+    }
+    if(inList)out.push('</ul>');
+    return out.join('\n');
+  }],
+]);
+
+/* ---- Teks: ASCII art ---- */
+LIVE['ascii-art']=t=>{
+  panel(t,`<label>Teks (singkat saja, maks ±12 karakter)</label><input type="text" id="txt" value="JAKOWI" maxlength="16">
+  <label>Karakter pengisi</label><input type="text" id="ch" value="█" maxlength="2">
+  <div class="out" id="out" style="font-family:monospace;font-size:11px;line-height:1.1;white-space:pre;overflow:auto"></div>
+  <div class="btns"><button class="btn" id="cp">Salin</button></div>`);
+  const gen=()=>{
+    const text=($('txt').value||' ').toUpperCase(),fill=$('ch').value||'█';
+    const cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+    ctx.font='bold 20px monospace';
+    const w=Math.ceil(ctx.measureText(text).width)+4,h=26;
+    cv.width=w;cv.height=h;
+    ctx.font='bold 20px monospace';ctx.fillStyle='#000';ctx.fillText(text,2,20);
+    const px=ctx.getImageData(0,0,w,h).data,rows=[];
+    for(let y=0;y<h;y++){
+      let row='';
+      for(let x=0;x<w;x++)row+=px[(y*w+x)*4+3]>100?fill:' ';
+      if(row.trim())rows.push(row.replace(/\s+$/,''));
+    }
+    $('out').textContent=rows.join('\n');
+  };
+  $('txt').addEventListener('input',gen);$('ch').addEventListener('input',gen);gen();
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+
+/* ---- Keamanan dasar ---- */
+LIVE['jwt-decoder']=t=>ioTool(t,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…',[
+  ['Decode JWT',s=>{
+    const parts=s.trim().split('.');
+    if(parts.length<2)throw new Error('Format JWT tidak valid (butuh header.payload.signature).');
+    const dec=p=>JSON.parse(new TextDecoder().decode(
+      Uint8Array.from(atob(p.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(p.length/4)*4,'=')),c=>c.charCodeAt(0))));
+    const header=dec(parts[0]),payload=dec(parts[1]);
+    let extra='';
+    if(payload.exp)extra='\n\nKedaluwarsa: '+new Date(payload.exp*1000).toLocaleString('id-ID')
+      +(payload.exp*1000<Date.now()?' (SUDAH LEWAT)':' (masih berlaku)');
+    return 'HEADER:\n'+JSON.stringify(header,null,2)+'\n\nPAYLOAD:\n'+JSON.stringify(payload,null,2)+extra
+      +'\n\nCatatan: decode tidak memverifikasi signature.';
+  }],
+]);
+LIVE['csp-generator']=t=>formTool(t,[
+  ['default','default-src','text',"'self'"],
+  ['script','script-src','text',"'self' https://cdn.example.com"],
+  ['style','style-src','text',"'self' 'unsafe-inline'"],
+  ['img','img-src','text',"'self' data: https:"],
+  ['font','font-src','text',"'self' https://fonts.gstatic.com"],
+  ['connect','connect-src','text',"'self' https://api.example.com"],
+  ['frame','frame-ancestors','text',"'none'"],
+],v=>{
+  const parts=Object.entries(v).filter(([,val])=>val).map(([k,val])=>k+'-src '+val);
+  if(!parts.length)return 'Isi minimal satu directive.';
+  return '<meta http-equiv="Content-Security-Policy" content="'+parts.join('; ')+'">\n\n'
+    +'Atau sebagai header server:\nContent-Security-Policy: '+parts.join('; ');
+});
+LIVE['hmac-generator']=t=>{
+  panel(t,`<label>Pesan</label><textarea id="msg"></textarea>
+  <label>Kunci rahasia</label><input type="text" id="key">
+  <label>Algoritma</label><select id="algo"><option>SHA-256</option><option>SHA-1</option><option>SHA-384</option><option>SHA-512</option></select>
+  <div class="btns"><button class="btn primary" id="gen">Buat HMAC</button>
+  <button class="btn" id="cp">Salin</button></div>
+  <div class="out" id="out">Hasil muncul di sini.</div>`);
+  $('gen').onclick=async()=>{
+    if(!$('key').value){$('out').textContent='Isi kunci rahasia dulu ya.';return;}
+    try{
+      const enc=new TextEncoder();
+      const key=await crypto.subtle.importKey('raw',enc.encode($('key').value),
+        {name:'HMAC',hash:$('algo').value},false,['sign']);
+      const sig=await crypto.subtle.sign('HMAC',key,enc.encode($('msg').value));
+      $('out').textContent=[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    }catch(e){$('out').textContent='Error: '+e.message;}
+  };
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['encryption']=t=>{
+  panel(t,`<label>Teks</label><textarea id="txt"></textarea>
+  <label>Password</label><input type="text" id="pw">
+  <div class="btns"><button class="btn primary" id="enc">Enkripsi (AES-GCM)</button>
+  <button class="btn" id="dec">Dekripsi</button><button class="btn" id="cp">Salin hasil</button></div>
+  <div class="out" id="out">Hasil muncul di sini. Semua proses di browser, password tidak dikirim ke mana pun.</div>`);
+  const b64=buf=>bytesToB64(new Uint8Array(buf));
+  const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  async function deriveKey(pw,salt){
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},
+      base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  }
+  $('enc').onclick=async()=>{
+    try{
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const key=await deriveKey($('pw').value,salt);
+      const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode($('txt').value));
+      $('out').textContent=JSON.stringify({v:1,salt:b64(salt),iv:b64(iv),data:b64(ct)});
+    }catch(e){$('out').textContent='Error: '+e.message;}
+  };
+  $('dec').onclick=async()=>{
+    try{
+      const o=JSON.parse($('txt').value);
+      const key=await deriveKey($('pw').value,unb64(o.salt));
+      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},key,unb64(o.data));
+      $('out').textContent=new TextDecoder().decode(pt);
+    }catch(e){$('out').textContent='Gagal dekripsi — password salah atau data rusak.';}
+  };
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['security-headers']=t=>ioTool(t,'Tempel header respons website di sini, contoh:\nStrict-Transport-Security: max-age=31536000\nX-Content-Type-Options: nosniff',[
+  ['Analisa header',s=>{
+    const checks=[
+      ['strict-transport-security','HSTS — memaksa HTTPS'],
+      ['content-security-policy','CSP — membatasi sumber script/style'],
+      ['x-content-type-options','Anti MIME-sniffing (nosniff)'],
+      ['x-frame-options','Anti clickjacking (atau CSP frame-ancestors)'],
+      ['referrer-policy','Kontrol info referrer'],
+      ['permissions-policy','Batasi fitur browser (kamera, lokasi, dll)'],
+    ];
+    const low=s.toLowerCase();
+    return checks.map(([h,desc])=>(low.includes(h)?'✓ ':'✗ ')+h+' — '+desc).join('\n')
+      +'\n\nSkor: '+checks.filter(([h])=>low.includes(h)).length+'/'+checks.length;
+  }],
+]);
+
+/* ---- Schema generator ---- */
+LIVE['schema-generator']=t=>formTool(t,[
+  ['type','Tipe schema','select:WebSite|Organization|Person|Product|Article|LocalBusiness'],
+  ['name','Nama','text','JakowiTools'],
+  ['desc','Deskripsi','textarea','Tools online gratis'],
+  ['url','URL','text','https://example.com'],
+  ['image','URL gambar','text','https://example.com/logo.png'],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':v.type,name:v.name,description:v.desc,url:v.url,image:v.image})));
+LIVE['product-schema']=t=>formTool(t,[
+  ['name','Nama produk','text','Emote Pack Kucing Astronot'],
+  ['desc','Deskripsi','textarea','6 emote Twitch & Discord'],
+  ['image','URL gambar','text','https://example.com/produk.jpg'],
+  ['brand','Brand','text','JAKOWI'],
+  ['sku','SKU','text',''],
+  ['price','Harga','number','10'],
+  ['currency','Mata uang','select:USD|IDR|EUR|SGD|MYR'],
+  ['avail','Ketersediaan','select:InStock|OutOfStock|PreOrder'],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'Product',name:v.name,description:v.desc,
+  image:v.image,brand:v.brand?{'@type':'Brand',name:v.brand}:undefined,sku:v.sku,
+  offers:cleanObj({'@type':'Offer',price:v.price,priceCurrency:v.currency,
+    availability:'https://schema.org/'+v.avail})})));
+LIVE['faq-schema']=t=>formTool(t,[
+  ['pairs','Tanya | Jawab (satu pasang per baris)','textarea','Apakah gratis? | Ya, 100% gratis.\nPerlu daftar? | Tidak perlu.'],
+],v=>{
+  const items=lines(v.pairs).map(l=>{const [q,...a]=l.split('|');
+    return {'@type':'Question',name:(q||'').trim(),
+      acceptedAnswer:{'@type':'Answer',text:a.join('|').trim()}};})
+    .filter(x=>x.name&&x.acceptedAnswer.text);
+  return items.length?ldScript({'@context':'https://schema.org','@type':'FAQPage',mainEntity:items})
+    :'Isi minimal satu baris format: Pertanyaan | Jawaban';
+});
+LIVE['article-schema']=t=>formTool(t,[
+  ['headline','Judul artikel','text',''],
+  ['desc','Deskripsi','textarea',''],
+  ['author','Penulis','text',''],
+  ['date','Tanggal terbit','text','2026-12-11'],
+  ['image','URL gambar','text',''],
+  ['publisher','Penerbit','text',''],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'Article',headline:v.headline,
+  description:v.desc,image:v.image,datePublished:v.date,
+  author:v.author?{'@type':'Person',name:v.author}:undefined,
+  publisher:v.publisher?{'@type':'Organization',name:v.publisher}:undefined})));
+LIVE['local-business-schema']=t=>formTool(t,[
+  ['name','Nama bisnis','text',''],
+  ['desc','Deskripsi','textarea',''],
+  ['address','Alamat','text','Jl. Contoh No. 1, Jakarta'],
+  ['phone','Telepon','text','+62-812-3456-7890'],
+  ['url','URL','text',''],
+  ['hours','Jam buka','text','Mo-Fr 09:00-17:00'],
+  ['price','Kisaran harga','text','$$'],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'LocalBusiness',name:v.name,
+  description:v.desc,address:v.address,telephone:v.phone,url:v.url,
+  openingHours:v.hours,priceRange:v.price})));
+LIVE['breadcrumb-schema']=t=>formTool(t,[
+  ['items','Nama | URL (satu per baris, urut dari beranda)','textarea','Beranda | https://example.com\nTools | https://example.com/tools'],
+],v=>{
+  const items=lines(v.items).map((l,i)=>{const [name,...u]=l.split('|');
+    return {'@type':'ListItem',position:i+1,name:(name||'').trim(),item:u.join('|').trim()};})
+    .filter(x=>x.name);
+  return items.length?ldScript({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items})
+    :'Isi minimal satu baris format: Nama | URL';
+});
+LIVE['review-schema']=t=>formTool(t,[
+  ['item','Yang diulas','text',''],
+  ['author','Pengulas','text',''],
+  ['rating','Rating (1-5)','number','5'],
+  ['body','Isi ulasan','textarea',''],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'Review',
+  itemReviewed:v.item?{'@type':'Thing',name:v.item}:undefined,
+  author:v.author?{'@type':'Person',name:v.author}:undefined,
+  reviewRating:v.rating?{'@type':'Rating',ratingValue:v.rating,bestRating:'5'}:undefined,
+  reviewBody:v.body})));
+LIVE['video-schema']=t=>formTool(t,[
+  ['name','Judul video','text',''],
+  ['desc','Deskripsi','textarea',''],
+  ['thumb','URL thumbnail','text',''],
+  ['date','Tanggal upload','text','2026-12-11'],
+  ['duration','Durasi ISO 8601','text','PT1M30S'],
+  ['url','URL video','text',''],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'VideoObject',name:v.name,
+  description:v.desc,thumbnailUrl:v.thumb,uploadDate:v.date,duration:v.duration,contentUrl:v.url})));
+LIVE['event-schema']=t=>formTool(t,[
+  ['name','Nama acara','text',''],
+  ['desc','Deskripsi','textarea',''],
+  ['start','Mulai','text','2026-12-20T19:00'],
+  ['end','Selesai','text','2026-12-20T21:00'],
+  ['location','Lokasi','text',''],
+  ['url','URL acara','text',''],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'Event',name:v.name,description:v.desc,
+  startDate:v.start,endDate:v.end,
+  location:v.location?{'@type':'Place',name:v.location}:undefined,url:v.url})));
+LIVE['recipe-schema']=t=>formTool(t,[
+  ['name','Nama resep','text',''],
+  ['desc','Deskripsi','textarea',''],
+  ['author','Penulis','text',''],
+  ['prep','Waktu persiapan','text','PT15M'],
+  ['cook','Waktu masak','text','PT30M'],
+  ['ingredients','Bahan (satu per baris)','textarea','200g tepung\n2 butir telur'],
+  ['steps','Langkah (satu per baris)','textarea','Campur bahan kering\nPanggang 30 menit'],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'Recipe',name:v.name,description:v.desc,
+  author:v.author?{'@type':'Person',name:v.author}:undefined,prepTime:v.prep,cookTime:v.cook,
+  recipeIngredient:lines(v.ingredients),
+  recipeInstructions:lines(v.steps).map(s=>({'@type':'HowToStep',text:s}))})));
+LIVE['course-schema']=t=>formTool(t,[
+  ['name','Nama kursus','text',''],
+  ['desc','Deskripsi','textarea',''],
+  ['provider','Penyelenggara','text',''],
+  ['url','URL kursus','text',''],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'Course',name:v.name,description:v.desc,
+  provider:v.provider?{'@type':'Organization',name:v.provider,sameAs:v.url}:undefined})));
+LIVE['howto-schema']=t=>formTool(t,[
+  ['name','Judul panduan','text','Cara membuat emote Twitch'],
+  ['desc','Deskripsi','textarea',''],
+  ['steps','Langkah (satu per baris)','textarea','Gambar karakter\nExport PNG 112x112\nUpload ke Twitch'],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'HowTo',name:v.name,description:v.desc,
+  step:lines(v.steps).map((s,i)=>({'@type':'HowToStep',position:i+1,name:s,text:s}))})));
+LIVE['job-posting-schema']=t=>formTool(t,[
+  ['title','Jabatan','text','Illustrator'],
+  ['desc','Deskripsi pekerjaan','textarea',''],
+  ['date','Tanggal posting','text','2026-12-11'],
+  ['company','Perusahaan','text',''],
+  ['location','Lokasi','text','Jakarta, Indonesia'],
+  ['type','Tipe','select:FULL_TIME|PART_TIME|CONTRACTOR|INTERN|REMOTE'],
+],v=>ldScript(cleanObj({'@context':'https://schema.org','@type':'JobPosting',title:v.title,
+  description:v.desc,datePosted:v.date,employmentType:v.type,
+  hiringOrganization:v.company?{'@type':'Organization',name:v.company}:undefined,
+  jobLocation:v.location?{'@type':'Place',address:v.location}:undefined})));
+
+/* ---- SEO tools ---- */
+LIVE['meta-tag-generator']=t=>formTool(t,[
+  ['title','Title','text',''],
+  ['desc','Meta description','textarea',''],
+  ['keywords','Keywords (pisah koma)','text',''],
+  ['author','Author','text',''],
+  ['robots','Robots','select:index, follow|noindex, follow|index, nofollow|noindex, nofollow'],
+  ['canonical','Canonical URL','text','https://example.com/halaman'],
+],v=>{
+  const tags=[];
+  if(v.title)tags.push('<title>'+esc(v.title)+'</title>');
+  if(v.desc)tags.push('<meta name="description" content="'+esc(v.desc)+'">');
+  if(v.keywords)tags.push('<meta name="keywords" content="'+esc(v.keywords)+'">');
+  if(v.author)tags.push('<meta name="author" content="'+esc(v.author)+'">');
+  tags.push('<meta name="robots" content="'+v.robots+'">');
+  if(v.canonical)tags.push('<link rel="canonical" href="'+esc(v.canonical)+'">');
+  tags.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  return tags.join('\n');
+});
+LIVE['robots-txt-generator']=t=>formTool(t,[
+  ['agent','User-agent','text','*'],
+  ['disallow','Disallow (satu path per baris)','textarea','/admin/\n/private/'],
+  ['allow','Allow (satu path per baris)','textarea',''],
+  ['sitemap','URL sitemap','text','https://example.com/sitemap.xml'],
+],v=>{
+  let out='User-agent: '+(v.agent||'*')+'\n';
+  lines(v.disallow).forEach(p=>out+='Disallow: '+p+'\n');
+  lines(v.allow).forEach(p=>out+='Allow: '+p+'\n');
+  if(v.sitemap)out+='\nSitemap: '+v.sitemap+'\n';
+  return out;
+});
+LIVE['sitemap-generator']=t=>formTool(t,[
+  ['urls','URL (satu per baris)','textarea','https://example.com/\nhttps://example.com/tools'],
+  ['freq','Change frequency','select:weekly|daily|monthly|yearly|always|never'],
+  ['priority','Priority','select:0.8|1.0|0.5|0.3'],
+],v=>{
+  const urls=lines(v.urls);
+  if(!urls.length)return 'Isi minimal satu URL.';
+  const today=new Date().toISOString().slice(0,10);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    +urls.map(u=>'  <url>\n    <loc>'+esc(u)+'</loc>\n    <lastmod>'+today+'</lastmod>\n    <changefreq>'
+      +v.freq+'</changefreq>\n    <priority>'+v.priority+'</priority>\n  </url>').join('\n')
+    +'\n</urlset>';
+});
+LIVE['keyword-density']=t=>{
+  panel(t,`<label>Teks / artikel</label><textarea id="txt"></textarea>
+  <label>Kata kunci spesifik (opsional)</label><input type="text" id="kw">
+  <div class="btns"><button class="btn primary" id="run">Analisa</button></div>
+  <div class="out" id="out">Hasil muncul di sini.</div>`);
+  $('run').onclick=()=>{
+    const words=($('txt').value.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
+    if(!words.length){$('out').textContent='Teks kosong.';return;}
+    const freq={};words.forEach(w=>{if(w.length>2)freq[w]=(freq[w]||0)+1;});
+    const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,15);
+    let out='Total kata: '+words.length+'\n\nKata tersering:\n'
+      +top.map(([w,n])=>w+': '+n+'x ('+(n/words.length*100).toFixed(2)+'%)').join('\n');
+    const kw=$('kw').value.trim().toLowerCase();
+    if(kw){
+      const count=($('txt').value.toLowerCase().split(kw).length-1);
+      out+='\n\nKata kunci "'+kw+'": '+count+'x, densitas '+(count/words.length*100).toFixed(2)+'%'
+        +(count/words.length>0.03?' — agak tinggi, hati-hati keyword stuffing.':' — aman.');
+    }
+    $('out').textContent=out;
+  };
+};
+function lengthChecker(t,idealMin,idealMax,label){
+  panel(t,`<label>${label}</label><textarea id="txt"></textarea>
+  <div class="out" id="out">Mulai mengetik…</div>`);
+  $('txt').addEventListener('input',e=>{
+    const n=e.target.value.length;
+    const status=n===0?'—':n<idealMin?'Terlalu pendek':n>idealMax?'Terlalu panjang, berisiko terpotong di Google':'Ideal ✓';
+    $('out').textContent=n+' karakter (ideal '+idealMin+'–'+idealMax+')\nStatus: '+status;
+  });
+}
+LIVE['title-checker']=t=>lengthChecker(t,30,60,'Title halaman');
+LIVE['meta-description-checker']=t=>lengthChecker(t,120,160,'Meta description');
+LIVE['og-tag-generator']=t=>formTool(t,[
+  ['title','og:title','text',''],
+  ['desc','og:description','textarea',''],
+  ['image','og:image','text','https://example.com/gambar.jpg'],
+  ['url','og:url','text','https://example.com/halaman'],
+  ['type','og:type','select:website|article|product|video.other'],
+  ['site','og:site_name','text',''],
+],v=>Object.entries({title:v.title,description:v.desc,image:v.image,url:v.url,type:v.type,site_name:v.site})
+  .filter(([,val])=>val)
+  .map(([k,val])=>'<meta property="og:'+k+'" content="'+esc(val)+'">').join('\n')||'Isi form di atas.');
+LIVE['twitter-card-generator']=t=>formTool(t,[
+  ['card','Card type','select:summary_large_image|summary|app|player'],
+  ['title','twitter:title','text',''],
+  ['desc','twitter:description','textarea',''],
+  ['image','twitter:image','text',''],
+  ['site','twitter:site','text','@username'],
+],v=>['<meta name="twitter:card" content="'+v.card+'">',
+  ...Object.entries({title:v.title,description:v.desc,image:v.image,site:v.site})
+    .filter(([,val])=>val)
+    .map(([k,val])=>'<meta name="twitter:'+k+'" content="'+esc(val)+'">')].join('\n'));
+LIVE['htaccess-generator']=t=>{
+  const opts=[
+    ['https','Paksa HTTPS','RewriteEngine On\nRewriteCond %{HTTPS} off\nRewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]'],
+    ['www','Paksa www','RewriteEngine On\nRewriteCond %{HTTP_HOST} !^www\\. [NC]\nRewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]'],
+    ['nonwww','Hilangkan www','RewriteEngine On\nRewriteCond %{HTTP_HOST} ^www\\.(.*)$ [NC]\nRewriteRule ^(.*)$ https://%1%{REQUEST_URI} [L,R=301]'],
+    ['gzip','Kompresi GZIP','<IfModule mod_deflate.c>\n  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml\n</IfModule>'],
+    ['cache','Browser cache','<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType image/png "access plus 1 year"\n  ExpiresByType image/jpeg "access plus 1 year"\n  ExpiresByType text/css "access plus 1 month"\n  ExpiresByType application/javascript "access plus 1 month"\n</IfModule>'],
+    ['nodir','Matikan directory listing','Options -Indexes'],
+    ['headers','Header keamanan dasar','<IfModule mod_headers.c>\n  Header set X-Content-Type-Options "nosniff"\n  Header set X-Frame-Options "SAMEORIGIN"\n  Header set Referrer-Policy "strict-origin-when-cross-origin"\n</IfModule>'],
+  ];
+  panel(t,`<div class="checks" style="flex-direction:column;gap:10px">`
+    +opts.map(([id,label])=>`<label><input type="checkbox" id="h_${id}"> ${label}</label>`).join('')
+    +`</div><div class="out" id="out">Centang opsi yang kamu butuhkan.</div>
+    <div class="btns"><button class="btn" id="cp">Salin .htaccess</button></div>`);
+  const run=()=>{
+    const picked=opts.filter(([id])=>$('h_'+id).checked).map(([,label,code])=>'# '+label+'\n'+code);
+    $('out').textContent=picked.length?picked.join('\n\n'):'Centang opsi yang kamu butuhkan.';
+  };
+  opts.forEach(([id])=>$('h_'+id).addEventListener('change',run));
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['google-serp-preview']=t=>{
+  panel(t,`<label>Title</label><input type="text" id="title" value="JakowiTools — Tools Online Gratis">
+  <label>URL</label><input type="text" id="url" value="https://example.com/tools">
+  <label>Meta description</label><textarea id="desc">Kumpulan tools online gratis: PayPal converter, JSON formatter, dan banyak lagi.</textarea>
+  <label>Preview di Google</label>
+  <div class="out" style="background:#fff;color:#202124;font-family:arial,sans-serif">
+    <div id="pUrl" style="font-size:14px;color:#4d5156"></div>
+    <div id="pTitle" style="font-size:20px;color:#1a0dab;line-height:1.3"></div>
+    <div id="pDesc" style="font-size:14px;color:#4d5156;line-height:1.5"></div>
+  </div>
+  <p class="muted" id="note"></p>`);
+  const upd=()=>{
+    $('pTitle').textContent=$('title').value.slice(0,60)+($('title').value.length>60?'…':'');
+    $('pUrl').textContent=$('url').value;
+    $('pDesc').textContent=$('desc').value.slice(0,160)+($('desc').value.length>160?'…':'');
+    $('note').textContent='Title '+$('title').value.length+'/60 karakter · Description '+$('desc').value.length+'/160 karakter';
+  };
+  ['title','url','desc'].forEach(id=>$(id).addEventListener('input',upd));upd();
+};
+LIVE['page-speed-tips']=t=>{
+  const tips=[
+    'Kompres gambar (WebP, ukuran sesuai tampilannya)',
+    'Minify CSS & JavaScript',
+    'Aktifkan kompresi GZIP/Brotli di server',
+    'Pasang browser cache untuk aset statis',
+    'Lazy-load gambar di bawah layar pertama',
+    'Kurangi plugin/script pihak ketiga',
+    'Pakai CDN untuk file statis',
+    'Preload font utama, batasi jumlah font',
+    'Hindari redirect berantai',
+    'Tunda JavaScript non-kritis (defer/async)',
+  ];
+  panel(t,`<p class="muted">Centang yang sudah kamu terapkan di websitemu:</p>
+  <div class="checks" style="flex-direction:column;gap:10px">`
+  +tips.map((tip,i)=>`<label><input type="checkbox" id="tip_${i}"> ${tip}</label>`).join('')
+  +`</div><div class="out" id="out"></div>`);
+  const run=()=>{
+    const done=tips.filter((_,i)=>$('tip_'+i).checked).length;
+    $('out').textContent='Skor optimasi dasar: '+done+'/'+tips.length
+      +(done===tips.length?' — mantap, tinggal ukur pakai PageSpeed Insights.':' — lanjutkan yang belum dicentang, urut dari atas.');
+  };
+  tips.forEach((_,i)=>$('tip_'+i).addEventListener('change',run));run();
+};
+
+
+/* ============ BATCH GAMBAR (Canvas, lokal di browser) ============ */
+const fmtBytes=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+function loadImgFile(file){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{res({img,url});};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('File gambar tidak bisa dibaca.'));};
+  img.src=url;});}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function canvasBlob(cv,type,q){return new Promise(r=>cv.toBlob(r,type,q));}
+function drawTo(img,w,h,filter){const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w));
+  cv.height=Math.max(1,Math.round(h));const ctx=cv.getContext('2d');
+  if(filter)ctx.filter=filter;ctx.drawImage(img,0,0,cv.width,cv.height);return cv;}
+const baseName=f=>(f?f.name.replace(/\.[^.]+$/,''):'gambar');
+function imgTool(t,extra,onReady){
+  panel(t,`<label>Pilih gambar</label><input type="file" id="file" accept="image/*">
+  <div id="prevWrap" style="margin:10px 0"></div>${extra}
+  <div class="out" id="out">Pilih gambar dulu — prosesnya lokal, file tidak di-upload ke mana pun.</div>
+  <div class="btns"><button class="btn primary" id="go" disabled>Proses &amp; Download</button></div>`);
+  let state=null;
+  $('file').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{const {img,url}=await loadImgFile(f);state={img,file:f};
+      $('prevWrap').innerHTML=`<img src="${url}" alt="" style="max-width:100%;max-height:260px;border-radius:8px">`;
+      $('out').textContent=`${f.name} · ${img.naturalWidth}×${img.naturalHeight} px · ${fmtBytes(f.size)}`;
+      $('go').disabled=false;if(onReady)onReady(state);
+    }catch(err){$('out').textContent=err.message;}
+  });
+  return ()=>state;
+}
+const formatSelect=`<label>Format output</label><select id="fmt">
+  <option value="image/png">PNG</option><option value="image/jpeg">JPG</option>
+  <option value="image/webp">WebP</option></select>
+  <label>Kualitas (JPG/WebP): <b id="qLabel">90</b>%</label>
+  <input type="range" id="q" min="10" max="100" value="90" style="width:100%">`;
+function wireQuality(){const q=$('q');if(q)q.addEventListener('input',e=>$('qLabel').textContent=e.target.value);}
+const extOf=m=>m==='image/jpeg'?'jpg':m.split('/')[1];
+
+LIVE['image-converter']=t=>{const get=imgTool(t,formatSelect);wireQuality();
+  $('go').onclick=async()=>{const s=get();if(!s)return;const fmt=$('fmt').value;
+    const cv=drawTo(s.img,s.img.naturalWidth,s.img.naturalHeight);
+    if(fmt==='image/jpeg'){const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;
+      const x=c2.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c2.width,c2.height);x.drawImage(cv,0,0);
+      downloadBlob(await canvasBlob(c2,fmt,+$('q').value/100),baseName(s.file)+'.jpg');}
+    else downloadBlob(await canvasBlob(cv,fmt,+$('q').value/100),baseName(s.file)+'.'+extOf(fmt));
+    $('out').textContent='Selesai — file hasil sudah di-download.';};};
+
+LIVE['image-resizer']=t=>{const get=imgTool(t,`
+  <div class="row2"><div><label>Lebar (px)</label><input type="number" id="w" min="1"></div>
+  <div><label>Tinggi (px)</label><input type="number" id="h" min="1"></div></div>
+  <div class="checks"><label><input type="checkbox" id="lock" checked> Kunci rasio aspek</label></div>
+  ${formatSelect}`,s=>{$('w').value=s.img.naturalWidth;$('h').value=s.img.naturalHeight;});
+  wireQuality();let ratio=0;
+  const sync=src=>{const s=get();if(!s||!$('lock').checked)return;ratio=s.img.naturalWidth/s.img.naturalHeight;
+    if(src==='w')$('h').value=Math.max(1,Math.round((+$('w').value||1)/ratio));
+    else $('w').value=Math.max(1,Math.round((+$('h').value||1)*ratio));};
+  $('w').addEventListener('input',()=>sync('w'));$('h').addEventListener('input',()=>sync('h'));
+  $('go').onclick=async()=>{const s=get();if(!s)return;const fmt=$('fmt').value;
+    const cv=drawTo(s.img,+$('w').value||s.img.naturalWidth,+$('h').value||s.img.naturalHeight);
+    downloadBlob(await canvasBlob(cv,fmt,+$('q').value/100),baseName(s.file)+'-'+cv.width+'x'+cv.height+'.'+extOf(fmt));
+    $('out').textContent=`Selesai: ${cv.width}×${cv.height} px.`;};};
+
+LIVE['image-compressor']=t=>{const get=imgTool(t,`
+  <label>Lebar maksimum (px, 0 = ukuran asli)</label><input type="number" id="maxw" value="1600" min="0">
+  <label>Format output</label><select id="fmt"><option value="image/jpeg">JPG</option>
+  <option value="image/webp">WebP</option><option value="image/png">PNG</option></select>
+  <label>Kualitas: <b id="qLabel">80</b>%</label>
+  <input type="range" id="q" min="10" max="100" value="80" style="width:100%">`);
+  wireQuality();
+  $('go').onclick=async()=>{const s=get();if(!s)return;const fmt=$('fmt').value;
+    const maxw=+$('maxw').value||0,scale=maxw&&s.img.naturalWidth>maxw?maxw/s.img.naturalWidth:1;
+    const cv=drawTo(s.img,s.img.naturalWidth*scale,s.img.naturalHeight*scale);
+    const blob=await canvasBlob(cv,fmt,+$('q').value/100);
+    downloadBlob(blob,baseName(s.file)+'-compressed.'+extOf(fmt));
+    const pct=s.file.size?Math.round((1-blob.size/s.file.size)*100):0;
+    $('out').textContent=`${fmtBytes(s.file.size)} → ${fmtBytes(blob.size)} (${pct>=0?'hemat '+pct+'%':'lebih besar '+Math.abs(pct)+'%, coba turunkan kualitas'}) · ${cv.width}×${cv.height} px`;};};
+
+LIVE['image-cropper']=t=>{const get=imgTool(t,`
+  <div class="btns"><button class="btn" id="presetSq" type="button">Kotak tengah 1:1</button>
+  <button class="btn" id="preset169" type="button">16:9 tengah</button>
+  <button class="btn" id="presetFull" type="button">Penuh</button></div>
+  <div class="row2"><div><label>X (px)</label><input type="number" id="cx" value="0" min="0"></div>
+  <div><label>Y (px)</label><input type="number" id="cy" value="0" min="0"></div></div>
+  <div class="row2"><div><label>Lebar crop</label><input type="number" id="cw" min="1"></div>
+  <div><label>Tinggi crop</label><input type="number" id="ch" min="1"></div></div>
+  ${formatSelect}`,s=>{$('cw').value=s.img.naturalWidth;$('ch').value=s.img.naturalHeight;
+    $('cx').value=0;$('cy').value=0;});
+  wireQuality();
+  const preset=(rw,rh)=>{const s=get();if(!s)return;const W=s.img.naturalWidth,H=s.img.naturalHeight;
+    let w=W,h=W*rh/rw;if(h>H){h=H;w=H*rw/rh;}
+    $('cw').value=Math.round(w);$('ch').value=Math.round(h);
+    $('cx').value=Math.round((W-w)/2);$('cy').value=Math.round((H-h)/2);};
+  $('presetSq').onclick=()=>preset(1,1);$('preset169').onclick=()=>preset(16,9);
+  $('presetFull').onclick=()=>{const s=get();if(!s)return;$('cx').value=0;$('cy').value=0;$('cw').value=s.img.naturalWidth;$('ch').value=s.img.naturalHeight;};
+  $('go').onclick=async()=>{const s=get();if(!s)return;const fmt=$('fmt').value;
+    const x=Math.min(Math.max(0,+$('cx').value||0),s.img.naturalWidth-1),
+          y=Math.min(Math.max(0,+$('cy').value||0),s.img.naturalHeight-1),
+          w=Math.min(Math.max(1,+$('cw').value||1),s.img.naturalWidth-x),
+          h=Math.min(Math.max(1,+$('ch').value||1),s.img.naturalHeight-y);
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    cv.getContext('2d').drawImage(s.img,x,y,w,h,0,0,w,h);
+    downloadBlob(await canvasBlob(cv,fmt,+$('q').value/100),baseName(s.file)+'-crop.'+extOf(fmt));
+    $('out').textContent=`Selesai: crop ${w}×${h} px dari (${x}, ${y}).`;};};
+
+LIVE['image-filters']=t=>{const get=imgTool(t,`
+  ${[['bri','Brightness',50,150,100],['con','Contrast',50,150,100],['sat','Saturation',0,200,100],
+     ['gry','Grayscale',0,100,0],['sep','Sepia',0,100,0],['blr','Blur (px)',0,10,0]]
+     .map(([id,label,mn,mx,v])=>`<label>${label}: <b id="${id}Label">${v}</b></label>
+     <input type="range" id="${id}" min="${mn}" max="${mx}" value="${v}" style="width:100%">`).join('')}
+  ${formatSelect}`);
+  wireQuality();
+  const filterStr=()=>`brightness(${$('bri').value}%) contrast(${$('con').value}%) saturate(${$('sat').value}%) grayscale(${$('gry').value}%) sepia(${$('sep').value}%) blur(${$('blr').value}px)`;
+  ['bri','con','sat','gry','sep','blr'].forEach(id=>$(id).addEventListener('input',e=>{
+    $(id+'Label').textContent=e.target.value;
+    const im=document.querySelector('#prevWrap img');if(im)im.style.filter=filterStr();}));
+  $('go').onclick=async()=>{const s=get();if(!s)return;const fmt=$('fmt').value;
+    const cv=drawTo(s.img,s.img.naturalWidth,s.img.naturalHeight,filterStr());
+    downloadBlob(await canvasBlob(cv,fmt,+$('q').value/100),baseName(s.file)+'-filtered.'+extOf(fmt));
+    $('out').textContent='Selesai — filter diterapkan di file hasil.';};};
+
+LIVE['image-to-base64']=t=>{
+  panel(t,`<label>Pilih gambar</label><input type="file" id="file" accept="image/*">
+  <label>Data URL (Base64)</label><textarea id="out" readonly placeholder="Hasil muncul di sini…"></textarea>
+  <p class="muted" id="note"></p>
+  <div class="btns"><button class="btn" id="cp">Salin Base64</button>
+  <button class="btn" id="cpCss">Salin sebagai CSS</button></div>`);
+  $('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();r.onload=()=>{$('out').value=r.result;
+      $('note').textContent=`${f.name} · ${fmtBytes(f.size)} → teks ${fmtBytes(r.result.length)}. Base64 ±33% lebih besar dari file aslinya; cocok untuk ikon kecil, bukan foto besar.`;};
+    r.readAsDataURL(f);});
+  $('cp').onclick=e=>copyText($('out').value,e.target);
+  $('cpCss').onclick=e=>copyText(`background-image:url("${$('out').value}");`,e.target);};
+
+LIVE['base64-to-image']=t=>{
+  panel(t,`<label>Tempel Base64 / Data URL</label><textarea id="inp" placeholder="data:image/png;base64,iVBOR… atau Base64 mentah"></textarea>
+  <div id="prevWrap" style="margin:10px 0"></div><div class="out" id="out">Preview muncul otomatis.</div>
+  <div class="btns"><button class="btn primary" id="go" disabled>Download gambar</button></div>`);
+  let blob=null,ext='png';
+  $('inp').addEventListener('input',async()=>{
+    let v=$('inp').value.trim().replace(/\s/g,'');if(!v)return;
+    if(!v.startsWith('data:'))v='data:image/png;base64,'+v;
+    const m=v.match(/^data:image\/(\w+);base64,/);ext=m?m[1].replace('jpeg','jpg'):'png';
+    try{blob=await (await fetch(v)).blob();
+      $('prevWrap').innerHTML=`<img src="${v}" alt="" style="max-width:100%;max-height:300px;border-radius:8px">`;
+      $('out').textContent='Valid · '+fmtBytes(blob.size);$('go').disabled=false;
+    }catch(e){blob=null;$('go').disabled=true;$('out').textContent='Base64 tidak valid / bukan gambar.';}
+  });
+  $('go').onclick=()=>{if(blob)downloadBlob(blob,'gambar.'+ext);};};
+
+LIVE['svg-to-png']=t=>{
+  panel(t,`<label>File SVG</label><input type="file" id="file" accept=".svg,image/svg+xml">
+  <label>atau tempel kode SVG</label><textarea id="code" placeholder="<svg …>…</svg>"></textarea>
+  <div class="row2"><div><label>Lebar output (px)</label><input type="number" id="w" value="1024" min="1"></div>
+  <div><label>Background</label><select id="bg"><option value="">Transparan</option>
+  <option value="#ffffff">Putih</option><option value="#000000">Hitam</option></select></div></div>
+  <div class="out" id="out">Pilih file atau tempel kode SVG.</div>
+  <div class="btns"><button class="btn primary" id="go">Download PNG</button></div>`);
+  $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+    $('code').value=await f.text();$('out').textContent=f.name+' dimuat — klik Download PNG.';});
+  $('go').onclick=()=>{const code=$('code').value.trim();
+    if(!code.includes('<svg')){$('out').textContent='Kode SVG belum ada / tidak valid.';return;}
+    const url=URL.createObjectURL(new Blob([code],{type:'image/svg+xml'})),img=new Image();
+    img.onload=async()=>{const w=Math.max(1,+$('w').value||1024);
+      const ratio=(img.naturalHeight&&img.naturalWidth)?img.naturalHeight/img.naturalWidth:1;
+      const cv=document.createElement('canvas');cv.width=w;cv.height=Math.max(1,Math.round(w*ratio));
+      const ctx=cv.getContext('2d');
+      if($('bg').value){ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,cv.width,cv.height);}
+      ctx.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+      downloadBlob(await canvasBlob(cv,'image/png'),'svg-'+cv.width+'x'+cv.height+'.png');
+      $('out').textContent=`Selesai: PNG ${cv.width}×${cv.height} px.`;};
+    img.onerror=()=>{$('out').textContent='SVG gagal dirender — cek kodenya (ukuran width/height di <svg> membantu).';};
+    img.src=url;};};
+
+LIVE['favicon-generator']=t=>{
+  panel(t,`<label>Dari gambar (opsional)</label><input type="file" id="file" accept="image/*">
+  <label>atau teks / emoji</label><input type="text" id="txt" value="J" maxlength="4">
+  <div class="row2"><div><label>Warna background</label><input type="color" id="bg" value="#2563eb"></div>
+  <div><label>Warna teks</label><input type="color" id="fg" value="#ffffff"></div></div>
+  <label>Ukuran</label><select id="size"><option value="32">32×32 (favicon)</option>
+  <option value="16">16×16</option><option value="180">180×180 (Apple touch)</option>
+  <option value="512">512×512 (PWA)</option></select>
+  <div id="prevWrap" style="margin:10px 0"></div><div class="out" id="out"></div>
+  <div class="btns"><button class="btn primary" id="go">Download favicon PNG</button></div>
+  <p class="muted">Pasang dengan: &lt;link rel="icon" type="image/png" href="favicon.png"&gt;</p>`);
+  let img=null;
+  const render=()=>{const s=+$('size').value,cv=document.createElement('canvas');
+    cv.width=s;cv.height=s;const ctx=cv.getContext('2d');
+    ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,s,s);
+    if(img){const sc=Math.max(s/img.naturalWidth,s/img.naturalHeight);
+      const w=img.naturalWidth*sc,h=img.naturalHeight*sc;
+      ctx.drawImage(img,(s-w)/2,(s-h)/2,w,h);}
+    else{ctx.fillStyle=$('fg').value;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font=`bold ${Math.round(s*0.62)}px system-ui,sans-serif`;
+      ctx.fillText($('txt').value||'J',s/2,s/2+s*0.03);}
+    $('prevWrap').innerHTML=`<img src="${cv.toDataURL()}" alt="" width="64" height="64" style="border-radius:8px;image-rendering:pixelated">`;
+    $('out').textContent=`Preview ${s}×${s} px`+(img?' dari gambar (crop tengah).':' dari teks.');
+    return cv;};
+  $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+    img=(await loadImgFile(f)).img;render();});
+  ['txt','bg','fg','size'].forEach(id=>$(id).addEventListener('input',render));render();
+  $('go').onclick=async()=>downloadBlob(await canvasBlob(render(),'image/png'),'favicon-'+$('size').value+'.png');};
+
+LIVE['placeholder-image']=t=>{
+  panel(t,`<div class="row2"><div><label>Lebar (px)</label><input type="number" id="w" value="800" min="1"></div>
+  <div><label>Tinggi (px)</label><input type="number" id="h" value="450" min="1"></div></div>
+  <div class="row2"><div><label>Warna background</label><input type="color" id="bg" value="#cbd5e1"></div>
+  <div><label>Warna teks</label><input type="color" id="fg" value="#334155"></div></div>
+  <label>Teks (kosong = ukuran)</label><input type="text" id="txt" placeholder="800 × 450">
+  <div id="prevWrap" style="margin:10px 0"></div><div class="out" id="out"></div>
+  <div class="btns"><button class="btn primary" id="go">Download PNG</button></div>`);
+  const render=()=>{const w=Math.min(4000,Math.max(1,+$('w').value||800)),
+      h=Math.min(4000,Math.max(1,+$('h').value||450));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    const ctx=cv.getContext('2d');ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle=$('fg').value;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font=`bold ${Math.max(14,Math.round(Math.min(w,h)/8))}px system-ui,sans-serif`;
+    ctx.fillText($('txt').value||(w+' × '+h),w/2,h/2);
+    $('prevWrap').innerHTML=`<img src="${cv.toDataURL()}" alt="" style="max-width:100%;max-height:300px;border-radius:8px">`;
+    $('out').textContent=`Placeholder ${w}×${h} px.`;return cv;};
+  ['w','h','bg','fg','txt'].forEach(id=>$(id).addEventListener('input',render));render();
+  $('go').onclick=async()=>downloadBlob(await canvasBlob(render(),'image/png'),
+    'placeholder-'+$('w').value+'x'+$('h').value+'.png');};
+
+LIVE['qr-generator']=t=>{
+  panel(t,`<label>Teks / URL</label><textarea id="txt" placeholder="https://…">https://example.com</textarea>
+  <div class="row2"><div><label>Ukuran (px)</label><input type="number" id="size" value="512" min="128" max="2048" step="64"></div>
+  <div><label>Warna</label><input type="color" id="fg" value="#000000"></div></div>
+  <div id="qrWrap" style="margin:10px 0;background:#fff;display:inline-block;padding:12px;border-radius:8px"></div>
+  <div class="out" id="out">Memuat library QR… (tool ini butuh internet sekali untuk library-nya; teksnya tidak dikirim ke server)</div>
+  <div class="btns"><button class="btn primary" id="go" disabled>Download QR PNG</button></div>`);
+  const draw=()=>{if(!window.QRCode)return;$('qrWrap').innerHTML='';
+    try{new QRCode($('qrWrap'),{text:$('txt').value||' ',width:+$('size').value||512,
+      height:+$('size').value||512,colorDark:$('fg').value,colorLight:'#ffffff',
+      correctLevel:QRCode.CorrectLevel.M});
+      $('out').textContent='QR dibuat lokal di browser.';$('go').disabled=false;
+    }catch(e){$('out').textContent='Teks terlalu panjang untuk satu QR code.';$('go').disabled=true;}};
+  const ready=()=>{['txt','size','fg'].forEach(id=>$(id).addEventListener('input',draw));draw();};
+  if(window.QRCode)ready();
+  else{const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    sc.onload=ready;sc.onerror=()=>{$('out').textContent='Library QR gagal dimuat — cek koneksi internet lalu refresh.';};
+    document.head.appendChild(sc);}
+  $('go').onclick=()=>{const cv=document.querySelector('#qrWrap canvas'),
+      im=document.querySelector('#qrWrap img');
+    if(cv)cv.toBlob(b=>downloadBlob(b,'qr-code.png'),'image/png');
+    else if(im&&im.src){const a=document.createElement('a');a.href=im.src;a.download='qr-code.png';a.click();}};};
+
+
+
+/* Background Remover sederhana: flood-fill dari tepi untuk background polos */
+LIVE['background-remover']=t=>{
+  const get=imgTool(t,`
+  <label>Toleransi warna: <b id="tolLabel">40</b></label>
+  <input type="range" id="tol" min="5" max="120" value="40" style="width:100%">
+  <p class="muted">Versi sederhana untuk background <b>polos/satu warna</b> (misalnya render emote di latar putih).
+  Untuk foto background ramai, hasilnya tidak serapi layanan AI. Naikkan toleransi kalau masih ada sisa warna,
+  turunkan kalau subjek ikut terhapus.</p>`);
+  $('tol').addEventListener('input',e=>$('tolLabel').textContent=e.target.value);
+  $('go').textContent='Hapus Background & Download PNG';
+  $('go').onclick=()=>{
+    const s=get();if(!s)return;
+    $('out').textContent='Memproses…';
+    setTimeout(async()=>{
+      const img=s.img,maxSide=1600;
+      const scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+      const w=Math.round(img.naturalWidth*scale),h=Math.round(img.naturalHeight*scale);
+      const cv=drawTo(img,w,h),ctx=cv.getContext('2d');
+      const imgData=ctx.getImageData(0,0,w,h),px=imgData.data;
+      const corner=(x,y)=>{const i=(y*w+x)*4;return [px[i],px[i+1],px[i+2]];};
+      const corners=[corner(0,0),corner(w-1,0),corner(0,h-1),corner(w-1,h-1)];
+      const bg=[0,1,2].map(c=>corners.reduce((a,p)=>a+p[c],0)/4);
+      const tol=+$('tol').value,tolSq=tol*tol*3;
+      const distSq=i=>{const dr=px[i]-bg[0],dg=px[i+1]-bg[1],db=px[i+2]-bg[2];
+        return dr*dr+dg*dg+db*db;};
+      const visited=new Uint8Array(w*h),queue=[];
+      const push=(x,y)=>{
+        if(x<0||y<0||x>=w||y>=h)return;
+        const p=y*w+x;if(visited[p])return;visited[p]=1;
+        if(distSq(p*4)<=tolSq)queue.push(p);
+      };
+      for(let x=0;x<w;x++){push(x,0);push(x,h-1);}
+      for(let y=0;y<h;y++){push(0,y);push(w-1,y);}
+      let removed=0;
+      while(queue.length){
+        const p=queue.pop(),x=p%w,y=(p/w)|0;
+        px[p*4+3]=0;removed++;
+        push(x+1,y);push(x-1,y);push(x,y+1);push(x,y-1);
+      }
+      ctx.putImageData(imgData,0,0);
+      $('prevWrap').innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="" style="max-width:100%;max-height:320px;border-radius:8px;background:repeating-conic-gradient(#888 0% 25%,#ccc 0% 50%) 0 0/20px 20px">`;
+      downloadBlob(await canvasBlob(cv,'image/png'),baseName(s.file)+'-no-bg.png');
+      $('out').textContent=`Selesai — ${Math.round(removed/(w*h)*100)}% area jadi transparan`
+        +(scale<1?`, diproses di ${w}×${h} agar cepat`:'')+'. PNG transparan sudah di-download.';
+    },30);
+  };
+};
+
+
+/* ---- Quick wins: lokal, tanpa server ---- */
+LIVE['coordinate-converter']=t=>{
+  panel(t,`<div class="row2">
+    <div><label>Latitude (desimal)</label><input type="number" id="lat" step="any" value="-6.2088"></div>
+    <div><label>Longitude (desimal)</label><input type="number" id="lng" step="any" value="106.8456"></div></div>
+  <div class="out" id="out"></div>
+  <div class="btns"><button class="btn" id="cp">Salin hasil</button></div>`);
+  const dms=(v,pos,neg)=>{const h=v>=0?pos:neg,a=Math.abs(v),d=Math.floor(a),mF=(a-d)*60,m=Math.floor(mF),sec=((mF-m)*60).toFixed(2);
+    return `${d}° ${m}' ${sec}" ${h}`;};
+  const ddm=(v,pos,neg)=>{const h=v>=0?pos:neg,a=Math.abs(v),d=Math.floor(a);
+    return `${d}° ${((a-d)*60).toFixed(4)}' ${h}`;};
+  const calc=()=>{const lat=parseFloat($('lat').value),lng=parseFloat($('lng').value);
+    if(isNaN(lat)||isNaN(lng)||Math.abs(lat)>90||Math.abs(lng)>180){
+      $('out').textContent='Masukkan latitude -90 s.d. 90 dan longitude -180 s.d. 180.';return;}
+    $('out').textContent=
+`Decimal Degrees : ${lat.toFixed(6)}, ${lng.toFixed(6)}
+Degrees Decimal Minutes : ${ddm(lat,'N','S')}, ${ddm(lng,'E','W')}
+Degrees Minutes Seconds : ${dms(lat,'N','S')}, ${dms(lng,'E','W')}
+Google Maps : https://www.google.com/maps?q=${lat},${lng}`;};
+  ['lat','lng'].forEach(id=>$(id).addEventListener('input',calc));calc();
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+};
+LIVE['csv-to-markdown-table']=t=>ioTool(t,'nama,level\nAiri,10\nBima,7',[
+  ['Konversi ke tabel Markdown',s=>{
+    const rows=parseCSV(s);if(!rows.length)throw new Error('CSV kosong.');
+    const w=Math.max(...rows.map(r=>r.length));
+    const norm=rows.map(r=>Array.from({length:w},(_,i)=>(r[i]??'').trim().replace(/\|/g,'\\|')));
+    const line=r=>'| '+r.join(' | ')+' |';
+    return [line(norm[0]),line(Array(w).fill('---')),...norm.slice(1).map(line)].join('\n');
+  }],
+]);
+LIVE['markdown-table-to-csv']=t=>ioTool(t,'| nama | level |\n| --- | --- |\n| Airi | 10 |',[
+  ['Konversi ke CSV',s=>{
+    const rows=s.split('\n').map(l=>l.trim()).filter(l=>l.includes('|'))
+      .map(l=>l.replace(/^\||\|$/g,'').split('|').map(c=>c.trim().replace(/\\\|/g,'|')))
+      .filter(r=>!r.every(c=>/^:?-{3,}:?$/.test(c)));
+    if(!rows.length)throw new Error('Tidak ada baris tabel Markdown yang terbaca.');
+    return rows.map(r=>r.map(csvCell).join(',')).join('\n');
+  }],
+]);
+LIVE['user-agent-parser']=t=>{
+  panel(t,`<label>User Agent</label><textarea id="txt"></textarea>
+  <div class="btns"><button class="btn primary" id="go">Bedah</button>
+  <button class="btn" id="mine">Pakai UA browser ini</button></div>
+  <div class="out" id="out">Hasil muncul di sini.</div>`);
+  const parse=ua=>{
+    const pick=(re)=>{const m=ua.match(re);return m?m[1]:null;};
+    let browser='Tidak dikenal',ver='';
+    if(/Edg\//.test(ua)){browser='Microsoft Edge';ver=pick(/Edg\/([\d.]+)/);}
+    else if(/OPR\//.test(ua)){browser='Opera';ver=pick(/OPR\/([\d.]+)/);}
+    else if(/Chrome\//.test(ua)){browser='Google Chrome';ver=pick(/Chrome\/([\d.]+)/);}
+    else if(/Firefox\//.test(ua)){browser='Mozilla Firefox';ver=pick(/Firefox\/([\d.]+)/);}
+    else if(/Safari\//.test(ua)){browser='Safari';ver=pick(/Version\/([\d.]+)/);}
+    let os='Tidak dikenal';
+    if(/Windows NT 10/.test(ua))os='Windows 10/11';
+    else if(/Windows/.test(ua))os='Windows';
+    else if(/Android ([\d.]+)/.test(ua))os='Android '+pick(/Android ([\d.]+)/);
+    else if(/iPhone|iPad/.test(ua))os='iOS '+(pick(/OS ([\d_]+)/)||'').replace(/_/g,'.');
+    else if(/Mac OS X/.test(ua))os='macOS '+(pick(/Mac OS X ([\d_]+)/)||'').replace(/_/g,'.');
+    else if(/Linux/.test(ua))os='Linux';
+    const device=/iPad|Tablet/.test(ua)?'Tablet':/Mobi|Android|iPhone/.test(ua)?'Mobile':'Desktop';
+    const engine=/Gecko\/|Firefox\//.test(ua)&&!/Chrome/.test(ua)?'Gecko':/AppleWebKit/.test(ua)?'WebKit/Blink':'Tidak dikenal';
+    return `Browser : ${browser}${ver?' '+ver:''}\nSistem operasi : ${os}\nPerangkat : ${device}\nEngine : ${engine}`;
+  };
+  $('txt').value=navigator.userAgent;
+  $('go').onclick=()=>$('out').textContent=parse($('txt').value.trim());
+  $('mine').onclick=()=>{$('txt').value=navigator.userAgent;$('go').click();};
+  $('go').click();
+};
+LIVE['sample-files']=t=>{
+  panel(t,`<p class="muted">File contoh kecil untuk testing upload/parser. Dibuat langsung di browser, tidak di-upload ke mana pun.</p>
+  <div class="btns" id="btns"></div><div class="out" id="out">Pilih format untuk download.</div>`);
+  const files={
+    'sample.txt':'Halo dari JakowiTools!\nIni file teks contoh untuk testing.\n',
+    'sample.csv':'nama,level,kota\nAiri,10,Jakarta\nBima,7,Bandung\n',
+    'sample.json':JSON.stringify({nama:'Airi',level:10,kota:'Jakarta'},null,2)+'\n',
+    'sample.xml':'<?xml version="1.0" encoding="UTF-8"?>\n<user><nama>Airi</nama><level>10</level></user>\n',
+    'sample.md':'# Contoh Markdown\n\nHalo dari **JakowiTools**.\n',
+  };
+  Object.entries(files).forEach(([name,content])=>{
+    const b=document.createElement('button');b.className='btn';b.textContent='Download '+name;
+    b.onclick=()=>{downloadBlob(new Blob([content],{type:'text/plain;charset=utf-8'}),name);
+      $('out').textContent=name+' ('+content.length+' byte) sudah di-download.';};
+    $('btns').appendChild(b);
+  });
+};
+
+/* ============ BATCH 3: PDF & DOKUMEN (library CDN dimuat saat tool dibuka) ============ */
+const LIB_URLS={
+  pdfLib:'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',
+  pdfJs:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  pdfWorker:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  mammoth:'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+  xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+  jszip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+  bcrypt:'https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.js',
+  forge:'https://cdn.jsdelivr.net/npm/node-forge@1.0.0/dist/forge.min.js',
+  lame:'https://cdn.jsdelivr.net/npm/lamejs@1.2.0/lame.min.js',
+};
+const libCache={};
+function loadLib(key,globalName){
+  if(window[globalName])return Promise.resolve(window[globalName]);
+  if(libCache[key])return libCache[key];
+  libCache[key]=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');s.src=LIB_URLS[key];
+    s.onload=()=>window[globalName]?resolve(window[globalName])
+      :reject(new Error('Library '+key+' gagal dimuat.'));
+    s.onerror=()=>{delete libCache[key];
+      reject(new Error('Gagal memuat library dari CDN — cek koneksi internet, lalu coba lagi.'));};
+    document.head.appendChild(s);
+  });
+  return libCache[key];
+}
+const loadPdfLib=()=>loadLib('pdfLib','PDFLib');
+const loadMammoth=()=>loadLib('mammoth','mammoth');
+const loadXLSX=()=>loadLib('xlsx','XLSX');
+const loadJSZip=()=>loadLib('jszip','JSZip');
+async function loadPdfJs(){
+  const lib=await loadLib('pdfJs','pdfjsLib');
+  lib.GlobalWorkerOptions.workerSrc=LIB_URLS.pdfWorker;
+  return lib;
+}
+function docTool(t,{accept,multiple=false,extra='',btn='Proses & Download',note=''}={}){
+  panel(t,`<label>Pilih file${multiple?' (bisa banyak)':''}</label>
+  <input type="file" id="file" accept="${accept}" ${multiple?'multiple':''}>
+  ${extra}
+  <div class="out" id="out">Pilih file dulu — prosesnya lokal di browser, file tidak di-upload ke mana pun.${note?' '+note:''}</div>
+  <div class="btns"><button class="btn primary" id="go" disabled>${btn}</button></div>`);
+  let files=[];
+  $('file').addEventListener('change',e=>{
+    files=[...e.target.files];
+    $('go').disabled=!files.length;
+    if(files.length)$('out').textContent=files.map(f=>`${f.name} · ${fmtBytes(f.size)}`).join('\n');
+  });
+  return {
+    get files(){return files;},
+    onGo(fn){$('go').onclick=async()=>{
+      if(!files.length)return;
+      $('go').disabled=true;
+      try{await fn(files);}catch(e){$('out').textContent='Error: '+e.message;}
+      $('go').disabled=false;
+    };}
+  };
+}
+const setOut=s=>{$('out').textContent=s;};
+function parsePageRange(str,total){
+  str=(str||'').trim();
+  if(!str)return Array.from({length:total},(_,i)=>i);
+  const pages=new Set();
+  str.split(',').forEach(part=>{
+    const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!m)throw new Error('Format rentang halaman tidak valid: "'+part.trim()+'" (contoh: 1-3,5)');
+    let a=+m[1],b=m[2]?+m[2]:a;
+    if(a>b)[a,b]=[b,a];
+    for(let p=a;p<=b;p++)if(p>=1&&p<=total)pages.add(p-1);
+  });
+  if(!pages.size)throw new Error('Tidak ada halaman valid dalam rentang itu (total '+total+' halaman).');
+  return [...pages].sort((a,b)=>a-b);
+}
+async function pdfExtract(file){
+  const pdfjs=await loadPdfJs();
+  const data=new Uint8Array(await file.arrayBuffer());
+  const pdf=await pdfjs.getDocument({data}).promise;
+  const pages=[];
+  for(let n=1;n<=pdf.numPages;n++){
+    const page=await pdf.getPage(n);
+    const tc=await page.getTextContent();
+    const lineMap=new Map();
+    tc.items.forEach(item=>{
+      if(!('str' in item))return;
+      const y=Math.round(item.transform[5]);
+      const h=Math.round(item.height||Math.abs(item.transform[3])||12);
+      const key=[...lineMap.keys()].find(k=>Math.abs(k-y)<=2);
+      const useKey=key===undefined?y:key;
+      if(!lineMap.has(useKey))lineMap.set(useKey,{y:useKey,height:h,parts:[]});
+      const line=lineMap.get(useKey);
+      line.height=Math.max(line.height,h);
+      line.parts.push({x:item.transform[4],str:item.str});
+    });
+    const pageLines=[...lineMap.values()].sort((a,b)=>b.y-a.y)
+      .map(l=>({height:l.height,
+        text:l.parts.sort((a,b)=>a.x-b.x).map(p=>p.str).join(' ').replace(/\s+/g,' ').trim()}))
+      .filter(l=>l.text);
+    pages.push({page:n,lines:pageLines,text:pageLines.map(l=>l.text).join('\n')});
+  }
+  return pages;
+}
+const pdfTextOut=(t,accept,btn,process)=>{
+  const tool=docTool(t,{accept,btn,
+    extra:`<label>Hasil</label><textarea id="result" readonly placeholder="Hasil ekstraksi muncul di sini…"></textarea>
+    <div class="btns"><button class="btn" id="cpResult">Salin hasil</button></div>`});
+  $('cpResult').onclick=e=>copyText($('result').value,e.target);
+  tool.onGo(async files=>{
+    setOut('Memuat library & membaca PDF…');
+    const pages=await pdfExtract(files[0]);
+    await process(files[0],pages);
+  });
+};
+
+/* ---- PDF: ekstrak teks ---- */
+LIVE['pdf-to-text']=t=>pdfTextOut(t,'.pdf,application/pdf','Ekstrak & Download .txt',
+  async(file,pages)=>{
+    const text=pages.map(p=>p.text).join('\n\n');
+    $('result').value=text;
+    downloadBlob(new Blob([text],{type:'text/plain;charset=utf-8'}),baseName(file)+'.txt');
+    setOut(`Selesai — ${pages.length} halaman, ${text.length.toLocaleString('id-ID')} karakter. File .txt sudah di-download.`);
+  });
+LIVE['pdf-to-markdown']=t=>pdfTextOut(t,'.pdf,application/pdf','Konversi & Download .md',
+  async(file,pages)=>{
+    const md=pages.map(p=>p.lines.map(l=>{
+      if(l.height>=20)return '# '+l.text;
+      if(l.height>=16)return '## '+l.text;
+      if(l.height>=14)return '### '+l.text;
+      return l.text;
+    }).join('\n\n')).join('\n\n---\n\n');
+    $('result').value=md;
+    downloadBlob(new Blob([md],{type:'text/markdown;charset=utf-8'}),baseName(file)+'.md');
+    setOut(`Selesai — ${pages.length} halaman jadi Markdown (judul ditebak dari ukuran font).`);
+  });
+LIVE['pdf-to-html']=t=>pdfTextOut(t,'.pdf,application/pdf','Konversi & Download .html',
+  async(file,pages)=>{
+    const body=pages.map(p=>p.lines.map(l=>{
+      if(l.height>=20)return '<h1>'+esc(l.text)+'</h1>';
+      if(l.height>=16)return '<h2>'+esc(l.text)+'</h2>';
+      if(l.height>=14)return '<h3>'+esc(l.text)+'</h3>';
+      return '<p>'+esc(l.text)+'</p>';
+    }).join('\n')).join('\n<hr>\n');
+    const html='<!DOCTYPE html>\n<html lang="id">\n<head><meta charset="UTF-8"><title>'
+      +esc(baseName(file))+'</title></head>\n<body>\n'+body+'\n</body>\n</html>';
+    $('result').value=html;
+    downloadBlob(new Blob([html],{type:'text/html;charset=utf-8'}),baseName(file)+'.html');
+    setOut(`Selesai — ${pages.length} halaman jadi HTML sederhana (teks saja, layout asli tidak dipertahankan).`);
+  });
+async function makeDocxBlob(paragraphs){
+  const JSZip=await loadJSZip();
+  const zip=new JSZip();
+  zip.file('[Content_Types].xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+    +'<Default Extension="xml" ContentType="application/xml"/>'
+    +'<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+    +'<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+    +'</Types>');
+  zip.folder('_rels').file('.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+    +'</Relationships>');
+  const styleXml=(id,name,size,bold)=>
+    `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:rPr>`
+    +(bold?'<w:b/>':'')+`<w:sz w:val="${size}"/></w:rPr></w:style>`;
+  zip.folder('word').file('styles.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+    +styleXml('Normal','Normal',24,false)
+    +styleXml('Heading1','Heading 1',36,true)
+    +styleXml('Heading2','Heading 2',30,true)
+    +styleXml('Heading3','Heading 3',26,true)
+    +'</w:styles>');
+  const body=paragraphs.map(p=>
+    '<w:p>'+(p.style?`<w:pPr><w:pStyle w:val="${p.style}"/></w:pPr>`:'')
+    +'<w:r><w:t xml:space="preserve">'+xmlEsc(p.text)+'</w:t></w:r></w:p>').join('');
+  zip.folder('word').file('document.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+    +body+'</w:body></w:document>');
+  return zip.generateAsync({type:'blob',
+    mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+LIVE['pdf-to-docx']=t=>{
+  const tool=docTool(t,{accept:'.pdf,application/pdf',btn:'Konversi & Download .docx',
+    note:'Hasilnya dokumen teks yang bisa diedit; layout/gambar asli tidak dipertahankan.'});
+  tool.onGo(async files=>{
+    setOut('Membaca teks PDF…');
+    const pages=await pdfExtract(files[0]);
+    const paras=[];
+    pages.forEach((p,i)=>{
+      if(i>0)paras.push({text:'— Halaman '+(i+1)+' —',style:'Heading3'});
+      p.lines.forEach(l=>paras.push({text:l.text,
+        style:l.height>=20?'Heading1':l.height>=16?'Heading2':l.height>=14?'Heading3':null}));
+    });
+    downloadBlob(await makeDocxBlob(paras),baseName(files[0])+'.docx');
+    setOut(`Selesai — ${pages.length} halaman jadi .docx yang bisa diedit di Word/Google Docs.`);
+  });
+};
+
+/* ---- PDF: halaman & gambar ---- */
+LIVE['pdf-to-image']=t=>{
+  const tool=docTool(t,{accept:'.pdf,application/pdf',btn:'Konversi & Download',
+    extra:`<div class="row3">
+      <div><label>Format</label><select id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>
+      <div><label>Resolusi</label><select id="scale"><option value="1">72 DPI</option><option value="2" selected>144 DPI</option><option value="3">216 DPI</option><option value="4">288 DPI</option></select></div>
+      <div><label>Halaman (kosong = semua)</label><input type="text" id="range" placeholder="1-3,5"></div>
+    </div>
+    <p class="muted">Banyak halaman akan di-download sebagai satu file ZIP.</p>`});
+  tool.onGo(async files=>{
+    setOut('Memuat library & me-render halaman…');
+    const pdfjs=await loadPdfJs();
+    const pdf=await pdfjs.getDocument({data:new Uint8Array(await files[0].arrayBuffer())}).promise;
+    const pages=parsePageRange($('range').value,pdf.numPages);
+    const type=$('fmt').value,ext=type==='image/jpeg'?'jpg':'png',scale=+$('scale').value;
+    const images=[];
+    for(const idx of pages){
+      const page=await pdf.getPage(idx+1);
+      const viewport=page.getViewport({scale});
+      const cv=document.createElement('canvas');
+      cv.width=viewport.width;cv.height=viewport.height;
+      const ctx=cv.getContext('2d');
+      if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);}
+      await page.render({canvasContext:ctx,viewport}).promise;
+      images.push({name:`${baseName(files[0])}-halaman-${idx+1}.${ext}`,
+        blob:await canvasBlob(cv,type,0.92)});
+      setOut(`Me-render halaman ${idx+1} dari ${pdf.numPages}…`);
+    }
+    if(images.length===1)downloadBlob(images[0].blob,images[0].name);
+    else{
+      const JSZip=await loadJSZip();const zip=new JSZip();
+      images.forEach(im=>zip.file(im.name,im.blob));
+      downloadBlob(await zip.generateAsync({type:'blob'}),baseName(files[0])+'-gambar.zip');
+    }
+    setOut(`Selesai — ${images.length} halaman jadi gambar ${ext.toUpperCase()}.`);
+  });
+};
+LIVE['image-to-pdf']=t=>{
+  const tool=docTool(t,{accept:'image/*',multiple:true,btn:'Buat PDF & Download',
+    extra:`<label>Ukuran halaman</label><select id="pageSize">
+      <option value="fit">Sesuai ukuran gambar</option>
+      <option value="a4">A4 (gambar dipaskan)</option></select>`});
+  tool.onGo(async files=>{
+    setOut('Membuat PDF…');
+    const {PDFDocument}=await loadPdfLib();
+    const pdf=await PDFDocument.create();
+    for(const file of files){
+      let bytes=new Uint8Array(await file.arrayBuffer()),isPng=file.type==='image/png';
+      if(!isPng&&file.type!=='image/jpeg'){
+        const {img}=await loadImgFile(file);
+        const cv=drawTo(img,img.naturalWidth,img.naturalHeight);
+        bytes=new Uint8Array(await (await canvasBlob(cv,'image/png')).arrayBuffer());
+        isPng=true;
+      }
+      const embedded=isPng?await pdf.embedPng(bytes):await pdf.embedJpg(bytes);
+      if($('pageSize').value==='a4'){
+        const page=pdf.addPage([595.28,841.89]);
+        const scale=Math.min((595.28-72)/embedded.width,(841.89-72)/embedded.height);
+        const w=embedded.width*scale,h=embedded.height*scale;
+        page.drawImage(embedded,{x:(595.28-w)/2,y:(841.89-h)/2,width:w,height:h});
+      }else{
+        const page=pdf.addPage([embedded.width,embedded.height]);
+        page.drawImage(embedded,{x:0,y:0,width:embedded.width,height:embedded.height});
+      }
+    }
+    downloadBlob(new Blob([await pdf.save()],{type:'application/pdf'}),
+      files.length===1?baseName(files[0])+'.pdf':'gambar.pdf');
+    setOut(`Selesai — ${files.length} gambar jadi PDF ${files.length} halaman.`);
+  });
+};
+LIVE['merge-pdf']=t=>{
+  const tool=docTool(t,{accept:'.pdf,application/pdf',multiple:true,btn:'Gabung & Download PDF',
+    note:'Urutan gabungan mengikuti urutan file yang dipilih.'});
+  tool.onGo(async files=>{
+    if(files.length<2)throw new Error('Pilih minimal 2 file PDF untuk digabung.');
+    setOut('Menggabungkan…');
+    const {PDFDocument}=await loadPdfLib();
+    const out=await PDFDocument.create();let total=0;
+    for(const file of files){
+      const src=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});
+      const copied=await out.copyPages(src,src.getPageIndices());
+      copied.forEach(p=>out.addPage(p));total+=copied.length;
+    }
+    downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'gabungan.pdf');
+    setOut(`Selesai — ${files.length} PDF digabung jadi ${total} halaman.`);
+  });
+};
+LIVE['split-pdf']=t=>{
+  const tool=docTool(t,{accept:'.pdf,application/pdf',btn:'Pisah & Download',
+    extra:`<label>Halaman yang diambil (kosong = semua)</label>
+    <input type="text" id="range" placeholder="Contoh: 1-3,5">
+    <div class="checks"><label><input type="checkbox" id="each"> Pisah tiap halaman jadi file sendiri (ZIP)</label></div>`});
+  tool.onGo(async files=>{
+    setOut('Memisahkan halaman…');
+    const {PDFDocument}=await loadPdfLib();
+    const src=await PDFDocument.load(await files[0].arrayBuffer(),{ignoreEncryption:true});
+    const pages=parsePageRange($('range').value,src.getPageCount());
+    if($('each').checked){
+      const JSZip=await loadJSZip();const zip=new JSZip();
+      for(const idx of pages){
+        const out=await PDFDocument.create();
+        const [p]=await out.copyPages(src,[idx]);out.addPage(p);
+        zip.file(`${baseName(files[0])}-halaman-${idx+1}.pdf`,await out.save());
+      }
+      downloadBlob(await zip.generateAsync({type:'blob'}),baseName(files[0])+'-terpisah.zip');
+      setOut(`Selesai — ${pages.length} file PDF dalam satu ZIP.`);
+    }else{
+      const out=await PDFDocument.create();
+      const copied=await out.copyPages(src,pages);
+      copied.forEach(p=>out.addPage(p));
+      downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),
+        baseName(files[0])+'-pilihan.pdf');
+      setOut(`Selesai — ${pages.length} halaman diambil dari ${src.getPageCount()} halaman.`);
+    }
+  });
+};
+LIVE['compress-pdf']=t=>{
+  const tool=docTool(t,{accept:'.pdf,application/pdf',btn:'Kompres & Download PDF',
+    extra:`<div class="row2">
+      <div><label>Mode</label><select id="mode">
+        <option value="safe">Aman — struktur ulang (teks tetap bisa dipilih)</option>
+        <option value="strong">Kuat — halaman jadi gambar (lebih kecil, teks tidak bisa dipilih)</option>
+      </select></div>
+      <div><label>Kualitas gambar mode kuat: <b id="qLabel">70</b></label>
+      <input type="range" id="q" min="30" max="95" value="70" style="width:100%"></div>
+    </div>`});
+  $('q').addEventListener('input',e=>$('qLabel').textContent=e.target.value);
+  tool.onGo(async files=>{
+    const file=files[0];let bytes;
+    if($('mode').value==='safe'){
+      setOut('Menulis ulang struktur PDF…');
+      const {PDFDocument}=await loadPdfLib();
+      const pdf=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});
+      pdf.setProducer('JakowiTools');
+      bytes=await pdf.save({useObjectStreams:true});
+    }else{
+      setOut('Me-render halaman jadi gambar terkompres…');
+      const pdfjs=await loadPdfJs();const {PDFDocument}=await loadPdfLib();
+      const src=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+      const out=await PDFDocument.create();
+      for(let n=1;n<=src.numPages;n++){
+        const page=await src.getPage(n);
+        const base=page.getViewport({scale:1});
+        const viewport=page.getViewport({scale:2});
+        const cv=document.createElement('canvas');
+        cv.width=viewport.width;cv.height=viewport.height;
+        const ctx=cv.getContext('2d');
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+        await page.render({canvasContext:ctx,viewport}).promise;
+        const jpg=new Uint8Array(await (await canvasBlob(cv,'image/jpeg',+$('q').value/100)).arrayBuffer());
+        const embedded=await out.embedJpg(jpg);
+        const p=out.addPage([base.width,base.height]);
+        p.drawImage(embedded,{x:0,y:0,width:base.width,height:base.height});
+        setOut(`Memproses halaman ${n} dari ${src.numPages}…`);
+      }
+      bytes=await out.save({useObjectStreams:true});
+    }
+    downloadBlob(new Blob([bytes],{type:'application/pdf'}),baseName(file)+'-compressed.pdf');
+    const saved=Math.round((1-bytes.length/file.size)*100);
+    setOut(`Selesai — ${fmtBytes(file.size)} → ${fmtBytes(bytes.length)}`
+      +(saved>0?`, hemat ${saved}%.`:'. Ukuran tidak mengecil (PDF ini mungkin sudah optimal); coba mode Kuat.'));
+  });
+};
+
+/* ---- Buat PDF dari teks (Markdown / DOCX) ---- */
+const pdfSafeText=s=>s.replace(/•/g,'-').replace(/[—–]/g,'-').replace(/[^\x20-\x7E\u00A0-\u00FF]/g,'?');
+async function blocksToPdf(blocks){
+  const {PDFDocument,StandardFonts,rgb}=await loadPdfLib();
+  const pdf=await PDFDocument.create();
+  const fonts={
+    normal:await pdf.embedFont(StandardFonts.Helvetica),
+    bold:await pdf.embedFont(StandardFonts.HelveticaBold),
+    mono:await pdf.embedFont(StandardFonts.Courier),
+  };
+  const W=595.28,H=841.89,M=56,maxW=W-M*2;
+  let page=pdf.addPage([W,H]),y=H-M;
+  const newPage=()=>{page=pdf.addPage([W,H]);y=H-M;};
+  for(const block of blocks){
+    const size=block.size||11,font=fonts[block.font||'normal'];
+    const indent=block.indent||0,lineH=size*1.45;
+    const words=pdfSafeText(block.text).split(/\s+/).filter(Boolean);
+    if(!words.length){y-=lineH*0.6;continue;}
+    let line='';
+    const flush=()=>{
+      if(y<M+lineH)newPage();
+      page.drawText(line,{x:M+indent,y,size,font,color:rgb(0.09,0.11,0.16)});
+      y-=lineH;line='';
+    };
+    for(const word of words){
+      const test=line?line+' '+word:word;
+      if(font.widthOfTextAtSize(test,size)>maxW-indent&&line){flush();line=word;}
+      else line=test;
+    }
+    if(line)flush();
+    y-=(block.spaceAfter??6);
+    if(y<M)newPage();
+  }
+  return pdf.save();
+}
+function markdownBlocks(md){
+  const blocks=[];let inCode=false;
+  md.split('\n').forEach(raw=>{
+    const line=raw.trimEnd();
+    if(line.trim().startsWith('```')){inCode=!inCode;return;}
+    if(inCode){blocks.push({text:line||' ',font:'mono',size:9,spaceAfter:0});return;}
+    const strip=s=>s.replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1')
+      .replace(/`([^`]+)`/g,'$1').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
+    const h=line.match(/^(#{1,6})\s+(.*)/);
+    if(h){blocks.push({text:strip(h[2]),font:'bold',
+      size:[22,18,15,13,12,11][h[1].length-1],spaceAfter:8});return;}
+    if(/^\s*[-*]\s+/.test(line)){blocks.push({text:'• '+strip(line.replace(/^\s*[-*]\s+/,'')),indent:14,spaceAfter:3});return;}
+    if(/^\s*\d+\.\s+/.test(line)){blocks.push({text:strip(line.trim()),indent:14,spaceAfter:3});return;}
+    if(line.trim().startsWith('> ')){blocks.push({text:strip(line.trim().slice(2)),indent:18,spaceAfter:6});return;}
+    if(line.trim()==='---'){blocks.push({text:'— — —',spaceAfter:8});return;}
+    if(line.trim())blocks.push({text:strip(line.trim()),spaceAfter:6});
+  });
+  return blocks;
+}
+LIVE['markdown-to-pdf']=t=>{
+  panel(t,`<label>Markdown</label><textarea id="txt" placeholder="# Judul&#10;&#10;Tulis **Markdown** di sini…"></textarea>
+  <label>Atau pilih file .md</label><input type="file" id="file" accept=".md,.markdown,.txt">
+  <div class="out" id="out">Layout sederhana A4: judul, paragraf, list, dan kode. Gambar tidak ikut.</div>
+  <div class="btns"><button class="btn primary" id="go">Buat PDF & Download</button></div>`);
+  $('file').addEventListener('change',async()=>{
+    const f=$('file').files[0];if(f)$('txt').value=await f.text();
+  });
+  $('go').onclick=async()=>{
+    const md=$('txt').value.trim();
+    if(!md){$('out').textContent='Tulis Markdown dulu atau pilih file .md.';return;}
+    $('out').textContent='Membuat PDF…';
+    try{
+      downloadBlob(new Blob([await blocksToPdf(markdownBlocks(md))],{type:'application/pdf'}),'dokumen.pdf');
+      $('out').textContent='Selesai — PDF sudah di-download.';
+    }catch(e){$('out').textContent='Error: '+e.message;}
+  };
+};
+
+/* ---- DOCX ---- */
+function docxTool(t,btn,process,extra=''){
+  const tool=docTool(t,{accept:'.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    btn,note:'Hanya .docx modern, bukan .doc lama.',extra});
+  tool.onGo(async files=>{
+    setOut('Memuat library & membaca dokumen…');
+    const mammoth=await loadMammoth();
+    await process(files[0],await files[0].arrayBuffer(),mammoth);
+  });
+}
+LIVE['docx-to-html']=t=>docxTool(t,'Konversi & Download .html',async(file,buf,mammoth)=>{
+  const {value:html,messages}=await mammoth.convertToHtml({arrayBuffer:buf});
+  const full='<!DOCTYPE html>\n<html lang="id">\n<head><meta charset="UTF-8"><title>'
+    +esc(baseName(file))+'</title></head>\n<body>\n'+html+'\n</body>\n</html>';
+  downloadBlob(new Blob([full],{type:'text/html;charset=utf-8'}),baseName(file)+'.html');
+  setOut('Selesai — HTML semantik (judul, list, tabel, gambar) sudah di-download.'
+    +(messages.length?` ${messages.length} catatan konversi dari mammoth.`:''));
+});
+LIVE['docx-to-text']=t=>docxTool(t,'Ekstrak & Download .txt',async(file,buf,mammoth)=>{
+  const {value:text}=await mammoth.extractRawText({arrayBuffer:buf});
+  downloadBlob(new Blob([text],{type:'text/plain;charset=utf-8'}),baseName(file)+'.txt');
+  setOut(`Selesai — ${text.length.toLocaleString('id-ID')} karakter teks diekstrak.`);
+});
+LIVE['docx-to-markdown']=t=>docxTool(t,'Konversi & Download .md',async(file,buf,mammoth)=>{
+  let md;
+  if(mammoth.convertToMarkdown)md=(await mammoth.convertToMarkdown({arrayBuffer:buf})).value;
+  else md=(await mammoth.extractRawText({arrayBuffer:buf})).value;
+  downloadBlob(new Blob([md],{type:'text/markdown;charset=utf-8'}),baseName(file)+'.md');
+  setOut('Selesai — Markdown sudah di-download.');
+});
+LIVE['docx-to-pdf']=t=>docxTool(t,'Konversi & Download PDF',async(file,buf,mammoth)=>{
+  const {value:html}=await mammoth.convertToHtml({arrayBuffer:buf});
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const blocks=[];
+  doc.body.querySelectorAll('h1,h2,h3,h4,p,li,tr').forEach(el=>{
+    const text=el.textContent.replace(/\s+/g,' ').trim();
+    if(!text)return;
+    const tag=el.tagName.toLowerCase();
+    if(tag==='h1')blocks.push({text,font:'bold',size:20,spaceAfter:10});
+    else if(tag==='h2')blocks.push({text,font:'bold',size:16,spaceAfter:8});
+    else if(tag==='h3'||tag==='h4')blocks.push({text,font:'bold',size:13,spaceAfter:6});
+    else if(tag==='li')blocks.push({text:'• '+text,indent:14,spaceAfter:3});
+    else if(tag==='tr')blocks.push({text:[...el.children].map(c=>c.textContent.trim()).join('  |  '),size:10,spaceAfter:3});
+    else blocks.push({text,spaceAfter:6});
+  });
+  if(!blocks.length)throw new Error('Dokumen kosong atau tidak terbaca.');
+  downloadBlob(new Blob([await blocksToPdf(blocks)],{type:'application/pdf'}),baseName(file)+'.pdf');
+  setOut('Selesai — PDF layout sederhana A4 (judul, paragraf, list, tabel sebagai teks). Gambar tidak ikut.');
+});
+
+/* ---- Excel ---- */
+function excelTool(t,btn,process){
+  const tool=docTool(t,{accept:'.xlsx,.xls,.csv,.ods',btn,
+    extra:`<label>Sheet</label><select id="sheet"><option value="">(pilih file dulu)</option></select>`});
+  let wb=null;
+  $('file').addEventListener('change',async()=>{
+    const f=tool.files[0];if(!f)return;
+    try{
+      const XLSX=await loadXLSX();
+      wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:'array'});
+      $('sheet').innerHTML=wb.SheetNames.map(n=>`<option>${esc(n)}</option>`).join('');
+      setOut(`${f.name} · ${wb.SheetNames.length} sheet: ${wb.SheetNames.join(', ')}`);
+    }catch(e){setOut('Error membaca file: '+e.message);}
+  });
+  tool.onGo(async files=>{
+    const XLSX=await loadXLSX();
+    if(!wb)wb=XLSX.read(new Uint8Array(await files[0].arrayBuffer()),{type:'array'});
+    const name=$('sheet').value||wb.SheetNames[0];
+    await process(files[0],XLSX,wb.Sheets[name],name);
+  });
+}
+LIVE['excel-to-csv']=t=>excelTool(t,'Konversi & Download CSV',async(file,XLSX,ws)=>{
+  const csv=XLSX.utils.sheet_to_csv(ws);
+  downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),baseName(file)+'.csv');
+  setOut('Selesai — CSV sudah di-download.\n\n'+csv.split('\n').slice(0,6).join('\n'));
+});
+LIVE['excel-to-json']=t=>excelTool(t,'Konversi & Download JSON',async(file,XLSX,ws)=>{
+  const rows=XLSX.utils.sheet_to_json(ws,{defval:null});
+  const json=JSON.stringify(rows,null,2);
+  downloadBlob(new Blob([json],{type:'application/json'}),baseName(file)+'.json');
+  setOut(`Selesai — ${rows.length} baris jadi JSON.\n\n`+json.slice(0,600));
+});
+LIVE['excel-to-html']=t=>excelTool(t,'Konversi & Download HTML',async(file,XLSX,ws)=>{
+  const full=XLSX.utils.sheet_to_html(ws);
+  const table=(full.match(/<table[\s\S]*<\/table>/i)||[full])[0];
+  const html='<!DOCTYPE html>\n<html lang="id">\n<head><meta charset="UTF-8"><title>'
+    +esc(baseName(file))+'</title><style>table{border-collapse:collapse}td,th{border:1px solid #999;padding:6px 10px}</style></head>\n<body>\n'
+    +table+'\n</body>\n</html>';
+  downloadBlob(new Blob([html],{type:'text/html;charset=utf-8'}),baseName(file)+'.html');
+  setOut('Selesai — tabel HTML sudah di-download.');
+});
+async function downloadXlsx(rows,name){
+  const XLSX=await loadXLSX();
+  const ws=Array.isArray(rows[0])?XLSX.utils.aoa_to_sheet(rows):XLSX.utils.json_to_sheet(rows);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Sheet1');
+  const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  downloadBlob(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name);
+}
+LIVE['csv-to-excel']=t=>{
+  panel(t,`<label>CSV</label><textarea id="txt" placeholder="nama,level&#10;Airi,10&#10;Bima,7"></textarea>
+  <label>Atau pilih file .csv</label><input type="file" id="file" accept=".csv,text/csv">
+  <div class="out" id="out">Baris pertama jadi header.</div>
+  <div class="btns"><button class="btn primary" id="go">Buat Excel & Download</button></div>`);
+  $('file').addEventListener('change',async()=>{
+    const f=$('file').files[0];if(f)$('txt').value=await f.text();
+  });
+  $('go').onclick=async()=>{
+    try{
+      const rows=parseCSV($('txt').value);
+      if(rows.length<1)throw new Error('CSV kosong.');
+      const typed=rows.map((r,i)=>r.map(v=>{
+        if(i===0)return v;
+        const n=Number(v);return v.trim()!==''&&!isNaN(n)?n:v;
+      }));
+      await downloadXlsx(typed,'data.xlsx');
+      $('out').textContent=`Selesai — ${rows.length-1} baris data jadi file Excel.`;
+    }catch(e){$('out').textContent='Error: '+e.message;}
+  };
+};
+LIVE['json-to-excel']=t=>{
+  panel(t,`<label>JSON (array of object / array of array)</label>
+  <textarea id="txt" placeholder='[{"nama":"Airi","level":10},{"nama":"Bima","level":7}]'></textarea>
+  <label>Atau pilih file .json</label><input type="file" id="file" accept=".json,application/json">
+  <div class="out" id="out">Setiap object jadi satu baris, key jadi kolom.</div>
+  <div class="btns"><button class="btn primary" id="go">Buat Excel & Download</button></div>`);
+  $('file').addEventListener('change',async()=>{
+    const f=$('file').files[0];if(f)$('txt').value=await f.text();
+  });
+  $('go').onclick=async()=>{
+    try{
+      let data=JSON.parse($('txt').value);
+      if(!Array.isArray(data))data=[data];
+      if(!data.length)throw new Error('JSON kosong.');
+      await downloadXlsx(data,'data.xlsx');
+      $('out').textContent=`Selesai — ${data.length} baris jadi file Excel.`;
+    }catch(e){$('out').textContent='Error: '+e.message;}
+  };
+};
+
+
+
+/* ============ BATCH 4: NETWORK VIA API PUBLIK + BCRYPT/CERT (CDN) ============ */
+/* Tool network: yang CORS-nya sehat (ipify, dns.google, kurs) dipanggil
+   langsung dari browser. Yang rapuh/diblokir CORS (MAC vendor, RDAP, IP geo)
+   lewat API same-domain /api/* (Cloudflare Pages Functions) supaya bisa
+   di-cache, diberi rate-limit, dan tidak bergantung header CORS pihak ketiga. */
+const netEsc=s=>esc(String(s==null?'':s));
+function netTool(t,{label,placeholder,btn,extra='',note=''}){
+  panel(t,`<label>${label}</label>
+  <input type="text" id="q" placeholder="${placeholder}" autocomplete="off" spellcheck="false">
+  ${extra}
+  <div class="out" id="out">${note||'Hasil muncul di sini.'}</div>
+  <div class="btns"><button class="btn primary" id="go">${btn}</button>
+  <button class="btn" id="cp">Salin hasil</button></div>`);
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+  return {q:()=>$('q').value.trim(),
+    onGo(fn){const run=async()=>{$('go').disabled=true;
+      try{await fn();}catch(e){$('out').textContent='Error: '+e.message;}
+      $('go').disabled=false;};
+      $('go').onclick=run;
+      $('q').addEventListener('keydown',e=>{if(e.key==='Enter')run();});}};
+}
+const kvRows=rows=>rows.filter(r=>r[1]!=null&&r[1]!=='')
+  .map(r=>`<div class="kv"><span>${netEsc(r[0])}</span><b>${netEsc(r[1])}</b></div>`).join('');
+const cleanDomain=s=>s.trim().toLowerCase()
+  .replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/^www\./,'').replace(/\.$/,'');
+function assertDomain(d){
+  if(!/^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/.test(d))
+    throw new Error('Format domain tidak valid, contoh: example.com');
+  return d;
+}
+async function fetchJson(url,opts){
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),15000);
+  try{
+    const r=await fetch(url,{...opts,signal:ctrl.signal});
+    let data=null;try{data=await r.json();}catch(e){}
+    return {status:r.status,ok:r.ok,data};
+  }catch(e){
+    if(e.name==='AbortError')throw new Error('Permintaan timeout (15 detik). Coba lagi.');
+    throw new Error('Gagal menghubungi API publik — cek koneksi, atau API-nya sedang membatasi/menolak permintaan dari browser (CORS/rate limit).');
+  }finally{clearTimeout(timer);}
+}
+
+LIVE['my-ip']=t=>{
+  panel(t,`<div class="out" id="out">Mengambil IP publik kamu…</div>
+  <div class="btns"><button class="btn primary" id="go">Cek lagi</button>
+  <button class="btn" id="cp">Salin IP</button></div>
+  <p class="muted">IP diambil dari api.ipify.org langsung dari browser kamu.
+  Kalau pakai VPN/proxy, yang tampil IP VPN/proxy itu.</p>`);
+  let lastIp='';
+  const run=async()=>{
+    $('out').textContent='Mengambil IP publik kamu…';
+    const [v4,v6]=await Promise.allSettled([
+      fetchJson('https://api.ipify.org?format=json'),
+      fetchJson('https://api64.ipify.org?format=json')]);
+    const ip4=v4.status==='fulfilled'&&v4.value.data?v4.value.data.ip:null;
+    const ip6=v6.status==='fulfilled'&&v6.value.data?v6.value.data.ip:null;
+    if(!ip4&&!ip6){$('out').textContent='Gagal mengambil IP — cek koneksi internet lalu coba lagi.';return;}
+    lastIp=ip4||ip6;
+    $('out').innerHTML=`<div class="muted">IP publik kamu</div><div class="big">${netEsc(lastIp)}</div>`
+      +kvRows([['IPv4',ip4],['IPv6 / dual-stack',ip6&&ip6!==ip4?ip6:null],
+        ['Browser',navigator.userAgent]]);
+  };
+  $('go').onclick=run;
+  $('cp').onclick=e=>copyText(lastIp,e.target);
+  run();
+};
+
+LIVE['ip-lookup']=t=>{
+  const tool=netTool(t,{label:'Alamat IP (kosongkan untuk IP kamu sendiri)',
+    placeholder:'Contoh: 8.8.8.8',btn:'Cari lokasi IP',
+    note:'Lokasi perkiraan dari database ipwho.is — akuratnya sebatas kota/ISP, bukan alamat persis.'});
+  tool.onGo(async()=>{
+    const ip=tool.q();
+    if(ip&&!/^[0-9a-fA-F:.]+$/.test(ip))throw new Error('Format IP tidak valid.');
+    setOut('Mencari…');
+    const {status,data}=await fetchJson('/api/ip'+(ip?'?ip='+encodeURIComponent(ip):''));
+    if(status===429)throw new Error('Kuota gratis ipwho.is untuk situs ini habis hari ini (1.000/hari). Coba lagi besok.');
+    if(!data||data.success===false)
+      throw new Error((data&&data.message)||'IP tidak ditemukan / tidak valid.');
+    const c=data.connection||{},tz=data.timezone||{};
+    $('out').innerHTML=`<div class="big" style="font-size:24px">${netEsc(data.ip)}</div>`+kvRows([
+      ['Negara',(data.country||'')+(data.country_code?' ('+data.country_code+')':'')],
+      ['Wilayah',data.region],['Kota',data.city],['Kode pos',data.postal],
+      ['Koordinat',(data.latitude!=null?data.latitude+', '+data.longitude:null)],
+      ['ISP',c.isp],['Organisasi',c.org],['ASN',c.asn?'AS'+c.asn:null],
+      ['Zona waktu',tz.id],['Kode telepon',data.calling_code?'+'+data.calling_code:null]]);
+    if(data.latitude!=null)$('out').innerHTML+=
+      `<p class="muted"><a href="https://www.openstreetmap.org/?mlat=${data.latitude}&mlon=${data.longitude}#map=11/${data.latitude}/${data.longitude}" target="_blank" rel="noopener">Lihat di peta (OpenStreetMap)</a></p>`;
+  });
+};
+
+const DNS_TYPES={1:'A',2:'NS',5:'CNAME',6:'SOA',15:'MX',16:'TXT',28:'AAAA',33:'SRV',257:'CAA'};
+LIVE['dns-lookup']=t=>{
+  const tool=netTool(t,{label:'Domain',placeholder:'Contoh: example.com',btn:'Cek DNS',
+    extra:`<label>Tipe record</label><select id="type">
+      <option value="ALL">Semua (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV)</option>
+      ${['A','AAAA','CNAME','MX','TXT','NS','SOA','CAA','SRV'].map(x=>`<option>${x}</option>`).join('')}
+      </select>`,
+    note:'Record diambil dari Google Public DNS (dns.google) lewat DNS-over-HTTPS.'});
+  tool.onGo(async()=>{
+    const domain=assertDomain(cleanDomain(tool.q()));
+    const types=$('type').value==='ALL'
+      ?['A','AAAA','CNAME','MX','TXT','NS','SOA','CAA','SRV']:[$('type').value];
+    setOut('Menghubungi dns.google…');
+    const results=await Promise.all(types.map(async type=>{
+      const {data}=await fetchJson('https://dns.google/resolve?name='
+        +encodeURIComponent(domain)+'&type='+type);
+      return {type,data};
+    }));
+    const nx=results.some(r=>r.data&&r.data.Status===3);
+    if(nx){setOut(domain+' tidak ditemukan (NXDOMAIN) — domainnya mungkin belum terdaftar atau salah ketik.');return;}
+    const lines=[];
+    results.forEach(({type,data})=>{
+      const answers=(data&&data.Answer)||[];
+      if(!answers.length){lines.push(type.padEnd(6)+'— tidak ada record');return;}
+      answers.forEach(a=>lines.push(
+        (DNS_TYPES[a.type]||type).padEnd(6)+'TTL '+String(a.TTL).padEnd(7)+a.data));
+    });
+    const ad=results.some(r=>r.data&&r.data.AD);
+    setOut(domain+(ad?' · DNSSEC tervalidasi (AD)':'')+'\n\n'+lines.join('\n'));
+  });
+};
+
+async function rdapLookup(kind,name){
+  return fetchJson('/api/rdap?kind='+kind+'&name='+encodeURIComponent(name));
+}
+const rdapEvent=(data,action)=>{
+  const ev=((data&&data.events)||[]).find(e=>e.eventAction===action);
+  return ev?new Date(ev.eventDate).toLocaleDateString('id-ID',
+    {day:'numeric',month:'long',year:'numeric'}):null;
+};
+const rdapRegistrar=data=>{
+  const ent=((data&&data.entities)||[]).find(e=>(e.roles||[]).includes('registrar'));
+  if(!ent||!ent.vcardArray)return null;
+  const fn=ent.vcardArray[1].find(v=>v[0]==='fn');
+  return fn?fn[3]:null;
+};
+
+LIVE['domain-checker']=t=>{
+  const tool=netTool(t,{label:'Nama domain (boleh tanpa ekstensi)',
+    placeholder:'Contoh: jakowitools atau jakowitools.com',btn:'Cek ketersediaan',
+    note:'Dicek lewat RDAP (pengganti WHOIS). "Kemungkinan tersedia" bukan jaminan — '
+      +'nama bisa saja premium, reserved, atau TLD-nya tidak punya RDAP. Konfirmasi akhir tetap di registrar.'});
+  tool.onGo(async()=>{
+    let name=cleanDomain(tool.q());
+    if(!name)throw new Error('Isi nama domain dulu.');
+    const candidates=name.includes('.')?[assertDomain(name)]
+      :['.com','.id','.co.id','.net','.org','.io','.dev','.app'].map(ext=>name+ext);
+    const rows=[];
+    for(const domain of candidates){
+      setOut('Mengecek '+domain+'…');
+      try{
+        const {status,data}=await rdapLookup('domain',domain);
+        if(status===200)rows.push([domain,'Sudah terdaftar'
+          +(rdapEvent(data,'expiration')?' · kedaluwarsa '+rdapEvent(data,'expiration'):'')]);
+        else if(status===404)rows.push([domain,'Kemungkinan tersedia ✓']);
+        else rows.push([domain,'Tidak pasti (RDAP menjawab '+status+')']);
+      }catch(e){rows.push([domain,'Tidak bisa dicek saat ini (registry/API tidak menjawab)']);}
+      await new Promise(r=>setTimeout(r,350));
+    }
+    $('out').innerHTML=kvRows(rows)
+      +'<p class="muted">Konfirmasi & beli tetap lewat registrar pilihanmu.</p>';
+  });
+};
+
+LIVE['whois-lookup']=t=>{
+  const tool=netTool(t,{label:'Domain atau alamat IP',placeholder:'Contoh: example.com atau 8.8.8.8',
+    btn:'Cek WHOIS (RDAP)',
+    note:'Data registrasi resmi dari registry lewat RDAP (rdap.org). Sebagian ccTLD tidak mengizinkan '
+      +'permintaan lewat server JakowiTools. Sebagian TLD memang tidak menyediakan RDAP.'});
+  tool.onGo(async()=>{
+    const q=tool.q().toLowerCase();
+    if(!q)throw new Error('Isi domain atau IP dulu.');
+    const isIp=/^[0-9a-fA-F:.]+$/.test(q)&&/[0-9]/.test(q)&&!/[g-z]/.test(q);
+    setOut('Menghubungi registry RDAP…');
+    const {status,data}=await rdapLookup(isIp?'ip':'domain',isIp?q:assertDomain(cleanDomain(q)));
+    if(status===404)throw new Error('Tidak ada record RDAP untuk "'+q+'" — kemungkinan belum terdaftar, atau TLD-nya tidak menyediakan RDAP.');
+    if(status!==200||!data)throw new Error('RDAP menjawab status '+status+'. Coba lagi sebentar lagi.');
+    if(isIp){
+      $('out').innerHTML=kvRows([
+        ['IP / blok',q],['Nama blok',data.name],['Handle',data.handle],
+        ['Rentang',(data.startAddress||'')+' – '+(data.endAddress||'')],
+        ['Negara',data.country],['Status',(data.status||[]).join(', ')],
+        ['Terdaftar',rdapEvent(data,'registration')],['Terakhir diubah',rdapEvent(data,'last changed')]]);
+    }else{
+      $('out').innerHTML=kvRows([
+        ['Domain',data.ldhName||q],['Registrar',rdapRegistrar(data)],
+        ['Status',(data.status||[]).join(', ')],
+        ['Terdaftar',rdapEvent(data,'registration')],
+        ['Kedaluwarsa',rdapEvent(data,'expiration')],
+        ['Terakhir diubah',rdapEvent(data,'last changed')],
+        ['Nameserver',((data.nameservers||[]).map(n=>n.ldhName).join(', '))||null],
+        ['DNSSEC',data.secureDNS?(data.secureDNS.delegationSigned?'Aktif':'Tidak aktif'):null]]);
+    }
+    $('out').innerHTML+='<details style="margin-top:10px"><summary class="muted">JSON mentah RDAP</summary>'
+      +'<pre style="white-space:pre-wrap;font-size:12px">'+netEsc(JSON.stringify(data,null,2))+'</pre></details>';
+  });
+};
+
+LIVE['mac-lookup']=t=>{
+  const tool=netTool(t,{label:'MAC address',placeholder:'Contoh: 00:1B:44:11:3A:B7',btn:'Cari vendor',
+    note:'Hanya 3 oktet pertama (prefix vendor/OUI) yang dikirim — MAC lengkapmu tidak dikirim. Dicek lewat server JakowiTools karena API vendor aslinya memblokir browser (CORS).'});
+  tool.onGo(async()=>{
+    const hex=tool.q().replace(/[^0-9a-fA-F]/g,'').toUpperCase();
+    if(hex.length<6)throw new Error('MAC address minimal 3 oktet, contoh 00:1B:44.');
+    const oui=hex.slice(0,6).match(/../g).join(':');
+    setOut('Mencari vendor untuk prefix '+oui+'…');
+    const {status,data}=await fetchJson('/api/mac?oui='+encodeURIComponent(oui));
+    if(status===404){setOut('Prefix '+oui+' tidak ditemukan di database vendor (mungkin MAC acak/privasi dari HP).');return;}
+    if(status===429)throw new Error('Terlalu banyak permintaan, tunggu sebentar lalu coba lagi.');
+    if(status!==200||!data||!data.vendor)throw new Error((data&&data.error)||'Server menjawab status '+status+'.');
+    const text=data.vendor;
+    $('out').innerHTML=`<div class="big" style="font-size:24px">${netEsc(text)}</div>`
+      +kvRows([['Prefix (OUI)',oui],
+        ['MAC yang dicek',hex.match(/../g).join(':')],
+        ['Jenis',(parseInt(hex.slice(0,2),16)&2)?'Locally administered (sering MAC acak/privasi)':'Universally administered (dari pabrik)']]);
+  });
+};
+
+function netTargetUrl(raw){
+  let s=raw.trim();
+  if(!s)throw new Error('Isi alamat website dulu.');
+  if(!/^https?:\/\//i.test(s))s='https://'+s;
+  let u;try{u=new URL(s);}catch(e){throw new Error('Alamat tidak valid, contoh: example.com');}
+  return u;
+}
+async function timedFetch(url,timeoutMs){
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
+  const start=performance.now();
+  try{
+    await fetch(url,{mode:'no-cors',cache:'no-store',signal:ctrl.signal});
+    return Math.round(performance.now()-start);
+  }finally{clearTimeout(timer);}
+}
+
+LIVE['website-status']=t=>{
+  const tool=netTool(t,{label:'Alamat website',placeholder:'Contoh: example.com',btn:'Cek status',
+    note:'Dicek langsung dari browser kamu. Karena batas CORS, kode status persis (200/404/500) '
+      +'tidak bisa dibaca — yang terdeteksi: server menjawab atau tidak.'});
+  tool.onGo(async()=>{
+    const u=netTargetUrl(tool.q());
+    setOut('Menghubungi '+u.hostname+'…');
+    try{
+      const ms=await timedFetch(u.href,10000);
+      $('out').innerHTML=`<div class="big" style="font-size:24px">🟢 ${netEsc(u.hostname)} menjawab</div>`
+        +kvRows([['Waktu respons','±'+ms+' ms'],['URL dicek',u.href],
+          ['Catatan','Server merespons dari jaringan kamu. Halaman bisa saja error 404/500 — itu tidak terbaca dari browser.']]);
+    }catch(e){
+      $('out').innerHTML=`<div class="big" style="font-size:24px">🔴 ${netEsc(u.hostname)} tidak menjawab</div>`
+        +kvRows([['URL dicek',u.href],
+          ['Kemungkinan','Situs down, DNS gagal, sertifikat bermasalah, atau jaringan kamu yang bermasalah. Coba buka langsung di tab baru untuk memastikan.']]);
+    }
+  });
+};
+
+LIVE['ping-test']=t=>{
+  const tool=netTool(t,{label:'Host / alamat website',placeholder:'Contoh: example.com',btn:'Ping 4x',
+    note:'Browser tidak bisa ICMP ping asli. Ini estimasi dari waktu respons HTTP ke host-nya — '
+      +'cukup untuk membandingkan cepat/lambat, bukan angka ping jaringan persis.'});
+  tool.onGo(async()=>{
+    const u=netTargetUrl(tool.q());
+    const times=[];
+    for(let i=1;i<=4;i++){
+      setOut('Ping '+u.hostname+'… ('+i+'/4)');
+      try{times.push(await timedFetch(u.origin+'/favicon.ico?jakowi-ping='+Date.now()+'-'+i,8000));}
+      catch(e){times.push(null);}
+      await new Promise(r=>setTimeout(r,300));
+    }
+    const ok=times.filter(x=>x!=null);
+    if(!ok.length){setOut('🔴 '+u.hostname+' tidak menjawab sama sekali (4/4 gagal).');return;}
+    const avg=Math.round(ok.reduce((a,b)=>a+b,0)/ok.length);
+    setOut('Estimasi respons HTTP ke '+u.hostname+':\n\n'
+      +times.map((x,i)=>'Percobaan '+(i+1)+': '+(x==null?'gagal/timeout':'±'+x+' ms')).join('\n')
+      +'\n\nRata-rata ±'+avg+' ms · tercepat ±'+Math.min(...ok)+' ms · terlambat ±'+Math.max(...ok)
+      +' ms · gagal '+(4-ok.length)+'/4');
+  });
+};
+
+LIVE['bcrypt-generator']=t=>{
+  panel(t,`<label>Password / teks</label>
+  <input type="text" id="q" placeholder="Teks yang mau di-hash" autocomplete="off" spellcheck="false">
+  <label>Rounds (cost)</label><select id="rounds">
+    <option>8</option><option selected>10</option><option>12</option><option>14</option></select>
+  <div class="out" id="out">Hash bcrypt dibuat lokal di browser (library bcryptjs dari CDN) — teksmu tidak dikirim ke mana pun. Maksimal 72 byte.</div>
+  <div class="btns"><button class="btn primary" id="go">Buat hash</button>
+  <button class="btn" id="cp">Salin hash</button></div>
+  <label>Verifikasi: hash bcrypt yang sudah ada</label>
+  <input type="text" id="hashIn" placeholder="$2a$10$…" autocomplete="off" spellcheck="false">
+  <div class="btns"><button class="btn" id="verify">Cek cocok dengan teks di atas</button></div>`);
+  let lastHash='';
+  const loadBcrypt=async()=>(await loadLib('bcrypt','dcodeIO')).bcrypt;
+  $('go').onclick=async()=>{
+    const text=$('q').value;
+    if(!text){$('out').textContent='Isi teks dulu.';return;}
+    if(new TextEncoder().encode(text).length>72){
+      $('out').textContent='Teks lebih dari 72 byte — bcrypt hanya memproses 72 byte pertama. Pendekkan dulu.';return;}
+    $('go').disabled=true;$('out').textContent='Meng-hash (rounds '+$('rounds').value+')…';
+    try{
+      const bcrypt=await loadBcrypt();
+      lastHash=await new Promise((res,rej)=>
+        bcrypt.hash(text,+$('rounds').value,(e,h)=>e?rej(e):res(h)));
+      $('out').textContent=lastHash;
+    }catch(e){$('out').textContent='Error: '+e.message;}
+    $('go').disabled=false;
+  };
+  $('cp').onclick=e=>copyText(lastHash,e.target);
+  $('verify').onclick=async()=>{
+    const text=$('q').value,hash=$('hashIn').value.trim();
+    if(!text||!hash){$('out').textContent='Isi teks dan hash-nya dulu.';return;}
+    $('out').textContent='Memverifikasi…';
+    try{
+      const bcrypt=await loadBcrypt();
+      const ok=await new Promise((res,rej)=>
+        bcrypt.compare(text,hash,(e,r)=>e?rej(e):res(r)));
+      $('out').textContent=ok?'✅ Cocok — teks itu menghasilkan hash tersebut.'
+        :'❌ Tidak cocok.';
+    }catch(e){$('out').textContent='Error: format hash tidak valid ('+e.message+').';}
+  };
+};
+
+LIVE['cert-decoder']=t=>{
+  panel(t,`<label>Sertifikat PEM</label>
+  <textarea id="q" placeholder="-----BEGIN CERTIFICATE-----&#10;…&#10;-----END CERTIFICATE-----" spellcheck="false"></textarea>
+  <div class="out" id="out">Dibedah lokal di browser (library node-forge dari CDN). Jangan tempel private key — cukup sertifikat publiknya.</div>
+  <div class="btns"><button class="btn primary" id="go">Bedah sertifikat</button>
+  <button class="btn" id="cp">Salin hasil</button></div>`);
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+  $('go').onclick=async()=>{
+    const pem=$('q').value.trim();
+    if(!pem.includes('BEGIN CERTIFICATE')){
+      $('out').textContent='Tempel sertifikat PEM dulu (diawali -----BEGIN CERTIFICATE-----).';return;}
+    $('go').disabled=true;$('out').textContent='Memuat library & membedah…';
+    try{
+      const forge=await loadLib('forge','forge');
+      const cert=forge.pki.certificateFromPem(pem);
+      const attrs=list=>list.map(a=>(a.shortName||a.name||a.type)+'='+a.value).join(', ');
+      const san=cert.getExtension('subjectAltName');
+      const names=san&&san.altNames?san.altNames.map(n=>n.value).join(', '):null;
+      const der=forge.asn1.toDer(forge.pki.certificateToAsn1(cert)).getBytes();
+      const md=forge.md.sha256.create();md.update(der);
+      const fp=md.digest().toHex().toUpperCase().match(/../g).join(':');
+      const now=new Date(),nb=cert.validity.notBefore,na=cert.validity.notAfter;
+      const daysLeft=Math.ceil((na-now)/86400000);
+      const keyBits=cert.publicKey&&cert.publicKey.n?cert.publicKey.n.bitLength()+' bit RSA':null;
+      $('out').innerHTML=kvRows([
+        ['Subject',attrs(cert.subject.attributes)],
+        ['Issuer',attrs(cert.issuer.attributes)],
+        ['Nama alternatif (SAN)',names],
+        ['Berlaku dari',nb.toLocaleString('id-ID')],
+        ['Berlaku sampai',na.toLocaleString('id-ID')],
+        ['Status',now<nb?'Belum berlaku':now>na?'Sudah kedaluwarsa':'Aktif · sisa ±'+daysLeft+' hari'],
+        ['Serial',cert.serialNumber],
+        ['Kunci publik',keyBits],
+        ['Fingerprint SHA-256',fp]]);
+    }catch(e){$('out').textContent='Error: sertifikat tidak terbaca ('+e.message+').';}
+    $('go').disabled=false;
+  };
+};
+
+
+/* ============ BATCH 5: VIDEO & AUDIO (lokal di browser, tanpa server) ============ */
+/* Audio: Web Audio decode + encoder WAV sendiri / MP3 via lamejs (CDN, dimuat
+   hanya saat MP3 dipilih). Video: re-encode realtime via canvas.captureStream
+   + MediaRecorder (WebM di Chrome/Firefox/Edge, MP4 di Safari). GIF: encoder
+   GIF89a sendiri (palet 3-3-2 + LZW), frame diambil dengan seek video. */
+const fmtDur=s=>!isFinite(s)?'?':(s>=60?Math.floor(s/60)+'m ':'')+Math.round(s%60)+'d';
+function videoMeta(file){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),v=document.createElement('video');
+  v.preload='metadata';v.muted=true;v.playsInline=true;
+  v.onloadedmetadata=()=>res({url,video:v,duration:v.duration,
+    w:v.videoWidth,h:v.videoHeight});
+  v.onerror=()=>{URL.revokeObjectURL(url);
+    rej(new Error('Video tidak bisa dibaca browser ini — format/codec-nya mungkin tidak didukung (coba MP4/WebM/MOV).'));};
+  v.src=url;});}
+function showVideoMeta(file){
+  videoMeta(file).then(m=>{
+    if($('out'))$('out').textContent=`${file.name} · ${fmtBytes(file.size)} · `+
+      `${m.w}×${m.h} px · durasi ${fmtDur(m.duration)}`;
+    URL.revokeObjectURL(m.url);
+  }).catch(e=>{if($('out'))$('out').textContent='Error: '+e.message;});
+}
+async function decodeAudio(file){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)throw new Error('Browser ini tidak mendukung Web Audio.');
+  const ctx=new AC();
+  try{
+    const buf=await file.arrayBuffer();
+    return await ctx.decodeAudioData(buf);
+  }catch(e){
+    throw new Error('Audio di file ini tidak bisa di-decode browser — container/codec-nya '+
+      'mungkin tidak didukung (mis. MKV/AVI). Coba MP4, WebM, MOV, MP3, WAV, OGG, atau M4A.');
+  }finally{ctx.close().catch(()=>{});}
+}
+async function resampleAudio(buffer,rate,channels){
+  const ch=channels||buffer.numberOfChannels;
+  const r=rate||buffer.sampleRate;
+  if(r===buffer.sampleRate&&ch===buffer.numberOfChannels)return buffer;
+  const len=Math.max(1,Math.ceil(buffer.duration*r));
+  const off=new OfflineAudioContext(ch,len,r);
+  const src=off.createBufferSource();src.buffer=buffer;
+  src.connect(off.destination);src.start();
+  return off.startRendering();
+}
+function wavBlob(buffer){
+  const ch=Math.min(2,buffer.numberOfChannels),rate=buffer.sampleRate,
+        len=buffer.length,bytes=44+len*ch*2;
+  const ab=new ArrayBuffer(bytes),dv=new DataView(ab);
+  const wstr=(off,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(off+i,s.charCodeAt(i));};
+  wstr(0,'RIFF');dv.setUint32(4,bytes-8,true);wstr(8,'WAVEfmt ');
+  dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);
+  dv.setUint32(24,rate,true);dv.setUint32(28,rate*ch*2,true);
+  dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);
+  wstr(36,'data');dv.setUint32(40,len*ch*2,true);
+  const chans=[];for(let c=0;c<ch;c++)chans.push(buffer.getChannelData(c));
+  let off=44;
+  for(let i=0;i<len;i++)for(let c=0;c<ch;c++){
+    const s=Math.max(-1,Math.min(1,chans[c][i]));
+    dv.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2;
+  }
+  return new Blob([ab],{type:'audio/wav'});
+}
+async function mp3Blob(buffer,kbps){
+  const lamejs=await loadLib('lame','lamejs');
+  const ch=Math.min(2,buffer.numberOfChannels);
+  const enc=new lamejs.Mp3Encoder(ch,buffer.sampleRate,kbps);
+  const toI16=data=>{const o=new Int16Array(data.length);
+    for(let i=0;i<data.length;i++){const s=Math.max(-1,Math.min(1,data[i]));
+      o[i]=s<0?s*0x8000:s*0x7FFF;}return o;};
+  const left=toI16(buffer.getChannelData(0));
+  const right=ch>1?toI16(buffer.getChannelData(1)):null;
+  const parts=[];
+  for(let i=0;i<left.length;i+=1152){
+    const l=left.subarray(i,i+1152);
+    const out=right?enc.encodeBuffer(l,right.subarray(i,i+1152))
+                   :enc.encodeBuffer(l);
+    if(out.length)parts.push(new Uint8Array(out));
+  }
+  const end=enc.flush();
+  if(end.length)parts.push(new Uint8Array(end));
+  return new Blob(parts,{type:'audio/mpeg'});
+}
+const audioFormatSelect=`
+  <div class="row2">
+    <div><label>Format output</label><select id="afmt">
+      <option value="mp3">MP3 (lebih kecil)</option>
+      <option value="wav">WAV (lossless, besar)</option></select></div>
+    <div><label>Bitrate MP3</label><select id="akbps">
+      <option value="96">96 kbps</option>
+      <option value="128" selected>128 kbps</option>
+      <option value="192">192 kbps</option>
+      <option value="320">320 kbps</option></select></div>
+  </div>`;
+async function exportAudio(file,suffix){
+  setOut('Men-decode audio… (lokal, file tidak di-upload)');
+  let buffer=await decodeAudio(file);
+  const rateEl=$('arate'),chEl=$('achan');
+  if(rateEl||chEl){
+    buffer=await resampleAudio(buffer,
+      rateEl&&+rateEl.value?+rateEl.value:0,
+      chEl&&+chEl.value?+chEl.value:0);
+  }
+  const fmt=$('afmt').value;
+  setOut(fmt==='mp3'?'Meng-encode MP3…':'Menulis WAV…');
+  const blob=fmt==='mp3'?await mp3Blob(buffer,+$('akbps').value):wavBlob(buffer);
+  downloadBlob(blob,baseName(file)+suffix+'.'+fmt);
+  setOut(`Selesai — ${fmt.toUpperCase()} ${fmtDur(buffer.duration)}, `+
+    `${buffer.sampleRate} Hz, ${Math.min(2,buffer.numberOfChannels)} channel, `+
+    `${fmtBytes(blob.size)} sudah di-download.`);
+}
+
+LIVE['audio-converter']=t=>{
+  const tool=docTool(t,{accept:'audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac',
+    extra:audioFormatSelect+`
+    <div class="row2">
+      <div><label>Sample rate</label><select id="arate">
+        <option value="0">Ikuti aslinya</option>
+        <option value="48000">48000 Hz</option>
+        <option value="44100">44100 Hz</option>
+        <option value="22050">22050 Hz</option>
+        <option value="16000">16000 Hz (suara/voice)</option></select></div>
+      <div><label>Channel</label><select id="achan">
+        <option value="0">Ikuti aslinya</option>
+        <option value="2">Stereo</option>
+        <option value="1">Mono (lebih kecil)</option></select></div>
+    </div>`,
+    note:'MP3/WAV/OGG/M4A/FLAC yang bisa di-decode browser kamu. MP3 di-encode lokal (library lamejs dari CDN).'});
+  tool.onGo(async files=>exportAudio(files[0],''));
+};
+
+LIVE['audio-extractor']=t=>{
+  const tool=docTool(t,{accept:'video/*,.mp4,.webm,.mov,.m4v',
+    extra:audioFormatSelect,btn:'Ambil Audio & Download',
+    note:'Ambil track audio dari video jadi MP3/WAV, lokal di browser.'});
+  $('file').addEventListener('change',e=>{
+    if(e.target.files[0])showVideoMeta(e.target.files[0]);});
+  tool.onGo(async files=>exportAudio(files[0],'-audio'));
+};
+
+/* --- Re-encode video realtime: canvas + MediaRecorder --- */
+async function reencodeVideo(file,{maxW,videoBps,audioBps,onProgress}){
+  if(!window.MediaRecorder)throw new Error('Browser ini tidak mendukung MediaRecorder.');
+  const meta=await videoMeta(file),v=meta.video;
+  const scale=maxW&&meta.w>maxW?maxW/meta.w:1;
+  const w=Math.max(2,Math.round(meta.w*scale/2)*2);
+  const h=Math.max(2,Math.round(meta.h*scale/2)*2);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const cx=cv.getContext('2d');
+  const stream=cv.captureStream(30);
+  let actx=null;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    actx=new AC();
+    const src=actx.createMediaElementSource(v);
+    const dest=actx.createMediaStreamDestination();
+    src.connect(dest);
+    dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+  }catch(e){/* tanpa audio pun video tetap jalan */}
+  const mimes=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus',
+               'video/webm','video/mp4'];
+  const mime=mimes.find(m=>MediaRecorder.isTypeSupported(m));
+  if(!mime){URL.revokeObjectURL(meta.url);
+    throw new Error('Browser ini tidak punya encoder video yang bisa dipakai.');}
+  const rec=new MediaRecorder(stream,{mimeType:mime,
+    videoBitsPerSecond:videoBps,audioBitsPerSecond:audioBps});
+  const chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  const stopped=new Promise(r=>rec.onstop=r);
+  v.muted=false;v.volume=1;
+  rec.start(250);
+  let raf=0;
+  const draw=()=>{
+    cx.drawImage(v,0,0,w,h);
+    if(onProgress&&isFinite(meta.duration)&&meta.duration>0)
+      onProgress(Math.min(1,v.currentTime/meta.duration));
+    if(!v.ended)raf=requestAnimationFrame(draw);
+  };
+  try{
+    await v.play();
+  }catch(e){
+    try{rec.stop();}catch(_){}
+    URL.revokeObjectURL(meta.url);
+    if(actx)actx.close().catch(()=>{});
+    throw new Error('Browser memblokir pemutaran video untuk proses ini — klik tombolnya sekali lagi.');
+  }
+  draw();
+  await new Promise(res=>{
+    v.onended=res;
+    if(isFinite(meta.duration))
+      setTimeout(res,(meta.duration+10)*1000); // jaga-jaga kalau ended tidak terpicu
+  });
+  cancelAnimationFrame(raf);
+  cx.drawImage(v,0,0,w,h);
+  if(rec.state!=='inactive')rec.stop();
+  await stopped;
+  URL.revokeObjectURL(meta.url);
+  if(actx)actx.close().catch(()=>{});
+  const ext=mime.includes('mp4')?'mp4':'webm';
+  return {blob:new Blob(chunks,{type:mime.split(';')[0]}),ext,w,h};
+}
+function videoTool(t,extra,btn,note){
+  const tool=docTool(t,{accept:'video/*,.mp4,.webm,.mov,.m4v',extra,btn,note});
+  $('file').addEventListener('change',e=>{
+    if(e.target.files[0])showVideoMeta(e.target.files[0]);});
+  return tool;
+}
+const realtimeNote='Prosesnya realtime (durasi video = lama proses) dan jalan lokal — '+
+  'tab ini jangan ditutup selama proses. Output WebM (MP4 di Safari).';
+
+LIVE['video-converter']=t=>{
+  const tool=videoTool(t,`
+    <div class="row2">
+      <div><label>Resolusi maks.</label><select id="vmax">
+        <option value="0">Aslinya</option>
+        <option value="1920">1080p (lebar 1920)</option>
+        <option value="1280">720p (lebar 1280)</option>
+        <option value="854">480p (lebar 854)</option></select></div>
+      <div><label>Kualitas (bitrate video)</label><select id="vbps">
+        <option value="8000000">Tinggi · 8 Mbps</option>
+        <option value="4000000" selected>Standar · 4 Mbps</option>
+        <option value="1500000">Ringan · 1,5 Mbps</option></select></div>
+    </div>`,'Konversi & Download',realtimeNote);
+  tool.onGo(async files=>{
+    const f=files[0];
+    setOut('Mengonversi… 0%');
+    const {blob,ext,w,h}=await reencodeVideo(f,{
+      maxW:+$('vmax').value,videoBps:+$('vbps').value,audioBps:128000,
+      onProgress:p=>setOut('Mengonversi… '+Math.round(p*100)+'%')});
+    downloadBlob(blob,baseName(f)+'.'+ext);
+    setOut(`Selesai — ${ext.toUpperCase()} ${w}×${h} px, ${fmtBytes(blob.size)} `+
+      `(asli ${fmtBytes(f.size)}) sudah di-download.`);
+  });
+};
+
+LIVE['video-compressor']=t=>{
+  const tool=videoTool(t,`
+    <label>Preset kompres</label><select id="preset">
+      <option value="854,800000,64000">Ringan — 480p · ±0,9 Mbps (buat kirim chat)</option>
+      <option value="1280,1500000,96000" selected>Seimbang — 720p · ±1,6 Mbps</option>
+      <option value="1920,3000000,128000">Kualitas — 1080p · ±3,1 Mbps</option>
+    </select>`,'Kompres & Download',realtimeNote);
+  tool.onGo(async files=>{
+    const f=files[0];
+    const [maxW,vbps,abps]=$('preset').value.split(',').map(Number);
+    setOut('Mengompres… 0%');
+    const {blob,ext,w,h}=await reencodeVideo(f,{
+      maxW,videoBps:vbps,audioBps:abps,
+      onProgress:p=>setOut('Mengompres… '+Math.round(p*100)+'%')});
+    downloadBlob(blob,baseName(f)+'-compressed.'+ext);
+    const pct=f.size?Math.round(blob.size/f.size*100):0;
+    setOut(`Selesai — ${ext.toUpperCase()} ${w}×${h} px, ${fmtBytes(blob.size)} `+
+      `dari asli ${fmtBytes(f.size)} (${pct}%).`+
+      (blob.size>=f.size?' Hasilnya tidak lebih kecil — video aslinya sudah efisien, coba preset lebih ringan.':''));
+  });
+};
+
+/* --- Video to GIF: seek per frame + encoder GIF89a (palet 3-3-2 + LZW) --- */
+function gifEncode(frames,w,h,delayCs){
+  const out=[];
+  const pushStr=s=>{for(let i=0;i<s.length;i++)out.push(s.charCodeAt(i));};
+  const push16=n=>{out.push(n&255,(n>>8)&255);};
+  pushStr('GIF89a');push16(w);push16(h);out.push(0xF7,0,0);
+  for(let i=0;i<256;i++){
+    const r=(i>>5)&7,g=(i>>2)&7,b=i&3;
+    out.push(Math.round(r*255/7),Math.round(g*255/7),Math.round(b*255/3));
+  }
+  out.push(0x21,0xFF,11);pushStr('NETSCAPE2.0');out.push(3,1,0,0,0);
+  for(const px of frames){
+    out.push(0x21,0xF9,4,0,delayCs&255,(delayCs>>8)&255,0,0);
+    out.push(0x2C);push16(0);push16(0);push16(w);push16(h);out.push(0);
+    out.push(8);
+    const bytes=[];let bitBuf=0,bitCnt=0;
+    const emit=(code,size)=>{bitBuf|=code<<bitCnt;bitCnt+=size;
+      while(bitCnt>=8){bytes.push(bitBuf&255);bitBuf>>=8;bitCnt-=8;}};
+    let dict=new Map(),nextCode=258,codeSize=9;
+    emit(256,codeSize);
+    let prefix=px[0];
+    for(let i=1;i<px.length;i++){
+      const k=px[i],key=(prefix<<8)|k;
+      const found=dict.get(key);
+      if(found!==undefined){prefix=found;continue;}
+      emit(prefix,codeSize);
+      if(nextCode<4096){
+        dict.set(key,nextCode++);
+        if(nextCode-1>=(1<<codeSize)&&codeSize<12)codeSize++;
+      }else{
+        emit(256,codeSize);dict=new Map();nextCode=258;codeSize=9;
+      }
+      prefix=k;
+    }
+    emit(prefix,codeSize);emit(257,codeSize);
+    if(bitCnt>0)bytes.push(bitBuf&255);
+    for(let i=0;i<bytes.length;i+=255){
+      const chunk=bytes.slice(i,i+255);out.push(chunk.length,...chunk);
+    }
+    out.push(0);
+  }
+  out.push(0x3B);
+  return new Blob([new Uint8Array(out)],{type:'image/gif'});
+}
+LIVE['video-to-gif']=t=>{
+  const tool=videoTool(t,`
+    <div class="row2">
+      <div><label>Mulai di detik</label><input type="number" id="gstart" value="0" min="0" step="0.5"></div>
+      <div><label>Durasi GIF (detik, maks 10)</label><input type="number" id="gdur" value="3" min="0.5" max="10" step="0.5"></div>
+    </div>
+    <div class="row2">
+      <div><label>FPS</label><select id="gfps">
+        <option value="5">5 fps (kecil)</option>
+        <option value="10" selected>10 fps</option>
+        <option value="12">12 fps (halus)</option></select></div>
+      <div><label>Lebar GIF</label><select id="gwidth">
+        <option value="320">320 px</option>
+        <option value="480" selected>480 px</option>
+        <option value="640">640 px</option></select></div>
+    </div>`,'Buat GIF & Download',
+    'GIF dibuat lokal dari potongan video. Makin panjang/lebar, makin besar file-nya.');
+  tool.onGo(async files=>{
+    const f=files[0];
+    const meta=await videoMeta(f),v=meta.video;
+    if(!isFinite(meta.duration)){
+      URL.revokeObjectURL(meta.url);
+      throw new Error('Durasi video ini tidak terbaca browser, jadi tidak bisa dipotong jadi GIF.');}
+    const start=Math.max(0,+$('gstart').value||0);
+    if(start>=meta.duration){URL.revokeObjectURL(meta.url);
+      throw new Error('Detik mulai melebihi durasi video ('+fmtDur(meta.duration)+').');}
+    const dur=Math.min(10,Math.max(0.5,+$('gdur').value||3),meta.duration-start);
+    const fps=+$('gfps').value;
+    const total=Math.max(1,Math.min(120,Math.round(dur*fps)));
+    const w=Math.min(+$('gwidth').value,meta.w);
+    const h=Math.max(2,Math.round(meta.h*w/meta.w));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    const cx=cv.getContext('2d',{willReadFrequently:true});
+    const frames=[];
+    const seekTo=time=>new Promise((res,rej)=>{
+      const to=setTimeout(()=>rej(new Error('Seek video timeout — coba potongan lain.')),10000);
+      v.onseeked=()=>{clearTimeout(to);res();};
+      v.currentTime=time;
+    });
+    try{
+      for(let i=0;i<total;i++){
+        await seekTo(Math.min(meta.duration-0.01,start+i/fps));
+        cx.drawImage(v,0,0,w,h);
+        const data=cx.getImageData(0,0,w,h).data;
+        const px=new Uint8Array(w*h);
+        for(let p=0,j=0;p<px.length;p++,j+=4)
+          px[p]=((data[j]>>5)<<5)|((data[j+1]>>5)<<2)|(data[j+2]>>6);
+        frames.push(px);
+        setOut('Mengambil frame '+(i+1)+' dari '+total+'…');
+      }
+    }finally{URL.revokeObjectURL(meta.url);}
+    setOut('Meng-encode GIF…');
+    await new Promise(r=>setTimeout(r,30)); // beri kesempatan status tampil
+    const blob=gifEncode(frames,w,h,Math.round(100/fps));
+    downloadBlob(blob,baseName(f)+'.gif');
+    setOut(`Selesai — GIF ${w}×${h} px, ${total} frame @ ${fps} fps, `+
+      `${fmtBytes(blob.size)} sudah di-download.`);
+  });
+};
+
+
+/* ============ BATCH 6: TOOL SERVER VIA /api/* + BYOK ============ */
+async function apiJson(path,opts){
+  const {status,data}=await fetchJson(path,opts);
+  if(status===429)throw new Error('Terlalu banyak permintaan dari alamatmu, tunggu sebentar lalu coba lagi.');
+  if(status<200||status>=300||!data||data.error)
+    throw new Error((data&&data.error)||'Server JakowiTools menjawab status '+status+'.');
+  return data;
+}
+LIVE['http-headers']=t=>{
+  const tool=netTool(t,{label:'Alamat website',placeholder:'Contoh: example.com',btn:'Lihat header',
+    note:'Header diambil dari server JakowiTools (browser tidak bisa membaca header situs lain karena CORS). Hanya alamat publik yang boleh dicek.'});
+  tool.onGo(async()=>{
+    setOut('Mengambil header…');
+    const d=await apiJson('/api/headers?url='+encodeURIComponent(tool.q()));
+    $('out').innerHTML=kvRows([['URL final',d.url],['Status',d.status+' '+(d.statusText||'')]])
+      +'<pre style="white-space:pre-wrap;font-size:12px">'+netEsc(
+        Object.entries(d.headers||{}).map(([k,v])=>k+': '+v).join('\n'))+'</pre>';
+  });
+};
+LIVE['redirect-checker']=t=>{
+  const tool=netTool(t,{label:'Alamat website',placeholder:'Contoh: http://example.com',btn:'Lacak redirect',
+    note:'Rantai redirect diikuti dari server JakowiTools, maksimal 10 lompatan. Hanya alamat publik.'});
+  tool.onGo(async()=>{
+    setOut('Melacak redirect…');
+    const d=await apiJson('/api/redirect?url='+encodeURIComponent(tool.q()));
+    $('out').innerHTML=(d.chain||[]).map((h,i)=>
+      `<div class="kv"><span>${i+1}. ${netEsc(h.url)}</span><b>${h.status}${h.location?' → '+netEsc(h.location):''}</b></div>`).join('')
+      +`<p class="muted">${d.chain&&d.chain.length>1?(d.chain.length-1)+' kali redirect, berakhir di status '+d.chain[d.chain.length-1].status+'.':'Tidak ada redirect.'}</p>`;
+  });
+};
+LIVE['ssl-checker']=t=>{
+  const tool=netTool(t,{label:'Domain',placeholder:'Contoh: example.com',btn:'Cek SSL',
+    note:'Data sertifikat dari log Certificate Transparency (crt.sh) + cek HTTPS langsung. Ini bukan pemindaian TLS penuh seperti SSL Labs.'});
+  tool.onGo(async()=>{
+    const domain=assertDomain(cleanDomain(tool.q()));
+    setOut('Mengecek sertifikat '+domain+'…');
+    const d=await apiJson('/api/ssl?domain='+encodeURIComponent(domain));
+    $('out').innerHTML=kvRows([
+      ['Domain',d.domain],['HTTPS menjawab',d.httpsOk?'Ya (status '+d.httpsStatus+')':'Tidak terjangkau saat dicek'],
+      ['Penerbit (issuer)',d.issuer],['Berlaku mulai',d.notBefore],['Kedaluwarsa',d.notAfter],
+      ['Sisa masa berlaku',d.daysLeft!=null?d.daysLeft+' hari':null],
+      ['Nama di sertifikat',(d.names||[]).join(', ')||null],
+      ['Sumber data',d.source]]);
+  });
+};
+LIVE['port-checker']=t=>{
+  const tool=netTool(t,{label:'Host / domain',placeholder:'Contoh: example.com',btn:'Cek port',
+    extra:`<label>Port (pisahkan koma, maks 8, hanya port umum)</label>
+      <input type="text" id="ports" value="80,443" autocomplete="off">`,
+    note:'Dicek dari server JakowiTools (TCP saja; UDP tidak bisa). Port yang diizinkan: 21, 22, 25 tidak bisa, 53, 80, 110, 143, 443, 465, 587, 993, 995, 3306, 3389, 5432, 8080, 8443. Alamat privat/localhost ditolak.'});
+  tool.onGo(async()=>{
+    setOut('Mengecek port…');
+    const d=await apiJson('/api/port?host='+encodeURIComponent(tool.q())
+      +'&ports='+encodeURIComponent($('ports').value));
+    $('out').innerHTML=(d.results||[]).map(r=>
+      `<div class="kv"><span>Port ${r.port}</span><b>${r.open?'Terbuka ✓':'Tertutup / tidak menjawab'}${r.ms!=null?' · '+r.ms+' ms':''}</b></div>`).join('')
+      +'<p class="muted">Hasil dari sudut pandang server JakowiTools, bukan dari jaringanmu. Port 25 diblokir platform, jadi tidak ditawarkan.</p>';
+  });
+};
+LIVE['webhook-catcher']=t=>{
+  panel(t,`
+  <p class="muted">Buat URL penangkap unik, arahkan webhook layananmu ke sana, lalu lihat request yang masuk di sini.
+  Request disimpan maksimal 24 jam (50 terakhir). Jangan kirim data rahasia sungguhan — siapa pun yang tahu URL-nya bisa melihat isinya.</p>
+  <div class="btns"><button class="btn primary" id="create" type="button">Buat URL penangkap</button>
+  <button class="btn" id="refresh" type="button" disabled>Muat ulang request masuk</button></div>
+  <label>URL penangkap kamu</label><input type="text" id="hookUrl" readonly placeholder="Belum dibuat">
+  <div class="out" id="out">Belum ada URL. Klik "Buat URL penangkap" dulu.</div>`);
+  let id=localStorage.getItem('jakowi-webhook-id')||'';
+  const show=async()=>{
+    if(!id)return;
+    $('hookUrl').value=location.origin+'/api/webhook/'+id;
+    $('refresh').disabled=false;
+    const d=await apiJson('/api/webhook/'+id+'/requests');
+    const reqs=d.requests||[];
+    $('out').innerHTML=reqs.length?reqs.map(r=>
+      `<details style="margin:8px 0"><summary>${netEsc(r.method)} · ${netEsc(r.at)} · ${netEsc(r.path||'')}</summary>
+       <pre style="white-space:pre-wrap;font-size:12px">${netEsc(
+         Object.entries(r.headers||{}).map(([k,v])=>k+': '+v).join('\n')
+         +'\n\n'+(r.body||'(tanpa body)'))}</pre></details>`).join('')
+      :'Belum ada request masuk. Kirim webhook ke URL di atas, lalu muat ulang.';
+  };
+  $('create').onclick=async()=>{
+    try{
+      setOut('Membuat URL…');
+      const d=await apiJson('/api/webhook/create',{method:'POST'});
+      id=d.id;localStorage.setItem('jakowi-webhook-id',id);
+      await show();
+    }catch(e){setOut('Error: '+e.message);}
+  };
+  $('refresh').onclick=()=>show().catch(e=>setOut('Error: '+e.message));
+  if(id)show().catch(()=>{});
+};
+LIVE['screenshot-to-code']=t=>{
+  panel(t,`
+  <p class="muted">Mode <b>API key sendiri (BYOK)</b>: gambar dikirim langsung dari browsermu ke Google Gemini
+  memakai API key milikmu. Key hanya tersimpan di browser ini (localStorage), tidak pernah dikirim ke server JakowiTools.
+  Buat key gratis di Google AI Studio, dan batasi key itu hanya untuk Gemini API.</p>
+  <label>API key Gemini kamu</label><input type="password" id="apiKey" autocomplete="off" placeholder="Tempel API key di sini">
+  <label>Model</label><select id="model">
+    <option value="gemini-2.5-flash" selected>gemini-2.5-flash (cepat, ada kuota gratis)</option>
+    <option value="gemini-2.5-pro">gemini-2.5-pro (lebih teliti, kuota lebih kecil)</option>
+  </select>
+  <label>Instruksi tambahan (opsional)</label>
+  <input type="text" id="extra" placeholder="Contoh: pakai Tailwind, bahasa Indonesia">
+  <label>Gambar screenshot (PNG/JPG/WebP, maks 4 MB)</label>
+  <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+  <div class="btns"><button class="btn primary" id="go" type="button">Buat kode</button>
+  <button class="btn" id="cp" type="button">Salin kode</button>
+  <button class="btn" id="forget" type="button">Lupakan API key</button></div>
+  <div class="out" id="out">Pilih gambar dan isi API key dulu. Hasil AI adalah titik awal, bukan kode final — periksa lagi sebelum dipakai.</div>`);
+  $('apiKey').value=localStorage.getItem('jakowi-gemini-key')||'';
+  $('forget').onclick=()=>{localStorage.removeItem('jakowi-gemini-key');$('apiKey').value='';
+    setOut('API key dihapus dari browser ini.');};
+  $('cp').onclick=e=>copyText($('out').textContent,e.target);
+  $('go').onclick=async()=>{
+    const key=$('apiKey').value.trim(),f=$('file').files[0];
+    if(!key){setOut('Isi API key Gemini kamu dulu.');return;}
+    if(!f){setOut('Pilih gambar screenshot dulu.');return;}
+    if(f.size>4*1024*1024){setOut('Gambar terlalu besar (maks 4 MB). Perkecil dulu ya.');return;}
+    localStorage.setItem('jakowi-gemini-key',key);
+    $('go').disabled=true;setOut('Mengirim gambar ke Gemini…');
+    try{
+      const b64=await new Promise((res,rej)=>{const r=new FileReader();
+        r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f);});
+      const prompt='Ubah screenshot UI ini menjadi satu file HTML lengkap dengan CSS di dalam <style> '
+        +'yang meniru tampilan, teks, warna, dan tata letaknya sedekat mungkin. '
+        +'Jawab hanya dengan kode HTML, tanpa penjelasan. '+$('extra').value.trim();
+      const resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'
+        +encodeURIComponent($('model').value)+':generateContent',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':key},
+        body:JSON.stringify({contents:[{parts:[{text:prompt},
+          {inlineData:{mimeType:f.type,data:b64}}]}]})});
+      const data=await resp.json().catch(()=>null);
+      if(!resp.ok)throw new Error((data&&data.error&&data.error.message)
+        ||('Gemini menjawab status '+resp.status+'. Periksa API key dan kuotamu.'));
+      const text=(((data.candidates||[])[0]||{}).content||{}).parts
+        ?.map(p=>p.text||'').join('').trim();
+      if(!text)throw new Error('Gemini tidak mengembalikan kode. Coba gambar lain.');
+      $('out').textContent=text.replace(/^```(?:html)?\n?/,'').replace(/\n?```$/,'');
+    }catch(e){setOut('Error: '+e.message);}
+    $('go').disabled=false;
+  };
+};
+
+
+/* ============ ROUTER ============ */
+function setMeta(name,content){
+  const el=document.querySelector('meta[name="'+name+'"],meta[property="'+name+'"]');
+  if(el)el.setAttribute('content',content);
+}
+function currentSlug(){
+  const fromBody=document.body&&document.body.dataset?document.body.dataset.tool:'';
+  if(fromBody)return fromBody;
+  const seg=location.pathname.split('/').filter(Boolean).pop()||'';
+  return TOOLS.some(t=>t.slug===seg)?seg:'';
+}
+function route(){
+  const slug=currentSlug();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.slug===slug));
+  $('sidebar').classList.remove('open');
+  if(!slug){home($('search')?$('search').value:'');document.title='JakowiTools — Tools Online Gratis dalam Satu Web';
+    setMeta('description','Kumpulan tools online gratis: PayPal converter, JSON formatter, password generator, word counter, dan banyak lagi. Semua jalan di browser.');
+    setMeta('og:title',document.title);return;}
+  const t=TOOLS.find(x=>x.slug===slug);
+  if(!t){home();return;}
+  if(LIVE[slug])LIVE[slug](t);else soon(t);
+}
+$('search').addEventListener('input',e=>{renderNav(e.target.value);if(!currentSlug())home(e.target.value);});
+$('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+// Rute hash lama (#/slug) dialihkan ke URL bersih /slug/ supaya link lama tidak putus.
+function redirectHashRoute(){
+  if(!location.hash.startsWith('#/'))return false;
+  const old=location.hash.slice(2).split('?')[0];
+  location.replace(old&&TOOLS.some(t=>t.slug===old)?'/'+old+'/':'/');
+  return true;
+}
+window.addEventListener('hashchange',redirectHashRoute);
+if(!redirectHashRoute()){
+  $('tagline').textContent=TOOLS.length+' tools gratis dalam satu web';
+  renderNav();route();
+}
