@@ -305,3 +305,46 @@ table{font-family:var(--cy-mono)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:#1e3a4c;border-radius:6px}
 ::-webkit-scrollbar-track{background:#070b16}
+
+/* KEYLINE ICONS START (stroke, sharp) */
+.klIco{display:inline-flex;flex:0 0 auto;width:18px;height:18px}
+.klIco svg{display:block;width:100%;height:100%}
+.logoRow{display:flex;align-items:center;gap:10px}
+.logoIco{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;color:var(--cy-green);background:rgba(74,222,128,.08);box-shadow:0 0 16px rgba(74,222,128,.18)}
+.logoIco .klIco{width:20px;height:20px}
+.searchWrap{position:relative}
+.searchWrap .klIco{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+.searchWrap .search{padding-left:35px}
+.cat{display:flex;align-items:center;gap:7px}
+.cat::before{content:none}
+.cat .klIco{width:15px;height:15px;color:var(--cy-green)}
+.nav a{align-items:center;justify-content:flex-start}
+.nav .klIco{width:15px;height:15px;color:var(--muted)}
+.nav a:hover .klIco{color:var(--cy-cyan)}
+.nav a.active .klIco{color:#04140a}
+.navName{flex:1;min-width:0}
+.menuBtn .klIco{width:16px;height:16px;vertical-align:-3px;margin-right:7px}
+.stat{display:flex;align-items:center;gap:13px}
+.statIco{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:9px;color:var(--cy-cyan);background:rgba(34,211,238,.07)}
+.statIco .klIco{width:21px;height:21px}
+.sectionTitle{display:flex;align-items:center;gap:9px}
+.sectionTitle::before{content:none}
+.sectionTitle .klIco{width:20px;height:20px;color:var(--cy-green)}
+.cardTop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:13px}
+.card .badge{float:none}
+.cardIco{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--border);border-radius:9px;color:var(--cy-cyan);background:rgba(34,211,238,.07);transition:border-color .2s,box-shadow .2s}
+.cardIco .klIco{width:22px;height:22px}
+.card:hover .cardIco{border-color:currentColor;box-shadow:0 0 16px rgba(34,211,238,.22)}
+.card[data-cat="Keuangan"] .cardIco{color:var(--cy-green);background:rgba(74,222,128,.08)}
+.card[data-cat="PDF & Dokumen"] .cardIco{color:var(--cy-orange);background:rgba(251,146,60,.08)}
+.card[data-cat="Gambar"] .cardIco{color:var(--cy-pink);background:rgba(244,114,182,.08)}
+.card[data-cat="Video & Audio"] .cardIco{color:var(--cy-purple);background:rgba(192,132,252,.08)}
+.card[data-cat="Network"] .cardIco{color:var(--cy-green);background:rgba(74,222,128,.08)}
+.card[data-cat="Schema & SEO"] .cardIco{color:var(--cy-purple);background:rgba(192,132,252,.08)}
+.card[data-cat="Keamanan"] .cardIco{color:var(--cy-orange);background:rgba(251,146,60,.08)}
+.card[data-cat="Teks"] .cardIco{color:var(--cy-pink);background:rgba(244,114,182,.08)}
+.toolTitle{display:flex;align-items:center;gap:13px}
+.toolTitle .klIco{width:31px;height:31px;color:var(--cy-green);filter:drop-shadow(0 0 9px rgba(74,222,128,.5))}
+.back{display:inline-flex;align-items:center;gap:6px}
+.back .klIco{width:15px;height:15px}
+/* KEYLINE ICONS END */
